@@ -30,4 +30,6 @@ class SiteSettingsController extends Controller
 
         return to_route('admin.site-settings.edit');
     }
+
+   
 }

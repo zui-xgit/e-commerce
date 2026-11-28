@@ -6,6 +6,7 @@ import {
     Images,
     LayoutGrid,
     Package,
+    ScrollText,
     ShoppingBag,
     SlidersHorizontal,
     Store,
@@ -43,8 +44,8 @@ const storeItems: NavItem[] = [
 ];
 
 const peopleItems: NavItem[] = [
-    { title: "Customers", href: "#", icon: Users },
-    { title: "Staff", href: "#", icon: UserCog },
+    { title: "Customers", href: admin.customers.index().url, icon: Users },
+    { title: "Staff", href: admin.staff.index().url, icon: UserCog },
 ];
 
 const contentItems: NavItem[] = [
@@ -54,9 +55,14 @@ const contentItems: NavItem[] = [
 
 const settingsItems: NavItem[] = [
     {
-        title: "Site",
+        title: "Shop",
         href: admin.siteSettings.edit().url,
         icon: Store,
+    },
+    {
+        title: "Logs",
+        href: admin.logs().url,
+        icon: ScrollText,
     },
 ];
 

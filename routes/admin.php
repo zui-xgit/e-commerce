@@ -2,10 +2,13 @@
 
 use App\Http\Controllers\Admin\BannerController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\LogController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\OverviewController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\SiteSettingsController;
+use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\AdminController;
 use Illuminate\Support\Facades\Route;
 
@@ -37,6 +40,13 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::put('admin/categories/{category:uuid}', [CategoryController::class, 'update'])->name('admin.categories.update');
     Route::delete('admin/categories/{category:uuid}', [CategoryController::class, 'destroy'])->name('admin.categories.destroy');
 
+
+    // PEOPLE 
+    Route::get('admin/people/customers/index', [CustomerController::class, 'index'])->name('admin.customers.index');
+    Route::get('admin/people/customers/show/{user:uuid}', [CustomerController::class, 'show'])->name('admin.customers.show');
+    Route::get('admin/people/staff/index', [StaffController::class, 'index'])->name('admin.staff.index');
+    Route::get('admin/people/staff/show/{user:uuid}', [StaffController::class, 'show'])->name('admin.staff.show');
+
     // CONTENT
     Route::get('admin/content/banners/index', [BannerController::class, 'index'])->name('admin.banners.index');
     Route::get('admin/content/banners/show/{banner:uuid}', [BannerController::class, 'show'])->name('admin.banners.show');
@@ -49,4 +59,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         ->name('admin.site-settings.edit');
     Route::put('/admin/site-settings', [SiteSettingsController::class, 'update'])
         ->name('admin.site-settings.update');
+
+    Route::get('/admin/logs', [LogController::class, 'logs'])
+        ->name('admin.logs'); 
 });

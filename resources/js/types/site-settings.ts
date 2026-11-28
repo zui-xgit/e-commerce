@@ -3,6 +3,7 @@ export type SettingType =
     | "email"
     | "url"
     | "text"
+    | "number"
     | "select"
     | "file"
     | "boolean";
@@ -45,7 +46,6 @@ export interface SiteSettings {
     contact_phone: string | null;
     contact_address: string | null;
     business_hours: string | null;
-    timezone: string;
     currency: Currency;
     meta_title: string | null;
     meta_description: string | null;

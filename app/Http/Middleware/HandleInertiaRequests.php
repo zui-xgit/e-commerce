@@ -64,7 +64,6 @@ class HandleInertiaRequests extends Middleware
                 'business_hours'  => SiteSetting::get('business_hours', 'Mon–Fri, 9:00–18:00'),
 
                 // localization
-                'timezone' => SiteSetting::get('timezone', 'Africa/Dar_es_Salaam'),
                 'currency' => SiteSetting::get('currency', 'TZS'),
 
                 // seo

@@ -376,7 +376,12 @@ export default function SiteSettings({
                                 ? "email"
                                 : definition.type === "url"
                                   ? "url"
-                                  : "text"
+                                  : definition.type === "number"
+                                    ? "number"
+                                    : "text"
+                        }
+                        inputMode={
+                            definition.type === "number" ? "numeric" : undefined
                         }
                         value={typeof value === "string" ? value : ""}
                         placeholder={definition.placeholder}

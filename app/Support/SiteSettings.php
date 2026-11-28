@@ -3,7 +3,6 @@
 namespace App\Support;
 
 use App\Models\SiteSetting;
-use DateTimeZone;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -36,12 +35,6 @@ final class SiteSettings
         $definitions = [];
 
         foreach (config('site-settings.settings', []) as $key => $definition) {
-            if (($definition['type'] ?? null) === 'select' && ($definition['options'] ?? null) === 'timezones') {
-                $definition['options'] = collect(DateTimeZone::listIdentifiers(DateTimeZone::ALL_WITH_BC))
-                    ->mapWithKeys(fn (string $timezone): array => [$timezone => $timezone])
-                    ->all();
-            }
-
             $definition['key'] = $key;
             $definitions[$key] = $definition;
         }

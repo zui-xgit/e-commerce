@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Database\Seeder;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use RuntimeException;
 
@@ -16,9 +17,10 @@ class SampleCatalogSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->clearStoredImages(); 
+
         $categories = $this->readJson('categories/categories.json');
         $products = $this->readJson('products/products.json');
-
         $seededCategories = $this->seedCategories($categories);
 
         // Products reference the bundled JSON slug; categories are keyed by
@@ -280,4 +282,16 @@ class SampleCatalogSeeder extends Seeder
     {
         return database_path('seeders/data/'.ltrim(str_replace('\\', '/', $relativePath), '/'));
     }
+
+
+
+    private function clearStoredImages(): void
+    {
+        $disk = Storage::disk('public');
+
+        foreach (['categories', 'products'] as $directory) {
+            $disk->deleteDirectory($directory);
+        }
+    }
+
 }
