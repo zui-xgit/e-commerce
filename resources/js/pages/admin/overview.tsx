@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+import { Head } from "@inertiajs/react";
 import {
     Bar,
     BarChart,
@@ -7,7 +7,7 @@ import {
     Line,
     XAxis,
     YAxis,
-} from 'recharts';
+} from "recharts";
 import {
     ChartContainer,
     ChartLegend,
@@ -15,18 +15,18 @@ import {
     ChartTooltip,
     ChartTooltipContent,
     type ChartConfig,
-} from '@/components/ui/chart';
+} from "@/components/ui/chart";
 import {
     Card,
     CardContent,
     CardDescription,
     CardHeader,
     CardTitle,
-} from '@/components/ui/card';
-import { useSiteSettings } from '@/hooks/use-site-settings';
-import { formatProductPrice } from '@/lib/admin-products';
-import admin from '@/routes/admin';
-import type { Currency } from '@/types/site-settings';
+} from "@/components/ui/card";
+import { useSiteSettings } from "@/hooks/use-site-settings";
+import { formatProductPrice } from "@/lib/admin-products";
+import admin from "@/routes/admin";
+import type { Currency } from "@/types/site-settings";
 
 type DailyPoint = {
     date: string;
@@ -62,11 +62,11 @@ type OverviewProps = {
     topProducts: TopProduct[];
 };
 
-const countFormatter = new Intl.NumberFormat('en-TZ', {
+const countFormatter = new Intl.NumberFormat("en-TZ", {
     maximumFractionDigits: 0,
 });
-const compactCountFormatter = new Intl.NumberFormat('en-TZ', {
-    notation: 'compact',
+const compactCountFormatter = new Intl.NumberFormat("en-TZ", {
+    notation: "compact",
     maximumFractionDigits: 1,
 });
 
@@ -75,27 +75,27 @@ function formatCount(value: number): string {
 }
 
 function formatCompactMoney(value: number, currency: Currency): string {
-    return new Intl.NumberFormat('en-TZ', {
-        style: 'currency',
+    return new Intl.NumberFormat("en-TZ", {
+        style: "currency",
         currency,
-        notation: 'compact',
+        notation: "compact",
         maximumFractionDigits: 1,
     }).format(value);
 }
 
 const orderChartConfig = {
-    orders: { label: 'Orders', color: 'var(--chart-1)' },
-    value: { label: 'Order value', color: 'var(--chart-2)' },
+    orders: { label: "Orders", color: "var(--chart-1)" },
+    value: { label: "Order value", color: "var(--chart-2)" },
 } satisfies ChartConfig;
 
 const fulfillmentChartConfig = {
-    placed: { label: 'Placed', color: 'var(--chart-1)' },
-    confirmed: { label: 'Confirmed', color: 'var(--chart-3)' },
-    cancelled: { label: 'Cancelled', color: 'var(--muted-foreground)' },
+    placed: { label: "Placed", color: "var(--chart-1)" },
+    confirmed: { label: "Confirmed", color: "var(--chart-3)" },
+    cancelled: { label: "Cancelled", color: "var(--muted-foreground)" },
 } satisfies ChartConfig;
 
 const productChartConfig = {
-    units: { label: 'Units sold', color: 'var(--chart-2)' },
+    units: { label: "Units sold", color: "var(--chart-2)" },
 } satisfies ChartConfig;
 
 function StatCell({
@@ -179,7 +179,7 @@ export default function Overview({
                     <p className="text-sm text-muted-foreground">
                         <span className="font-semibold text-foreground tabular-nums">
                             {windowInfo.days} days
-                        </span>{' '}
+                        </span>{" "}
                         · {siteName}
                     </p>
                 </header>
@@ -231,7 +231,7 @@ export default function Overview({
                             Orders & order value
                         </CardTitle>
                         <CardDescription>
-                            Orders placed from {windowInfo.from} to{' '}
+                            Orders placed from {windowInfo.from} to{" "}
                             {windowInfo.to}
                         </CardDescription>
                     </CardHeader>
@@ -285,7 +285,7 @@ export default function Overview({
                                         }
                                     />
                                     <ChartTooltip
-                                        cursor={{ fill: 'var(--muted)' }}
+                                        cursor={{ fill: "var(--muted)" }}
                                         content={
                                             <ChartTooltipContent
                                                 formatter={(value, name) => (
@@ -293,7 +293,7 @@ export default function Overview({
                                                         label={String(name)}
                                                         value={
                                                             name ===
-                                                            'Order value'
+                                                            "Order value"
                                                                 ? formatCompactMoney(
                                                                       Number(
                                                                           value,
@@ -385,7 +385,7 @@ export default function Overview({
                                             allowDecimals={false}
                                         />
                                         <ChartTooltip
-                                            cursor={{ fill: 'var(--muted)' }}
+                                            cursor={{ fill: "var(--muted)" }}
                                             content={
                                                 <ChartTooltipContent
                                                     formatter={(
@@ -497,7 +497,7 @@ export default function Overview({
                                                             <div className="grid gap-1.5">
                                                                 <div className="font-medium">
                                                                     {product?.title ??
-                                                                        'Product'}
+                                                                        "Product"}
                                                                 </div>
                                                                 <TooltipLine
                                                                     label="Units sold"
@@ -542,7 +542,7 @@ export default function Overview({
 Overview.layout = {
     breadcrumbs: [
         {
-            title: 'Overview',
+            title: "Overview",
             href: admin.overview(),
         },
     ],
