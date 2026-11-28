@@ -3,8 +3,10 @@
 namespace App\Models;
 
 use App\Enums\StockStatus;
+use App\Observers\ProductObserver;
 use App\Support\SiteSettings;
 use Database\Factories\ProductFactory;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -18,6 +20,8 @@ use Illuminate\Support\Str;
  * @property-read StockStatus $stock_status
  * @property-read StockStatus $storefront_stock_status
  */
+
+#[ObservedBy([ProductObserver::class])]
 class Product extends Model
 {
     /** @use HasFactory<ProductFactory> */

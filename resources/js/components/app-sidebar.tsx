@@ -1,5 +1,6 @@
 import { Link } from "@inertiajs/react";
 import {
+    Bell,
     CreditCard,
     FileText,
     ImageIcon,
@@ -58,6 +59,11 @@ const settingsItems: NavItem[] = [
         title: "Shop",
         href: admin.siteSettings.edit().url,
         icon: Store,
+    },
+    {
+        title: "Alerts",
+        href: "#",
+        icon: Bell,
     },
     {
         title: "Logs",
