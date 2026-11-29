@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\NotificationTone;
 use App\Http\Controllers\Controller;
 use App\Notifications\LowStockNotification;
 use Illuminate\Http\RedirectResponse;
@@ -14,31 +15,45 @@ class NotificationController extends Controller
 {
     public function notifications(Request $request): Response
     {
-        $notifications = $request->user()
-            ->notifications()
+        $tab = in_array($request->input('tab'), ['all', 'unread', 'read'], true)
+            ? $request->input('tab')
+            : 'all';
+
+        $query = $request->user()->notifications();
+
+        if ($tab === 'unread') {
+            $query->whereNull('read_at');
+        } elseif ($tab === 'read') {
+            $query->whereNotNull('read_at');
+        }
+
+        $notifications = $query
+            ->orderByRaw('read_at IS NULL DESC')
             ->latest()
-            ->get()
-            ->sortBy(fn (DatabaseNotification $notification) => $notification->read_at === null ? 0 : 1)
-            ->values()
-            ->map(fn (DatabaseNotification $notification): array => [
-                'id' => (string) $notification->id,
-                'type' => $notification->type === LowStockNotification::class
-                    ? 'Low stock'
-                    : class_basename($notification->type),
-                'title' => $notification->data['title'] ?? 'Notification',
-                'message' => $notification->data['message'] ?? '',
-                'href' => $notification->data['href'] ?? null,
-                'stockStatus' => $notification->data['stock_status'] ?? null,
+            ->paginate(10)
+            ->withQueryString()
+            ->through(fn (DatabaseNotification $notification): array => [
+                'id'        => (string) $notification->id,
+                'type'      => $notification->data['type'] ?? 'system',
+                'title'     => $notification->data['title'] ?? 'Notification',
+                'message'   => $notification->data['message'] ?? '',
+                'href'      => $notification->data['href'] ?? null,
+                'tone'      => $notification->data['tone'] ?? NotificationTone::Info->value,
                 'createdAt' => $notification->created_at?->toISOString() ?? '',
-                'isRead' => $notification->read_at !== null,
+                'isRead'    => $notification->read_at !== null,
             ]);
+
+        $unreadCount = $request->user()->unreadNotifications()->count();
+        $totalCount = $request->user()->notifications()->count();
 
         return Inertia::render('admin/settings/notifications', [
             'notifications' => $notifications,
             'counts' => [
-                'unread' => $notifications->where('isRead', false)->count(),
-                'total' => $notifications->count(),
+                'unread' => $unreadCount,
+                'read' => max($totalCount - $unreadCount, 0),
+                'total' => $totalCount,
             ],
+            'tab' => $tab,
         ]);
     }
 

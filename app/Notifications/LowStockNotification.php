@@ -2,6 +2,8 @@
 
 namespace App\Notifications;
 
+use App\Enums\NotificationTone;
+use App\Enums\NotificationType;
 use App\Models\Product;
 use Illuminate\Bus\Queueable;
 // use Illuminate\Contracts\Queue\ShouldQueue;
@@ -40,16 +42,19 @@ class LowStockNotification extends Notification
 
     /**
      * Get the array representation of the notification.
-     *
+    *
      * @return array<string, mixed>
      */
     public function toArray(object $notifiable): array
     {
-        return [
-            'title' => $this->product->stock_status->label(),
+         return [
+            'title'   => $this->product->stock_status->label(),
             'message' => "{$this->product->title} has {$this->product->stock} left.",
-            'href' => route('admin.products.show', $this->product->uuid, false),
-            'stock_status' => $this->product->stock_status->value,
+            'href'    => route('admin.products.show', $this->product->uuid, false),
+            'type'    => NotificationType::Stock->value,
+            'tone'    => $this->product->stock === 0
+                                                    ? NotificationTone::Danger
+                                                    : NotificationTone::Warning
         ];
-    }
+    }   
 }
