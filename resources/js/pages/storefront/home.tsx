@@ -10,6 +10,7 @@ import { BannerTile } from '@/components/storefront/banner-tile';
 import { CategoryTile } from '@/components/storefront/category-tile';
 import { Container } from '@/components/storefront/container';
 import { Heading } from '@/components/storefront/heading';
+import { useSiteSettings } from '@/hooks/use-site-settings';
 import { HeroBanner } from '@/components/storefront/hero-banner';
 import { ProductCard } from '@/components/storefront/product-card';
 import { ProductCardSkeleton } from '@/components/storefront/product-card-skeleton';
@@ -55,6 +56,7 @@ function cleanPaginationLabel(label: string) {
 export default function Home() {
     const { banners, categories, featured, products, filters, counts } =
         usePage<HomeProps>().props;
+    const { currency } = useSiteSettings();
 
     const [loading, setLoading] = useState(false);
     const productsRef = useRef<HTMLElement>(null);
@@ -366,7 +368,7 @@ export default function Home() {
                 >
                     <SectionHeading
                         title="New on the shelf"
-                        description={`Showing ${showingFrom}–${showingTo} of ${products.meta.total} products in ${activeCategoryLabel}. Prices in USD.`}
+                        description={`Showing ${showingFrom}–${showingTo} of ${products.meta.total} products in ${activeCategoryLabel}. Prices in ${currency}.`}
                         className="mb-6"
                     />
 
@@ -563,7 +565,7 @@ export default function Home() {
                         <div className="relative flex flex-col gap-5 p-8 sm:p-14">
                             <SectionHeading
                                 title="Good things, all together."
-                                description="Every item here comes from your store catalogue. Prices stay in USD until a display currency is chosen."
+                                description={`Every item here comes from your store catalogue. Prices are shown in ${currency}.`}
                                 tone="surface"
                                 className="max-w-2xl"
                             />

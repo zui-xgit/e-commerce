@@ -37,7 +37,6 @@ class CheckoutController extends Controller
     public function store(Request $request): RedirectResponse
     {
 
-        $user = Auth::user(); 
 
 
         
@@ -151,7 +150,7 @@ class CheckoutController extends Controller
             return back(); 
         }
 
-        if($user){
+        if($request->user()->hasRole('customer')){
              return redirect()->route('account.orders.show', ['order' => $order->uuid]);
         }
         

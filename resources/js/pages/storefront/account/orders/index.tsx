@@ -13,6 +13,7 @@ import type {
     StorefrontOrder,
     StorefrontOrderStatus,
 } from "@/types/storefront-orders";
+import { formatDate } from "@/lib/format-date";
 
 type StatusFilter = StorefrontOrderStatus | "all";
 
@@ -65,7 +66,10 @@ export default function StorefrontOrdersIndexPage() {
     useEffect(() => {
         if (searchInput.trim() === filters.search) return;
 
-        const timer = window.setTimeout(() => navigate({ search: searchInput }), 350);
+        const timer = window.setTimeout(
+            () => navigate({ search: searchInput }),
+            350,
+        );
 
         return () => window.clearTimeout(timer);
     }, [searchInput, filters.search, filters.status]);
@@ -136,8 +140,12 @@ export default function StorefrontOrdersIndexPage() {
                                 <button
                                     key={filter.value}
                                     type="button"
-                                    onClick={() => navigate({ status: filter.value })}
-                                    aria-pressed={filters.status === filter.value}
+                                    onClick={() =>
+                                        navigate({ status: filter.value })
+                                    }
+                                    aria-pressed={
+                                        filters.status === filter.value
+                                    }
                                     aria-label={`${filter.label} (${counts[filter.value]})`}
                                     className={cn(
                                         "min-h-11 shrink-0 rounded-xl border px-4 text-sm font-bold transition-colors",
@@ -174,7 +182,8 @@ export default function StorefrontOrdersIndexPage() {
                                 ? [
                                       previewItem,
                                       ...order.items.filter(
-                                          (item) => item.uuid !== previewItem.uuid,
+                                          (item) =>
+                                              item.uuid !== previewItem.uuid,
                                       ),
                                   ].slice(0, 3)
                                 : [];
@@ -193,11 +202,16 @@ export default function StorefrontOrdersIndexPage() {
                                             <Heading level={2} size="compact">
                                                 Order #{order.orderNumber}
                                             </Heading>
-                                            <OrderStatusBadge status={order.status} />
+                                            <OrderStatusBadge
+                                                status={order.status}
+                                            />
                                         </div>
-                                        <p className="mt-1 text-xs font-semibold text-ink-muted">
-                                            Placed {order.placedOn} ·{" "}
-                                            {order.totalQuantity} items
+                                        <p className="mt-1 text-xs font-semibold text-ink-muted flex items-center gap-4">
+                                            Placed {formatDate(order.placedOn)}
+                                            {"   "}
+                                            <span>
+                                                {order.totalQuantity} items
+                                            </span>
                                         </p>
                                     </div>
 
@@ -229,7 +243,8 @@ export default function StorefrontOrdersIndexPage() {
                                         </div>
                                         <p className="min-w-0 truncate text-sm font-semibold text-ink">
                                             {previewItem?.title}
-                                            {extraItems > 0 && ` +${extraItems} more`}
+                                            {extraItems > 0 &&
+                                                ` +${extraItems} more`}
                                         </p>
                                     </div>
 
@@ -239,11 +254,16 @@ export default function StorefrontOrdersIndexPage() {
                                                 Total
                                             </p>
                                             <p className="font-display text-xl font-extrabold text-ink tabular-nums">
-                                                {formatPrice(order.total, currency)}
+                                                {formatPrice(
+                                                    order.total,
+                                                    currency,
+                                                )}
                                             </p>
                                         </div>
                                         <Link
-                                            href={account.orders.show.url(order.uuid)}
+                                            href={account.orders.show.url(
+                                                order.uuid,
+                                            )}
                                             className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-line px-4 text-sm font-extrabold text-ink transition-colors hover:border-brand hover:bg-brand-soft hover:text-brand-deep sm:w-auto"
                                         >
                                             View details

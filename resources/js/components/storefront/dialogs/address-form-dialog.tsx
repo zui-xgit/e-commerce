@@ -65,9 +65,8 @@ export function AddressFormDialog({
                     <DialogFooter className="border-t border-line px-5 py-4 sm:px-6">
                         <Button
                             type="button"
-                            variant="outline"
                             onClick={() => onOpenChange(false)}
-                            className="h-11 rounded-xl border-line bg-surface px-4 text-sm font-bold text-ink-muted hover:bg-surface-alt hover:text-ink"
+                            className="h-11 rounded-xl border border-line bg-surface px-4 text-sm font-bold text-ink-muted hover:bg-surface-alt hover:text-ink focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none aria-invalid:border-error aria-invalid:ring-error/20 dark:aria-invalid:ring-error/20"
                         >
                             Cancel
                         </Button>

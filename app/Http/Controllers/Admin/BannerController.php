@@ -55,7 +55,7 @@ class BannerController extends Controller
                 'image_url' => $banner->image_url,
                 'sort_order' => $banner->sort_order,
                 'is_active' => $banner->is_active,
-                'created_at' => $banner->created_at?->toDateString(),
+                'created_at' => $banner->created_at?->toISOString(),
             ]);
 
         return Inertia::render('admin/content/banners/index', [
@@ -78,8 +78,8 @@ class BannerController extends Controller
                 'image_url' => $banner->image_url,
                 'sort_order' => $banner->sort_order,
                 'is_active' => $banner->is_active,
-                'created_at' => $banner->created_at?->toDateString(),
-                'updated_at' => $banner->updated_at?->toDateString(),
+                'created_at' => $banner->created_at?->toISOString(),
+                'updated_at' => $banner->updated_at?->toISOString(),
             ],
         ]);
     }

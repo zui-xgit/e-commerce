@@ -9,6 +9,7 @@ import Heading from "@/components/heading";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { formatDate } from "@/lib/format-date";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -245,7 +246,9 @@ export default function CategoriesIndex({
                                             </Badge>
                                         </TableCell>
                                         <TableCell className="hidden text-xs text-muted-foreground xl:table-cell">
-                                            {category.created_at ?? "—"}
+                                            {category.created_at
+                                                ? formatDate(category.created_at)
+                                                : "—"}
                                         </TableCell>
                                         <TableCell
                                             className="pr-4 text-right"

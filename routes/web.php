@@ -25,7 +25,7 @@ Route::get('/products/{product:uuid}', [ProductController::class, 'show'])
 Route::get('/cart/products', CartProductController::class)->name('cart.products');
 Route::inertia('/cart', 'storefront/cart')->name('cart');
 
-Route::middleware('can:checkout,'.User::class)->group(function () {
+Route::middleware('can:checkout')->group(function () {
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
 });
@@ -49,7 +49,6 @@ Route::middleware(['auth', 'verified',  'role:customer'])->group(function () {
     Route::get('/account/orders', [OrderController::class, 'index'])
         ->name('account.orders.index');
     Route::get('/account/orders/{order:uuid}', [OrderController::class, 'show'])
-        ->whereUuid('order')
         ->name('account.orders.show');
     Route::inertia('/account/profile', 'storefront/account/profile')
         ->name('account.profile');

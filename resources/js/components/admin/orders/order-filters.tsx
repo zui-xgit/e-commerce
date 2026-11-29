@@ -80,11 +80,7 @@ export function OrderFiltersBar({
                     onChange({ status: value as OrderStatusFilter })
                 }
             >
-                <TabsList
-                    aria-label="Order status"
-                    variant={"line"}
-                    className="w-full"
-                >
+                <TabsList aria-label="Order status" variant={"line"}>
                     {STATUS_TABS.map((tab) => (
                         <TabsTrigger
                             key={tab.value}

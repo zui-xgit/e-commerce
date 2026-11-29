@@ -15,6 +15,7 @@ import {
     TableRow,
 } from "@/components/ui/table";
 import { formatProductPrice } from "@/lib/admin-products";
+import { formatDate } from "@/lib/format-date";
 import admin from "@/routes/admin";
 import type { AdminCategoryDetail } from "@/types/admin-categories";
 import { useSiteSettings } from "@/hooks/use-site-settings";
@@ -156,7 +157,11 @@ export default function CategoryShow({
                                 />
                                 <Detail
                                     label="Created"
-                                    value={category.created_at ?? "—"}
+                                    value={
+                                        category.created_at
+                                            ? formatDate(category.created_at)
+                                            : "—"
+                                    }
                                 />
                             </dl>
                         </CardContent>

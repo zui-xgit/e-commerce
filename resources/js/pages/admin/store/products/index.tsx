@@ -32,6 +32,7 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table";
+import { formatDate } from "@/lib/format-date";
 import { stockStatusLabel } from "@/lib/stock-status";
 import admin from "@/routes/admin";
 import type {
@@ -294,7 +295,9 @@ export default function ProductsIndex({
                                             <StatusBadges product={product} />
                                         </TableCell>
                                         <TableCell className="hidden text-xs text-muted-foreground xl:table-cell">
-                                            {product.created_at ?? "—"}
+                                            {product.created_at
+                                                ? formatDate(product.created_at)
+                                                : "—"}
                                         </TableCell>
                                         <TableCell
                                             className="pr-4 text-right"

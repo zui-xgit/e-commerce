@@ -96,20 +96,19 @@ export default function StorefrontAccountAddressesPage() {
                             <span className="rounded-full bg-mint-soft px-3 py-1.5 text-xs font-extrabold text-ink">
                                 Default
                             </span>
+                            {/* Keep the shadcn default variant: `outline` injects admin dark-mode tokens. */}
                             <Button
                                 type="button"
-                                variant="outline"
                                 onClick={openEditor}
-                                className="h-11 rounded-xl border-line bg-surface px-4 text-sm font-bold text-ink-muted hover:border-brand hover:bg-brand-soft hover:text-brand-deep"
+                                className="h-11 rounded-xl border border-line bg-surface px-4 text-sm font-bold text-ink-muted hover:border-brand hover:bg-brand-soft hover:text-brand-deep focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none aria-invalid:border-error aria-invalid:ring-error/20 dark:aria-invalid:ring-error/20"
                             >
                                 <Pencil aria-hidden="true" className="size-4" />
                                 Edit address
                             </Button>
                             <Button
                                 type="button"
-                                variant="outline"
                                 onClick={() => setConfirmDelete(true)}
-                                className="h-11 rounded-xl border-line bg-surface px-4 text-sm font-bold text-ink-muted hover:border-error hover:bg-error/10 hover:text-error"
+                                className="h-11 rounded-xl border border-line bg-surface px-4 text-sm font-bold text-ink-muted hover:border-error hover:bg-error/10 hover:text-error focus-visible:border-error focus-visible:ring-2 focus-visible:ring-error focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none aria-invalid:border-error aria-invalid:ring-error/20 dark:aria-invalid:ring-error/20"
                             >
                                 <Trash2 aria-hidden="true" className="size-4" />
                                 Delete

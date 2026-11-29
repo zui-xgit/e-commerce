@@ -114,18 +114,18 @@ export default function StorefrontProductShowPage() {
     ];
 
     return (
-        <Container className="pb-28 lg:pb-20">
+        <Container className="pb-32 lg:pb-20">
             <StorefrontBreadcrumbs
                 currentLabel={product.title}
-                className="mb-6"
+                className="mb-4 sm:mb-6"
             />
 
-            <section className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,.98fr)] lg:items-start">
+            <section className="mt-4 grid gap-6 sm:mt-6 sm:gap-8 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,.98fr)] lg:items-start">
                 <div
                     id="product-gallery"
-                    className="rounded-[2rem] border border-line bg-brand-soft p-4 sm:p-6"
+                    className="min-w-0 rounded-3xl border border-line bg-brand-soft p-3 sm:rounded-[2rem] sm:p-6"
                 >
-                    <div className="relative aspect-square overflow-hidden rounded-[1.5rem] bg-surface">
+                    <div className="relative aspect-square overflow-hidden rounded-2xl bg-surface sm:rounded-[1.5rem]">
                         {activeImageSrc ? (
                             <img
                                 src={activeImageSrc}
@@ -134,22 +134,22 @@ export default function StorefrontProductShowPage() {
                                 height={900}
                                 loading={activeImage === 0 ? "eager" : "lazy"}
                                 decoding="async"
-                                className="size-full object-contain p-6 transition-transform duration-300 motion-safe:hover:scale-105 sm:p-10"
+                                className="size-full object-contain p-4 transition-transform duration-300 motion-safe:hover:scale-105 sm:p-10"
                             />
                         ) : (
-                            <div className="flex size-full items-center justify-center px-8 text-center text-sm font-semibold text-ink-muted">
+                            <div className="flex size-full items-center justify-center px-6 text-center text-sm font-semibold text-ink-muted sm:px-8">
                                 No image is attached to this product yet.
                             </div>
                         )}
                         {hasDiscount && (
-                            <span className="absolute top-4 left-4 rounded-full bg-coral px-3 py-1.5 text-xs font-extrabold text-surface">
+                            <span className="absolute top-3 left-3 rounded-full bg-coral px-3 py-1.5 text-xs font-extrabold text-surface sm:top-4 sm:left-4">
                                 Save {Math.round(product.discountPercentage)}%
                             </span>
                         )}
                     </div>
 
                     {galleryImages.length > 1 && (
-                        <div className="no-scrollbar mt-4 flex gap-3 overflow-x-auto pb-1">
+                        <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1 sm:mt-4 sm:gap-3">
                             {galleryImages.map((image, index) => (
                                 <button
                                     key={image.uuid}
@@ -157,7 +157,7 @@ export default function StorefrontProductShowPage() {
                                     onClick={() => setActiveImage(index)}
                                     aria-label={`View image ${index + 1} of ${product.title}`}
                                     aria-pressed={activeImage === index}
-                                    className={`flex size-[4.5rem] shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 bg-surface transition-colors sm:size-20 ${
+                                    className={`flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 bg-surface transition-colors sm:size-20 ${
                                         activeImage === index
                                             ? "border-brand"
                                             : "border-transparent hover:border-brand/50"
@@ -178,16 +178,16 @@ export default function StorefrontProductShowPage() {
                         </div>
                     )}
 
-                    <p className="mt-4 flex items-center gap-2 text-xs font-semibold text-ink-muted">
+                    <p className="mt-3 flex items-center gap-2 text-xs font-semibold text-ink-muted sm:mt-4">
                         <span
                             aria-hidden="true"
-                            className="size-2 rounded-full bg-mint"
+                            className="size-2 shrink-0 rounded-full bg-mint"
                         />
-                        Images from your store catalogue · Prices in USD
+                        Images from your store catalogue · Prices in {currency}
                     </p>
                 </div>
 
-                <div>
+                <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                         <span className="rounded-full bg-brand-soft px-3 py-1.5 text-xs font-extrabold text-brand-deep">
                             {product.categoryName}
@@ -201,7 +201,7 @@ export default function StorefrontProductShowPage() {
 
                     <PageHeader className="mt-4" title={product.title} />
 
-                    <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-ink-muted">
+                    <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-semibold text-ink-muted sm:gap-x-5">
                         <span className="flex items-center gap-1.5">
                             <Star
                                 aria-hidden="true"
@@ -229,39 +229,39 @@ export default function StorefrontProductShowPage() {
                         <span className="tabular-nums">SKU {product.sku}</span>
                     </div>
 
-                    <div className="mt-6 flex flex-wrap items-end gap-3">
-                        <span className="self-end pb-1 text-[11px] font-extrabold tracking-wide text-ink-muted uppercase">
+                    <div className="mt-6 flex flex-wrap items-end gap-x-3 gap-y-2">
+                        <span className="w-full text-[11px] font-extrabold tracking-wide text-ink-muted uppercase sm:w-auto sm:self-end sm:pb-1">
                             Price
                         </span>
-                        <span className="font-display text-4xl font-extrabold text-ink tabular-nums sm:text-5xl">
+                        <span className="font-display text-3xl font-extrabold text-ink tabular-nums sm:text-5xl">
                             {formatPrice(product.discountedPrice, currency)}
                         </span>
                         {hasDiscount && (
                             <>
-                                <span className="pb-1 text-base text-ink-muted tabular-nums line-through">
+                                <span className="pb-0.5 text-sm text-ink-muted tabular-nums line-through sm:pb-1 sm:text-base">
                                     {formatPrice(
                                         product.originalPrice,
                                         currency,
                                     )}
                                 </span>
-                                <span className="mb-1 rounded-full bg-mint px-3 py-1.5 text-xs font-extrabold text-ink">
+                                <span className="mb-0.5 rounded-full bg-mint px-3 py-1.5 text-xs font-extrabold text-ink sm:mb-1">
                                     Save{" "}
                                     {formatPrice(product.savings, currency)}
                                 </span>
                             </>
                         )}
                         <span className="w-full text-[11px] font-extrabold tracking-wide text-ink-muted uppercase">
-                            Prices in USD
+                            Prices in {currency}
                         </span>
                     </div>
 
                     {product.description && (
-                        <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-muted">
+                        <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-ink-muted sm:text-base">
                             {product.description}
                         </p>
                     )}
 
-                    <div className="mt-7 flex flex-wrap gap-x-8 gap-y-4 border-y border-line py-5 text-sm">
+                    <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-5 border-y border-line py-5 text-sm sm:flex sm:flex-wrap sm:gap-x-8 sm:gap-y-4">
                         <div>
                             <strong className="block font-display text-lg font-extrabold text-ink tabular-nums">
                                 {product.rating.toFixed(1)} / 5
@@ -278,7 +278,7 @@ export default function StorefrontProductShowPage() {
                                 Minimum order
                             </span>
                         </div>
-                        <div className="sm:border-l sm:border-line sm:pl-8">
+                        <div className="col-span-2 sm:col-span-1 sm:border-l sm:border-line sm:pl-8">
                             <strong className="block font-display text-lg font-extrabold text-ink">
                                 {stockStatusLabel(product.stockStatus)}
                             </strong>
@@ -286,16 +286,16 @@ export default function StorefrontProductShowPage() {
                         </div>
                     </div>
 
-                    <div className="mt-7 rounded-2xl border border-line bg-surface-alt p-5">
-                        <div className="flex flex-wrap items-end gap-4">
-                            <div>
+                    <div className="mt-7 rounded-2xl border border-line bg-surface-alt p-4 sm:p-5">
+                        <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end">
+                            <div className="min-w-0">
                                 <span className="block text-sm font-bold text-ink">
                                     Quantity
                                 </span>
                                 <div
                                     role="group"
                                     aria-label="Product quantity"
-                                    className="mt-2 flex min-h-[3.25rem] items-center rounded-xl border border-line bg-surface"
+                                    className="mt-2 flex min-h-[3.25rem] w-full max-w-[11rem] items-center rounded-xl border border-line bg-surface sm:w-auto sm:max-w-none"
                                 >
                                     <button
                                         type="button"
@@ -306,13 +306,13 @@ export default function StorefrontProductShowPage() {
                                         }
                                         disabled={quantity <= 1}
                                         aria-label="Decrease quantity"
-                                        className="flex size-12 items-center justify-center rounded-l-xl text-lg font-bold text-ink-muted transition-colors hover:bg-brand-soft hover:text-brand disabled:cursor-not-allowed disabled:opacity-40"
+                                        className="flex size-12 shrink-0 items-center justify-center rounded-l-xl text-lg font-bold text-ink-muted transition-colors hover:bg-brand-soft hover:text-brand disabled:cursor-not-allowed disabled:opacity-40"
                                     >
                                         −
                                     </button>
                                     <span
                                         aria-live="polite"
-                                        className="w-9 text-center text-sm font-extrabold text-ink tabular-nums"
+                                        className="min-w-0 flex-1 text-center text-sm font-extrabold text-ink tabular-nums sm:w-9 sm:flex-none"
                                     >
                                         {quantity}
                                     </span>
@@ -328,7 +328,7 @@ export default function StorefrontProductShowPage() {
                                         }
                                         disabled={quantity >= maxQuantity}
                                         aria-label="Increase quantity"
-                                        className="flex size-12 items-center justify-center rounded-r-xl text-lg font-bold text-ink-muted transition-colors hover:bg-brand-soft hover:text-brand disabled:cursor-not-allowed disabled:opacity-40"
+                                        className="flex size-12 shrink-0 items-center justify-center rounded-r-xl text-lg font-bold text-ink-muted transition-colors hover:bg-brand-soft hover:text-brand disabled:cursor-not-allowed disabled:opacity-40"
                                     >
                                         +
                                     </button>
@@ -345,7 +345,7 @@ export default function StorefrontProductShowPage() {
                                 type="button"
                                 disabled={product.stock === 0}
                                 onClick={() => addProductToCart(quantity)}
-                                className="flex min-h-[3.25rem] flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-coral px-8 text-sm font-extrabold text-surface transition-colors hover:bg-coral/90 focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-surface-alt disabled:text-ink-muted"
+                                className="flex min-h-[3.25rem] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-coral px-6 text-sm font-extrabold text-surface transition-colors hover:bg-coral/90 focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-surface-alt disabled:text-ink-muted sm:flex-1 sm:px-8"
                             >
                                 {product.stock === 0
                                     ? "Out of stock"
@@ -357,7 +357,7 @@ export default function StorefrontProductShowPage() {
                             </button>
                         </div>
 
-                        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+                        <div className="mt-4 flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2">
                             <Link
                                 href={cartRoute().url}
                                 className="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-extrabold text-ink transition-colors hover:text-brand"
@@ -412,8 +412,8 @@ export default function StorefrontProductShowPage() {
                 </div>
             </section>
 
-            <section className="mt-14 grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-                <div className="rounded-[2rem] bg-brand-deep p-6 text-surface sm:p-8">
+            <section className="mt-12 grid gap-6 sm:mt-14 lg:grid-cols-[minmax(0,1fr)_360px]">
+                <div className="min-w-0 rounded-3xl bg-brand-deep p-5 text-surface sm:rounded-[2rem] sm:p-8">
                     <Heading level={2} size="section">
                         The ticket, in full
                     </Heading>
@@ -422,16 +422,16 @@ export default function StorefrontProductShowPage() {
                             {product.description}
                         </p>
                     )}
-                    <dl className="mt-7 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+                    <dl className="mt-7 grid gap-x-6 gap-y-5 sm:grid-cols-2 sm:gap-x-8">
                         {details.map(([label, value]) => (
                             <div
                                 key={label}
-                                className="border-t border-surface/20 pt-3"
+                                className="min-w-0 border-t border-surface/20 pt-3"
                             >
                                 <dt className="text-xs font-bold tracking-wide text-surface/60 uppercase">
                                     {label}
                                 </dt>
-                                <dd className="mt-1 text-sm font-bold text-surface">
+                                <dd className="mt-1 text-sm font-bold break-words text-surface">
                                     {value}
                                 </dd>
                             </div>
@@ -439,7 +439,7 @@ export default function StorefrontProductShowPage() {
                     </dl>
                 </div>
 
-                <div className="rounded-[2rem] border border-line bg-surface p-6">
+                <div className="min-w-0 rounded-3xl border border-line bg-surface p-5 sm:rounded-[2rem] sm:p-6">
                     <Heading level={2} size="card">
                         Reviews
                     </Heading>
@@ -473,7 +473,7 @@ export default function StorefrontProductShowPage() {
                                             ),
                                         )}
                                     </div>
-                                    <p className="mt-2 text-sm leading-relaxed text-ink">
+                                    <p className="mt-2 text-sm leading-relaxed break-words text-ink">
                                         “{review.comment}”
                                     </p>
                                     <p className="mt-2 text-xs font-bold text-ink-muted">
@@ -493,9 +493,9 @@ export default function StorefrontProductShowPage() {
                 </div>
             </section>
 
-            <section className="mt-14">
-                <div className="flex flex-wrap items-end justify-between gap-4">
-                    <div>
+            <section className="mt-12 sm:mt-14">
+                <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+                    <div className="min-w-0">
                         <Heading level={2} size="section">
                             More from the same aisle
                         </Heading>
@@ -525,7 +525,7 @@ export default function StorefrontProductShowPage() {
                 )}
             </section>
 
-            <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface lg:hidden">
+            <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden">
                 <Container className="flex items-center gap-3 py-3">
                     <div className="min-w-0 flex-1">
                         <p className="truncate text-[11px] font-extrabold tracking-wide text-ink-muted uppercase">
@@ -543,7 +543,7 @@ export default function StorefrontProductShowPage() {
                         type="button"
                         disabled={product.stock === 0}
                         onClick={() => addProductToCart(quantity)}
-                        className="flex min-h-12 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-coral px-6 text-sm font-extrabold text-surface transition-colors hover:bg-coral/90 focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-surface-alt disabled:text-ink-muted"
+                        className="flex min-h-12 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-coral px-5 text-sm font-extrabold text-surface transition-colors hover:bg-coral/90 focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-surface-alt disabled:text-ink-muted sm:px-6"
                     >
                         Add to Cart
                     </button>

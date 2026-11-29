@@ -102,7 +102,7 @@ class ProductController extends Controller
                     'alt' => $image->alt,
                     'sort_order' => $image->sort_order,
                 ])->all(),
-                'created_at' => $product->created_at?->toDateString(),
+                'created_at' => $product->created_at?->toISOString(),
             ]);
 
         return Inertia::render('admin/store/products/index', [
@@ -149,7 +149,7 @@ class ProductController extends Controller
                 'shipping_information' => $product->shipping_information,
                 'return_policy' => $product->return_policy,
                 'warranty_information' => $product->warranty_information,
-                'created_at' => $product->created_at?->toDateString(),
+                'created_at' => $product->created_at?->toISOString(),
                 'images' => $product->images->map(fn (ProductImage $image): array => [
                     'uuid' => $image->uuid,
                     'url' => $image->url,

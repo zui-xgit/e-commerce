@@ -14,12 +14,8 @@ import {
     DialogTitle,
     DialogTrigger,
 } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
+import { Input } from '@/components/storefront/input';
 import { Label } from '@/components/ui/label';
-import { cn } from '@/lib/utils';
-
-const inputClassName =
-    'h-14 rounded-2xl border-line bg-surface-alt px-4 text-base text-ink placeholder:text-ink-muted focus-visible:border-brand focus-visible:ring-[3px] focus-visible:ring-brand/20';
 
 const submitClassName =
     'flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-coral px-5 text-sm font-extrabold text-surface transition-[filter,box-shadow] hover:brightness-95 hover:shadow-lg motion-reduce:transition-none';
@@ -149,12 +145,10 @@ export function MonthlyDealsDialog({ children }: { children: ReactElement }) {
                                     }}
                                     placeholder="you@example.com"
                                     autoComplete="email"
-                                    aria-invalid={Boolean(error)}
+                                    variant="soft"
+                                    invalid={Boolean(error)}
                                     aria-describedby={error ? errorId : noteId}
-                                    className={cn(
-                                        inputClassName,
-                                        error && 'border-error',
-                                    )}
+                                    className="h-14 rounded-2xl px-4 text-base"
                                 />
                                 {error && (
                                     <p

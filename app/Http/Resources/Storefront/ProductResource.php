@@ -54,7 +54,7 @@ class ProductResource extends JsonResource
             'warrantyInformation' => $product->warranty_information,
             'reviews' => $product->reviews ?? [],
             'isFeatured' => $product->is_featured,
-            'createdAt' => $product->created_at?->toDateString(),
+            'createdAt' => $product->created_at?->toISOString(),
         ];
     }
 }

@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             $this->call(BannerSeeder::class);
 
         $adminRole = Role::create(['name' => 'admin']); 
+        $staffRole = Role::create(['name' => 'staff']); 
         $customerRole  = Role::create(['name' => 'customer']); 
 
 
@@ -30,6 +31,14 @@ class DatabaseSeeder extends Seeder
             'email' => 'benardbenny90@gmail.com',
         ]); 
         $admin->assignRole($adminRole); 
+
+
+        $staff = User::factory()->create([
+            'name' => 'Staff User',
+            'email_verified_at' => now(),   
+            'email' => 'benardbenny60@gmail.com',
+        ]); 
+        $staff->assignRole($staffRole);
 
 
         $customer = User::factory()->create([

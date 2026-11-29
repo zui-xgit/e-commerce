@@ -14,6 +14,7 @@ import { useEffect, useState } from "react";
 import { useStorefrontCartStore } from "@/hooks/stores/use-storefront-cart-store";
 import { useCan } from "@/hooks/use-can";
 import { useInitials } from "@/hooks/use-initials";
+import { useSiteSettings } from "@/hooks/use-site-settings";
 import { storefrontToast } from "@/lib/storefront/storefront-toast";
 import { logout } from "@/routes";
 import { SharedPageProps } from "@/types/inertia-config";
@@ -159,6 +160,7 @@ export default function StorefrontHeader() {
     );
     const page = usePage<SharedPageProps>();
     const { hasRole, isUser } = useCan();
+    const { currency } = useSiteSettings();
 
     useEffect(() => {
         setIsHydrated(true);
@@ -195,7 +197,7 @@ export default function StorefrontHeader() {
                         <span>Shophub · Market preview</span>
                         <div className="flex items-center gap-3 sm:gap-4">
                             <span className="hidden lg:inline">
-                                Catalogue from your store · Prices in USD
+                                Catalogue from your store · Prices in {currency}
                             </span>
                             <MonthlyDealsDialog>
                                 <button

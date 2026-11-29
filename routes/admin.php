@@ -44,6 +44,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     // PEOPLE
     Route::get('admin/people/customers/index', [CustomerController::class, 'index'])->name('admin.customers.index');
     Route::get('admin/people/customers/show/{user:uuid}', [CustomerController::class, 'show'])->name('admin.customers.show');
+    Route::delete('admin/people/customers/{user:uuid}', [CustomerController::class, 'destroy'])->name('admin.customers.destroy');
     Route::get('admin/people/staff/index', [StaffController::class, 'index'])->name('admin.staff.index');
     Route::get('admin/people/staff/show/{user:uuid}', [StaffController::class, 'show'])->name('admin.staff.show');
 

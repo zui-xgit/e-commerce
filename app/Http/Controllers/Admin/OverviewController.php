@@ -21,35 +21,42 @@ class OverviewController extends Controller
         $end = $today->endOfDay();
 
         $dates = collect(range(0, self::WINDOW_DAYS - 1))
-            ->map(fn (int $offset): string => $start->addDays($offset)->toDateString());
+            ->map(fn (int $offset): string => $start->addDays($offset)->toISOString());
 
         $ordersByDay = DB::table('orders')
             ->selectRaw('DATE(created_at) as day, COUNT(*) as orders, COALESCE(SUM(total), 0) as value')
             ->whereBetween('created_at', [$start, $end])
             ->groupByRaw('DATE(created_at)')
             ->get()
-            ->keyBy('day');
+            ->mapWithKeys(fn (object $row): array => [
+                CarbonImmutable::parse((string) $row->day, 'UTC')->startOfDay()->toISOString() => $row,
+            ]);
 
         $confirmedByDay = DB::table('orders')
             ->selectRaw('DATE(confirmed_at) as day, COUNT(*) as total')
             ->whereNotNull('confirmed_at')
             ->whereBetween('confirmed_at', [$start, $end])
             ->groupByRaw('DATE(confirmed_at)')
-            ->pluck('total', 'day');
+            ->get()
+            ->mapWithKeys(fn (object $row): array => [
+                CarbonImmutable::parse((string) $row->day, 'UTC')->startOfDay()->toISOString() => (int) $row->total,
+            ]);
 
         $cancelledByDay = DB::table('orders')
             ->selectRaw('DATE(cancelled_at) as day, COUNT(*) as total')
             ->whereNotNull('cancelled_at')
             ->whereBetween('cancelled_at', [$start, $end])
             ->groupByRaw('DATE(cancelled_at)')
-            ->pluck('total', 'day');
+            ->get()
+            ->mapWithKeys(fn (object $row): array => [
+                CarbonImmutable::parse((string) $row->day, 'UTC')->startOfDay()->toISOString() => (int) $row->total,
+            ]);
 
         $series = $dates
             ->map(function (string $date) use ($ordersByDay, $confirmedByDay, $cancelledByDay): array {
                 $order = $ordersByDay->get($date);
 
                 return [
-                    'date' => $date,
                     'label' => CarbonImmutable::parse($date)->format('j M'),
                     'orders' => (int) ($order?->orders ?? 0),
                     'value' => (int) ($order?->value ?? 0),
@@ -102,8 +109,8 @@ class OverviewController extends Controller
         return Inertia::render('admin/overview', [
             'window' => [
                 'days' => self::WINDOW_DAYS,
-                'from' => $start->toDateString(),
-                'to' => $today->toDateString(),
+                'from' => $start->toISOString(),
+                'to' => $today->toISOString(),
             ],
             'stats' => [
                 'orders' => (int) ($range?->orders ?? 0),

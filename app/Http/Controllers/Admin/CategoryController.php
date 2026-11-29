@@ -60,7 +60,7 @@ class CategoryController extends Controller
                 'sort_order' => $category->sort_order,
                 'is_active' => $category->is_active,
                 'products_count' => $category->products_count,
-                'created_at' => $category->created_at?->toDateString(),
+                'created_at' => $category->created_at?->toISOString(),
             ]);
 
         return Inertia::render('admin/store/categories/index', [
@@ -93,7 +93,7 @@ class CategoryController extends Controller
                 'sort_order' => $category->sort_order,
                 'is_active' => $category->is_active,
                 'products_count' => $category->products_count,
-                'created_at' => $category->created_at?->toDateString(),
+                'created_at' => $category->created_at?->toISOString(),
                 'products' => $category->products->map(fn (Product $product): array => [
                     'uuid' => $product->uuid,
                     'title' => $product->title,

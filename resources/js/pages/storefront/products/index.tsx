@@ -271,7 +271,7 @@ export default function StorefrontProductsIndexPage() {
                                 </span>
                             </span>
                             <span className="text-xs font-semibold text-ink-muted">
-                                Prices in USD
+                                Prices in {currency}
                             </span>
                         </div>
                         <div className="mt-3 flex flex-wrap gap-2">
@@ -548,8 +548,7 @@ export default function StorefrontProductsIndexPage() {
                     aria-hidden="true"
                     className="size-2 rounded-full bg-mint"
                 />
-                Catalogue from your store · Prices stay in USD until a display
-                currency is chosen.
+                Catalogue from your store · Prices in {currency}.
             </p>
 
             {showCartRail && (

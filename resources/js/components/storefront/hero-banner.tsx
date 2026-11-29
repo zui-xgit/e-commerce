@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type TouchEvent } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Container } from '@/components/storefront/container';
 import { Heading } from '@/components/storefront/heading';
+import { useSiteSettings } from '@/hooks/use-site-settings';
 import { cn } from '@/lib/utils';
 import type { StorefrontBanner } from '@/types/storefront-banners';
 
@@ -23,6 +24,7 @@ export function HeroBanner({
     onBrowse,
     className,
 }: HeroBannerProps) {
+    const { currency } = useSiteSettings();
     const [activeBanner, setActiveBanner] = useState(0);
     const [isBannerHovered, setIsBannerHovered] = useState(false);
     const [isBannerFocused, setIsBannerFocused] = useState(false);
@@ -216,7 +218,7 @@ export function HeroBanner({
                                 aria-hidden="true"
                                 className="size-2 rounded-full bg-mint"
                             />
-                            Catalogue from your store · Prices in USD
+                            Catalogue from your store · Prices in {currency}
                         </p>
                     </div>
                 </div>

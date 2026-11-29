@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\Storefront\OrderResource;
 use App\Models\Order;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -76,7 +77,7 @@ class OrderController extends Controller
      */
     public function show(Request $request, Order $order): Response
     {
-        abort_unless((int) $order->user_id === (int) $request->user()->id, 404);
+        Gate::authorize('view-order', $order); 
 
         $order->load([
             'items:id,order_id,uuid,title,price,quantity,discount_percentage,thumbnail',

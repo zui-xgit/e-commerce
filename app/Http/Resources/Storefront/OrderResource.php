@@ -34,7 +34,7 @@ class OrderResource extends JsonResource
         return [
             'uuid' => (string) $order->uuid,
             'orderNumber' => (string) $order->order_number,
-            'placedOn' => $order->created_at?->toDateString() ?? '',
+            'placedOn' => $order->created_at?->toISOString() ?? '',
             'status' => $order->status->value,
             'items' => $this->whenLoaded('items', fn (): array => $items
                 ->map(fn (OrderItem $item): array => [

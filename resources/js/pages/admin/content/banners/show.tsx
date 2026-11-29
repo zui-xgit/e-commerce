@@ -6,6 +6,7 @@ import { BannerFormDialog } from "@/components/admin/banners/banner-form-dialog"
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { formatDate } from "@/lib/format-date";
 import admin from "@/routes/admin";
 import type { AdminBannerDetail } from "@/types/admin-banners";
 
@@ -117,11 +118,19 @@ export default function BannerShow({ banner }: { banner: AdminBannerDetail }) {
                                 />
                                 <Detail
                                     label="Created"
-                                    value={banner.created_at ?? "—"}
+                                    value={
+                                        banner.created_at
+                                            ? formatDate(banner.created_at)
+                                            : "—"
+                                    }
                                 />
                                 <Detail
                                     label="Updated"
-                                    value={banner.updated_at ?? "—"}
+                                    value={
+                                        banner.updated_at
+                                            ? formatDate(banner.updated_at)
+                                            : "—"
+                                    }
                                 />
                                 <Detail
                                     label="UUID"

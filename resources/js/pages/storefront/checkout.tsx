@@ -1,4 +1,4 @@
-﻿import { Link, useForm, usePage } from '@inertiajs/react';
+﻿import { Link, useForm, usePage } from "@inertiajs/react";
 import {
     ArrowLeft,
     ArrowRight,
@@ -10,31 +10,31 @@ import {
     ShieldCheck,
     ShoppingBag,
     Trash2,
-} from 'lucide-react';
-import type { FormEvent } from 'react';
-import type { SharedPageProps } from '@/types/inertia-config';
-import { useEffect, useRef, useState } from 'react';
-import InputError from '@/components/input-error';
-import { Authentication } from '@/components/storefront/authentication';
-import { StorefrontBreadcrumbs } from '@/components/storefront/breadcrumbs';
-import { Container } from '@/components/storefront/container';
-import { DeliveryAddressFields } from '@/components/storefront/delivery-address-fields';
-import { Heading } from '@/components/storefront/heading';
-import { Input } from '@/components/storefront/input';
-import { PageHeader } from '@/components/storefront/page-header';
-import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Label } from '@/components/ui/label';
-import { Spinner } from '@/components/ui/spinner';
-import { useSiteSettings } from '@/hooks/use-site-settings';
-import { store as placeOrderRoute } from '@/routes/checkout';
-import { useStorefrontCart } from '@/hooks/use-storefront-cart';
-import { useStorefrontCartStore } from '@/hooks/stores/use-storefront-cart-store';
-import { formatPrice } from '@/lib/storefront/format-price';
+} from "lucide-react";
+import type { FormEvent } from "react";
+import type { SharedPageProps } from "@/types/inertia-config";
+import { useEffect, useRef, useState } from "react";
+import InputError from "@/components/input-error";
+import { Authentication } from "@/components/storefront/authentication";
+import { StorefrontBreadcrumbs } from "@/components/storefront/breadcrumbs";
+import { Container } from "@/components/storefront/container";
+import { DeliveryAddressFields } from "@/components/storefront/delivery-address-fields";
+import { Heading } from "@/components/storefront/heading";
+import { Input } from "@/components/storefront/input";
+import { PageHeader } from "@/components/storefront/page-header";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { Spinner } from "@/components/ui/spinner";
+import { useSiteSettings } from "@/hooks/use-site-settings";
+import { store as placeOrderRoute } from "@/routes/checkout";
+import { useStorefrontCart } from "@/hooks/use-storefront-cart";
+import { useStorefrontCartStore } from "@/hooks/stores/use-storefront-cart-store";
+import { formatPrice } from "@/lib/storefront/format-price";
 import type {
     DeliveryAddressErrors,
     DeliveryAddressValues,
-} from '@/lib/storefront/delivery-address';
+} from "@/lib/storefront/delivery-address";
 
 const FOLLOW_UP_LABEL = "We'll call you first";
 const FOLLOW_UP_HINT = "We'll arrange payment together when we're in touch.";
@@ -64,47 +64,47 @@ type CheckoutFormData = {
 type CheckoutFormKey = keyof CheckoutFormData;
 type CheckoutTextFormKey = Exclude<
     CheckoutFormKey,
-    'policies' | 'items' | 'userUuid'
+    "policies" | "items" | "userUuid"
 >;
 
 const EMPTY_FORM_DATA: CheckoutFormData = {
-    email: '',
+    email: "",
     items: [],
-    deliveryCountry: '',
-    deliveryName: '',
-    deliveryCompany: '',
-    deliveryAddress: '',
-    deliveryCity: '',
-    deliveryPostalCode: '',
-    deliveryPhone: '',
+    deliveryCountry: "",
+    deliveryName: "",
+    deliveryCompany: "",
+    deliveryAddress: "",
+    deliveryCity: "",
+    deliveryPostalCode: "",
+    deliveryPhone: "",
     policies: false,
 };
 
 const ADDRESS_FORM_KEYS = {
-    country: 'deliveryCountry',
-    name: 'deliveryName',
-    company: 'deliveryCompany',
-    address: 'deliveryAddress',
-    city: 'deliveryCity',
-    postalCode: 'deliveryPostalCode',
-    phone: 'deliveryPhone',
-    email: 'email',
+    country: "deliveryCountry",
+    name: "deliveryName",
+    company: "deliveryCompany",
+    address: "deliveryAddress",
+    city: "deliveryCity",
+    postalCode: "deliveryPostalCode",
+    phone: "deliveryPhone",
+    email: "email",
 } as const satisfies Record<keyof DeliveryAddressValues, CheckoutTextFormKey>;
 
 const FIELD_IDS: Partial<Record<CheckoutFormKey, string>> = {
-    deliveryCountry: 'delivery-country',
-    deliveryName: 'delivery-name',
-    deliveryCompany: 'delivery-company',
-    deliveryAddress: 'delivery-address',
-    deliveryCity: 'delivery-city',
-    deliveryPostalCode: 'delivery-postal-code',
-    deliveryPhone: 'delivery-phone',
-    email: 'delivery-email',
-    policies: 'accept-policies',
+    deliveryCountry: "delivery-country",
+    deliveryName: "delivery-name",
+    deliveryCompany: "delivery-company",
+    deliveryAddress: "delivery-address",
+    deliveryCity: "delivery-city",
+    deliveryPostalCode: "delivery-postal-code",
+    deliveryPhone: "delivery-phone",
+    email: "delivery-email",
+    policies: "accept-policies",
 };
 
 const policyLinkClassName =
-    'rounded-sm font-semibold text-brand underline decoration-line underline-offset-4 hover:text-brand-deep focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:outline-none';
+    "rounded-sm font-semibold text-brand underline decoration-line underline-offset-4 hover:text-brand-deep focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:outline-none";
 
 function PolicyLink({ href, label }: { href: string; label: string }) {
     return (
@@ -149,7 +149,7 @@ function formFromAddress(
 }
 
 const checkboxClass =
-    'mt-0.5 size-5 shrink-0 cursor-pointer rounded-md border-line bg-surface text-surface data-[state=checked]:border-brand data-[state=checked]:bg-brand data-[state=checked]:text-surface focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:outline-none! focus-visible:ring-offset-surface';
+    "mt-0.5 size-5 shrink-0 cursor-pointer rounded-md border-line bg-surface text-surface data-[state=checked]:border-brand data-[state=checked]:bg-brand data-[state=checked]:text-surface focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:outline-none! focus-visible:ring-offset-surface";
 
 function CheckoutTopBar() {
     return (
@@ -463,8 +463,8 @@ export default function StorefrontCheckoutPage() {
         updateText(ADDRESS_FORM_KEYS[field], value);
 
     const updatePolicies = (value: boolean) => {
-        form.setData('policies', value);
-        form.clearErrors('policies');
+        form.setData("policies", value);
+        form.clearErrors("policies");
     };
 
     const submit = (event: FormEvent<HTMLFormElement>) => {
@@ -487,7 +487,7 @@ export default function StorefrontCheckoutPage() {
         }));
 
         form.post(placeOrderRoute().url, {
-            preserveScroll: true,
+            preserveScroll: "errors",
             preserveState: true,
             onSuccess: () => clearCart(),
             onError: (errors) => {
@@ -508,14 +508,14 @@ export default function StorefrontCheckoutPage() {
 
     const ctaHint = (() => {
         if (form.hasErrors) {
-            return 'Check the highlighted fields to continue.';
+            return "Check the highlighted fields to continue.";
         }
-        return 'Your order details will be saved. No payment is taken.';
+        return "Your order details will be saved. No payment is taken.";
     })();
 
     const updateQuantity = (uuid: string, raw: string, stock: number) => {
-        if (raw === '') {
-            setQuantityDrafts((drafts) => ({ ...drafts, [uuid]: '' }));
+        if (raw === "") {
+            setQuantityDrafts((drafts) => ({ ...drafts, [uuid]: "" }));
             return;
         }
 
@@ -548,12 +548,12 @@ export default function StorefrontCheckoutPage() {
 
     const headerDescription =
         !hydrated || isLoading
-            ? 'Getting your saved picks ready for review.'
+            ? "Getting your saved picks ready for review."
             : hasError
               ? "We couldn't load the items saved on this device."
               : itemCount === 0
-                ? 'Your cart is empty.'
-                : `${itemCount} ${itemCount === 1 ? 'item' : 'items'} ready for review — adjust anything before placing your order.`;
+                ? "Your cart is empty."
+                : `${itemCount} ${itemCount === 1 ? "item" : "items"} ready for review — adjust anything before placing your order.`;
 
     return (
         <div className="storefront min-h-screen bg-surface text-ink">
@@ -590,8 +590,8 @@ export default function StorefrontCheckoutPage() {
                                             Order summary
                                         </Heading>
                                         <span className="text-xs font-bold text-ink-muted">
-                                            {itemCount}{' '}
-                                            {itemCount === 1 ? 'item' : 'items'}
+                                            {itemCount}{" "}
+                                            {itemCount === 1 ? "item" : "items"}
                                         </span>
                                     </div>
                                     <ul className="divide-y divide-line">
@@ -639,7 +639,7 @@ export default function StorefrontCheckoutPage() {
                                                                     {formatPrice(
                                                                         product.discountedPrice,
                                                                         currency,
-                                                                    )}{' '}
+                                                                    )}{" "}
                                                                     each
                                                                 </p>
                                                             </div>
@@ -933,8 +933,8 @@ export default function StorefrontCheckoutPage() {
                                                     aria-invalid={policyError}
                                                     aria-describedby={
                                                         policyError
-                                                            ? 'policy-hint policy-error'
-                                                            : 'policy-hint'
+                                                            ? "policy-hint policy-error"
+                                                            : "policy-hint"
                                                     }
                                                     className={checkboxClass}
                                                 />
@@ -942,12 +942,12 @@ export default function StorefrontCheckoutPage() {
                                                     htmlFor="accept-policies"
                                                     className="cursor-pointer text-sm leading-relaxed font-normal text-ink sm:text-xs"
                                                 >
-                                                    I agree to the{' '}
+                                                    I agree to the{" "}
                                                     <PolicyLink
                                                         href="/policies/terms"
                                                         label="Terms of service"
-                                                    />{' '}
-                                                    and{' '}
+                                                    />{" "}
+                                                    and{" "}
                                                     <PolicyLink
                                                         href="/policies/privacy"
                                                         label="Privacy policy"
@@ -959,16 +959,16 @@ export default function StorefrontCheckoutPage() {
                                                 id="policy-hint"
                                                 className="text-xs leading-relaxed text-ink-muted sm:col-start-2 sm:text-[11px]"
                                             >
-                                                You can also read the{' '}
+                                                You can also read the{" "}
                                                 <PolicyLink
                                                     href="/policies/shipping"
                                                     label="Shipping policy"
-                                                />{' '}
-                                                and{' '}
+                                                />{" "}
+                                                and{" "}
                                                 <PolicyLink
                                                     href="/policies/refund"
                                                     label="Refund policy"
-                                                />{' '}
+                                                />{" "}
                                                 before you continue.
                                             </p>
                                             <InputError

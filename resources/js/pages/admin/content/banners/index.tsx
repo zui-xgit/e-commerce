@@ -15,6 +15,7 @@ import Heading from "@/components/heading";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { formatDate } from "@/lib/format-date";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -241,7 +242,9 @@ export default function BannersIndex({
                                             </Badge>
                                         </TableCell>
                                         <TableCell className="hidden text-xs text-muted-foreground xl:table-cell">
-                                            {banner.created_at ?? "—"}
+                                            {banner.created_at
+                                                ? formatDate(banner.created_at)
+                                                : "—"}
                                         </TableCell>
                                         <TableCell
                                             className="pr-4 text-right"

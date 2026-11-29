@@ -25,11 +25,11 @@ import {
 } from "@/components/ui/card";
 import { useSiteSettings } from "@/hooks/use-site-settings";
 import { formatProductPrice } from "@/lib/admin-products";
+import { formatDate } from "@/lib/format-date";
 import admin from "@/routes/admin";
 import type { Currency } from "@/types/site-settings";
 
 type DailyPoint = {
-    date: string;
     label: string;
     orders: number;
     value: number;
@@ -231,8 +231,8 @@ export default function Overview({
                             Orders & order value
                         </CardTitle>
                         <CardDescription>
-                            Orders placed from {windowInfo.from} to{" "}
-                            {windowInfo.to}
+                            Orders placed from {formatDate(windowInfo.from)} to{" "}
+                            {formatDate(windowInfo.to)}
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="px-3 pt-4 pb-4 sm:px-5">
