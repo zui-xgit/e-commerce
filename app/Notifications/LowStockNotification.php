@@ -10,15 +10,12 @@ use Illuminate\Notifications\Notification;
 
 class LowStockNotification extends Notification
 {
-    use Queueable;  
+    use Queueable;
 
     /**
      * Create a new notification instance.
      */
-
-
-
-    public function __construct(public Product $product){}
+    public function __construct( public Product $product) {}
 
     /**
      * Get the notification's delivery channels.
@@ -51,8 +48,7 @@ class LowStockNotification extends Notification
         return [
             'title' => $this->product->stock_status->label(),
             'message' => "{$this->product->title} has {$this->product->stock} left.",
-            'href' => route('admin.products.index'),
-            'product_uuid' => $this->product->uuid,
+            'href' => route('admin.products.show', $this->product->uuid, false),
             'stock_status' => $this->product->stock_status->value,
         ];
     }

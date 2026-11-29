@@ -17,7 +17,7 @@ return new class extends Migration
 
             $table->uuid('uuid')->unique();
             
-            $table->foreignIdFor(User::class)->nullable()->constrained()->cascadeOnDelete();
+            $table->foreignIdFor(User::class)->nullable()->constrained()->nullOnDelete();
             $table->string('order_number')->unique();
             $table->enum('status', ['pending', 'cancelled',  'processed'])->default('pending');
 

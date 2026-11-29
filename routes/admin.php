@@ -41,8 +41,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::put('admin/categories/{category:uuid}', [CategoryController::class, 'update'])->name('admin.categories.update');
     Route::delete('admin/categories/{category:uuid}', [CategoryController::class, 'destroy'])->name('admin.categories.destroy');
 
-
-    // PEOPLE 
+    // PEOPLE
     Route::get('admin/people/customers/index', [CustomerController::class, 'index'])->name('admin.customers.index');
     Route::get('admin/people/customers/show/{user:uuid}', [CustomerController::class, 'show'])->name('admin.customers.show');
     Route::get('admin/people/staff/index', [StaffController::class, 'index'])->name('admin.staff.index');
@@ -62,8 +61,12 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         ->name('admin.site-settings.update');
 
     Route::get('/admin/notifications', [NotificationController::class, 'notifications'])
-        ->name('admin.notifications');     
+        ->name('admin.notifications');
+    Route::post('/admin/notifications/read-all', [NotificationController::class, 'markAllRead'])
+        ->name('admin.notifications.read-all');
+    Route::post('/admin/notifications/{notification}/read', [NotificationController::class, 'markRead'])
+        ->name('admin.notifications.read');
 
     Route::get('/admin/logs', [LogController::class, 'logs'])
-        ->name('admin.logs'); 
+        ->name('admin.logs');
 });

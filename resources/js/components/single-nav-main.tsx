@@ -8,13 +8,13 @@ import {
 import { useCurrentUrl } from "@/hooks/use-current-url";
 import { LucideIcon } from "lucide-react";
 import type { InertiaLinkProps } from "@inertiajs/react";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 
 export type NavItem = {
     title: string;
     href: NonNullable<InertiaLinkProps["href"]>;
     icon: LucideIcon | null;
-    badge?: number;
+    badge?: number | null;
 };
 
 const SingleNavMain = ({ title, href, icon: Icon, badge }: NavItem) => {
@@ -22,7 +22,7 @@ const SingleNavMain = ({ title, href, icon: Icon, badge }: NavItem) => {
     const { isCurrentUrl } = useCurrentUrl();
 
     return (
-        <SidebarMenuItem key={title}>
+        <SidebarMenuItem>
             <SidebarMenuButton
                 asChild
                 isActive={isCurrentUrl(href)}
@@ -34,14 +34,14 @@ const SingleNavMain = ({ title, href, icon: Icon, badge }: NavItem) => {
                 </Link>
             </SidebarMenuButton>
 
-            {badge !== undefined && badge > 0 && (
+            {(badge ?? 0) > 0 && (
                 <SidebarMenuBadge
                     className={cn(
                         "h-5 min-w-5 rounded-full bg-destructive px-1.5 text-[11px] font-semibold text-white shadow-sm",
                         "peer-hover/menu-button:text-white peer-data-[active=true]/menu-button:text-white",
                     )}
                 >
-                    {badge > 99 ? "99+" : badge}
+                    {badge! > 99 ? "99+" : badge}
                 </SidebarMenuBadge>
             )}
         </SidebarMenuItem>

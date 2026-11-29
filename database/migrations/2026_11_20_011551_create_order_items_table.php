@@ -18,7 +18,6 @@ return new class extends Migration
 
             $table->uuid('uuid')->unique();
             $table->foreignIdFor(Order::class)->constrained()->cascadeOnDelete();
-
              // Nullable so old orders survive if a product is removed.
             $table->foreignIdFor(Product::class)->nullable()->constrained()->nullOnDelete();
 

@@ -27,7 +27,6 @@ import {
     TableRow,
 } from "@/components/ui/table";
 import { useSiteSettings } from "@/hooks/use-site-settings";
-import { formatOrderDate } from "@/lib/admin-orders";
 import { formatProductPrice } from "@/lib/admin-products";
 import admin from "@/routes/admin";
 import type {
@@ -35,6 +34,7 @@ import type {
     AdminOrderListItem,
     AdminOrdersIndexProps,
 } from "@/types/admin-orders";
+import { formatDate } from "@/lib/format-date";
 
 const EMPTY_FILTERS: AdminOrderFilters = {
     search: "",
@@ -322,9 +322,7 @@ export default function OrdersIndex({
                                                 </div>
                                             </TableCell>
                                             <TableCell className="text-xs text-muted-foreground">
-                                                {formatOrderDate(
-                                                    order.placedAt,
-                                                )}
+                                                {formatDate(order.placedAt)}
                                             </TableCell>
                                             <TableCell
                                                 className="pr-4 text-right"

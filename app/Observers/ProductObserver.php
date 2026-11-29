@@ -6,6 +6,7 @@ use App\Enums\StockStatus;
 use App\Models\Product;
 use App\Models\User;
 use App\Notifications\LowStockNotification;
+use App\Support\SiteSettings;
 use Illuminate\Support\Facades\Notification;
 
 class ProductObserver
@@ -15,7 +16,7 @@ class ProductObserver
      */
     public function created(Product $product): void
     {
-        //
+        $this->notifyAdminsIfLowStock($product);
     }
 
     /**
@@ -23,10 +24,42 @@ class ProductObserver
      */
     public function updated(Product $product): void
     {
-        if($product->stock_status === StockStatus::LowStock) {
-            $users = User::role(['admin'])->get();
-            Notification::send($users, new LowStockNotification($product));
+        // Only a stock change can move a product into the low-stock range.
+        if (! $product->wasChanged('stock')) {
+            return;
         }
+
+        $threshold = SiteSettings::lowStockThreshold();
+        $previousStatus = StockStatus::fromStock((int) $product->getOriginal('stock'), $threshold);
+
+        // Do not alert again if it was already low before this save.
+        if ($previousStatus === StockStatus::LowStock) {
+            return;
+        }
+
+        $this->notifyAdminsIfLowStock($product);
+    }
+
+    /**
+     * Send one database notification to every admin, if the product is low.
+     */
+    private function notifyAdminsIfLowStock(Product $product): void
+    {
+        // Compute this directly: the stock_status accessor can be cached on a
+        // model instance that was used before the save.
+        $status = StockStatus::fromStock((int) $product->stock, SiteSettings::lowStockThreshold());
+
+        if ($status !== StockStatus::LowStock) {
+            return;
+        }
+
+        $admins = User::role(['admin'])->get();
+
+        if ($admins->isEmpty()) {
+            return;
+        }
+
+        Notification::send($admins, new LowStockNotification($product));
     }
 
     /**

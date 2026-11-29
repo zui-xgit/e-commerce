@@ -22,10 +22,11 @@ import {
     TableRow,
 } from "@/components/ui/table";
 import { useSiteSettings } from "@/hooks/use-site-settings";
-import { formatOrderDate, unitsLabel } from "@/lib/admin-orders";
+import { unitsLabel } from "@/lib/admin-orders";
 import { formatProductPrice } from "@/lib/admin-products";
 import admin from "@/routes/admin";
 import type { AdminOrderDetail, AdminOrderItem } from "@/types/admin-orders";
+import { formatDate } from "@/lib/format-date";
 
 function Detail({ label, value }: { label: string; value: ReactNode }) {
     return (
@@ -140,7 +141,7 @@ export default function OrderShow({ order }: { order: AdminOrderDetail }) {
                                     {order.orderNumber}
                                 </h1>
                                 <p className="text-sm text-muted-foreground">
-                                    Placed {formatOrderDate(order.placedAt)}
+                                    Placed {formatDate(order.placedAt)}
                                 </p>
                             </div>
                             <OrderStatusBadge status={order.status} />
@@ -499,18 +500,18 @@ export default function OrderShow({ order }: { order: AdminOrderDetail }) {
                             <CardContent className="space-y-4 p-5">
                                 <Detail
                                     label="Placed"
-                                    value={formatOrderDate(order.placedAt)}
+                                    value={formatDate(order.placedAt)}
                                 />
                                 {order.confirmedAt && (
                                     <Detail
                                         label="Confirmed"
-                                        value={`${formatOrderDate(order.confirmedAt)}${order.confirmedBy ? ` · ${order.confirmedBy}` : ""}`}
+                                        value={`${formatDate(order.confirmedAt)}${order.confirmedBy ? ` · ${order.confirmedBy}` : ""}`}
                                     />
                                 )}
                                 {order.cancelledAt && (
                                     <Detail
                                         label="Cancelled"
-                                        value={`${formatOrderDate(order.cancelledAt)}${order.cancelledBy ? ` · ${order.cancelledBy}` : ""}`}
+                                        value={`${formatDate(order.cancelledAt)}${order.cancelledBy ? ` · ${order.cancelledBy}` : ""}`}
                                     />
                                 )}
                                 {order.cancellationReason && (

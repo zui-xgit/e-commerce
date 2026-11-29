@@ -1,11 +1,8 @@
-import { usePage } from "@inertiajs/react";
-
 import AppLogoIcon from "@/components/app-logo-icon";
-import { SharedPageProps } from "@/types/inertia-config";
+import { useSiteSettings } from "@/hooks/use-site-settings";
 
 export default function AppLogo() {
-    const { settings } = usePage<SharedPageProps>().props;
-
+    const settings = useSiteSettings();
     const site_name = settings.site_name;
 
     return (

@@ -1,15 +1,12 @@
-import { Link } from "@inertiajs/react";
+import { Link, usePage } from "@inertiajs/react";
 import {
     Bell,
-    CreditCard,
-    FileText,
     ImageIcon,
     Images,
     LayoutGrid,
     Package,
     ScrollText,
     ShoppingBag,
-    SlidersHorizontal,
     Store,
     Tags,
     UserCog,
@@ -28,11 +25,11 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
-    useSidebar,
 } from "@/components/ui/sidebar";
 import type { NavItem } from "@/types";
 import admin from "@/routes/admin";
 import SingleNavMain from "./single-nav-main";
+import { SharedPageProps } from "@/types/inertia-config";
 
 const topItems: NavItem[] = [
     {
@@ -77,6 +74,8 @@ const settingsItems: NavItem[] = [
 ];
 
 export function AppSidebar() {
+    const { auth } = usePage<SharedPageProps>().props;
+    const unreadNotificationsCount = auth.unreadNotificationsCount;
     return (
         <Sidebar collapsible="icon" variant="inset">
             <SidebarHeader>
@@ -109,7 +108,7 @@ export function AppSidebar() {
                             title="Notifications"
                             href={admin.notifications()}
                             icon={Bell}
-                            badge={300}
+                            badge={unreadNotificationsCount}
                         />
                         <SingleNavMain
                             title="Logs"

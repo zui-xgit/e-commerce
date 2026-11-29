@@ -289,7 +289,7 @@ class SampleCatalogSeeder extends Seeder
     {
         $disk = Storage::disk('public');
 
-        foreach (['categories', 'products'] as $directory) {
+        foreach (['categories', 'products', 'site'] as $directory) {
             $disk->deleteDirectory($directory);
         }
     }
