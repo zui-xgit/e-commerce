@@ -4,6 +4,7 @@ namespace Tests\Unit;
 
 use App\Enums\StockStatus;
 use App\Http\Resources\Storefront\ProductResource;
+use App\Models\Category;
 use App\Models\Product;
 use App\Models\SiteSetting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -63,9 +64,42 @@ class StockStatusTest extends TestCase
             ['in_stock', 'low_stock', 'out_of_stock'],
             StockStatus::values(),
         );
-        $this->assertSame([1, 4], StockStatus::lowStockRange(5));
         $this->assertSame('In Stock', StockStatus::InStock->label());
         $this->assertSame('Low Stock', StockStatus::LowStock->label());
         $this->assertSame('Out of Stock', StockStatus::OutOfStock->label());
+    }
+
+    public function test_the_low_stock_query_matches_the_enum_at_any_threshold(): void
+    {
+        $category = Category::create(['name' => 'Bags']);
+        $stocks = [0, 1, 2, 4, 5];
+
+        foreach ($stocks as $index => $stock) {
+            Product::create([
+                'category_id' => $category->id,
+                'title' => "Low stock product {$index}",
+                'price' => 1000,
+                'sku' => "LOW-STOCK-{$stock}",
+                'minimum_order_quantity' => 1,
+                'stock' => $stock,
+            ]);
+        }
+
+        foreach ([0, 1, 2, 5] as $threshold) {
+            SiteSetting::set('low_stock_threshold', (string) $threshold, 'string', 'inventory');
+
+            $expected = collect($stocks)
+                ->filter(fn (int $stock): bool => StockStatus::fromStock($stock, $threshold) === StockStatus::LowStock)
+                ->values()
+                ->all();
+
+            $actual = Product::lowStock()
+                ->orderBy('stock')
+                ->pluck('stock')
+                ->map(fn (mixed $stock): int => (int) $stock)
+                ->all();
+
+            $this->assertSame($expected, $actual, "threshold {$threshold}");
+        }
     }
 }

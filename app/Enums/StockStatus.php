@@ -8,12 +8,6 @@ enum StockStatus: string
     case LowStock = 'low_stock';
     case OutOfStock = 'out_of_stock';
 
-    /** @return array{int, int} */
-    public static function lowStockRange(int $threshold): array
-    {
-        return [1, $threshold - 1];
-    }
-
     public static function fromStock(int $stock, int $lowStockThreshold): self
     {
         if ($stock < 1) {

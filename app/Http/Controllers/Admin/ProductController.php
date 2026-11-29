@@ -2,13 +2,11 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Enums\StockStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ProductSaveRequest;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductImage;
-use App\Support\SiteSettings;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -34,8 +32,6 @@ class ProductController extends Controller
             'status' => (string) $request->input('status', 'all'),
             'sort' => (string) $request->input('sort', 'newest'),
         ];
-
-        $lowStockRange = StockStatus::lowStockRange(SiteSettings::lowStockThreshold());
 
         $query = Product::query()
             ->with(['category:id,uuid,name', 'images']);
@@ -65,7 +61,7 @@ class ProductController extends Controller
             'inactive' => $query->where('is_active', false),
             'featured' => $query->where('is_featured', true),
             'out_of_stock' => $query->where('stock', '<', 1),
-            'low_stock' => $query->whereBetween('stock', $lowStockRange),
+            'low_stock' => $query->lowStock(),
             default => null,
         };
 
@@ -120,7 +116,7 @@ class ProductController extends Controller
                 'all' => Product::count(),
                 'active' => Product::where('is_active', true)->count(),
                 'out_of_stock' => Product::where('stock', '<', 1)->count(),
-                'low_stock' => Product::whereBetween('stock', $lowStockRange)->count(),
+                'low_stock' => Product::lowStock()->count(),
             ],
         ]);
     }

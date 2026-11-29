@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -80,6 +81,20 @@ class Product extends Model
         static::creating(function (Product $product): void {
             $product->uuid ??= (string) Str::uuid();
         });
+    }
+
+    /**
+     * Products counted as low stock in the admin catalogue.
+     *
+     * Mirrors StockStatus::fromStock(): stock must be positive and below the
+     * configured threshold. A threshold of 1 or less simply matches nothing.
+     *
+     * @param  Builder<Product>  $query
+     */
+    public function scopeLowStock(Builder $query): void
+    {
+        $query->where('stock', '>', 0)
+            ->where('stock', '<', SiteSettings::lowStockThreshold());
     }
 
     /** @return BelongsTo<Category, $this> */

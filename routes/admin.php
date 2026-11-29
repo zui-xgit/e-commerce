@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\BannerController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\LogController;
+use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\OverviewController;
 use App\Http\Controllers\Admin\ProductController;
@@ -59,6 +60,9 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         ->name('admin.site-settings.edit');
     Route::put('/admin/site-settings', [SiteSettingsController::class, 'update'])
         ->name('admin.site-settings.update');
+
+    Route::get('/admin/notifications', [NotificationController::class, 'notifications'])
+        ->name('admin.notifications');     
 
     Route::get('/admin/logs', [LogController::class, 'logs'])
         ->name('admin.logs'); 

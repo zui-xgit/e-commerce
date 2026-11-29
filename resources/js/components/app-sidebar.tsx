@@ -22,13 +22,17 @@ import {
     Sidebar,
     SidebarContent,
     SidebarFooter,
+    SidebarGroup,
+    SidebarGroupLabel,
     SidebarHeader,
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
+    useSidebar,
 } from "@/components/ui/sidebar";
 import type { NavItem } from "@/types";
 import admin from "@/routes/admin";
+import SingleNavMain from "./single-nav-main";
 
 const topItems: NavItem[] = [
     {
@@ -56,13 +60,13 @@ const contentItems: NavItem[] = [
 
 const settingsItems: NavItem[] = [
     {
-        title: "Shop",
+        title: "Site",
         href: admin.siteSettings.edit().url,
         icon: Store,
     },
     {
-        title: "Alerts",
-        href: "#",
+        title: "Notifications",
+        href: admin.notifications().url,
         icon: Bell,
     },
     {
@@ -92,7 +96,28 @@ export function AppSidebar() {
                 <NavMain groupLable="Store" items={storeItems} />
                 <NavMain groupLable="People" items={peopleItems} />
                 <NavMain groupLable="Content" items={contentItems} />
-                <NavMain groupLable="Settings" items={settingsItems} />
+
+                <SidebarGroup className="px-2 py-0">
+                    <SidebarGroupLabel>Settings</SidebarGroupLabel>
+                    <SidebarMenu>
+                        <SingleNavMain
+                            title="Site"
+                            href={admin.siteSettings.edit()}
+                            icon={Store}
+                        />
+                        <SingleNavMain
+                            title="Notifications"
+                            href={admin.notifications()}
+                            icon={Bell}
+                            badge={300}
+                        />
+                        <SingleNavMain
+                            title="Logs"
+                            href={admin.logs()}
+                            icon={ScrollText}
+                        />
+                    </SidebarMenu>
+                </SidebarGroup>
             </SidebarContent>
 
             <SidebarFooter>
