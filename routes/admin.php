@@ -66,6 +66,10 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         ->name('admin.notifications.read-all');
     Route::post('/admin/notifications/{notification}/read', [NotificationController::class, 'markRead'])
         ->name('admin.notifications.read');
+    Route::delete('/admin/notifications', [NotificationController::class, 'deleteAllNotifications'])
+        ->name('admin.notifications.delete-all');
+    Route::delete('/admin/notifications/{notification}', [NotificationController::class, 'deleteNotification'])
+        ->name('admin.notifications.delete');
 
     Route::get('/admin/logs', [LogController::class, 'logs'])
         ->name('admin.logs');

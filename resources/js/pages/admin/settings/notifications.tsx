@@ -132,17 +132,25 @@ function NotificationRow({
                         <Check />
                     </Button>
                 )}
-                <Button
-                    variant="ghost"
-                    size="icon"
-                    className="size-8 text-muted-foreground hover:text-destructive"
-                    title="Delete"
-                    aria-label="Delete notification"
-                    disabled={busy}
-                    onClick={onDelete}
+
+                <ConfirmDialog
+                    title="Delete notification ? "
+                    description="This notification will be removed from your list."
+                    confirmLabel="Delete"
+                    destructive
+                    onConfirm={onDelete}
                 >
-                    <Trash2 />
-                </Button>
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        className="size-8 text-muted-foreground hover:text-destructive"
+                        title="Delete"
+                        aria-label="Delete notification"
+                        disabled={busy}
+                    >
+                        <Trash2 />
+                    </Button>
+                </ConfirmDialog>
             </div>
         </li>
     );
@@ -155,7 +163,6 @@ export default function Notifications({
 }: NotificationsPageProps) {
     const [busy, setBusy] = useState(false);
     const [loading, setLoading] = useState(false);
-    const [deleteAllOpen, setDeleteAllOpen] = useState(false);
     const disabled = busy || loading;
 
     const send = (method: "post" | "delete", url: string) =>
@@ -232,19 +239,19 @@ export default function Notifications({
                             Mark all read
                         </Button>
 
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            disabled={counts.total === 0 || disabled}
-                            onClick={() => setDeleteAllOpen(true)}
-                        >
-                            <Trash2 />
-                            Delete all
-                        </Button>
                         <ConfirmDialog
-                            open={deleteAllOpen}
-                            onOpenChange={setDeleteAllOpen}
+                            trigger={
+                                <Button
+                                    variant="outline"
+                                    size="sm"
+                                    disabled={counts.total === 0 || disabled}
+                                >
+                                    <Trash2 />
+                                    Delete all
+                                </Button>
+                            }
                             title="Delete all notifications?"
+                            destructive
                             description={
                                 <>
                                     This permanently removes all {counts.total}{" "}
@@ -253,7 +260,12 @@ export default function Notifications({
                                 </>
                             }
                             confirmLabel="Delete all"
-                            onConfirm={() => {}}
+                            onConfirm={() =>
+                                send(
+                                    "delete",
+                                    admin.notifications.deleteAll().url,
+                                )
+                            }
                         />
                     </div>
                 </div>
@@ -344,7 +356,14 @@ export default function Notifications({
                                             ).url,
                                         )
                                     }
-                                    onDelete={() => {}}
+                                    onDelete={() =>
+                                        send(
+                                            "delete",
+                                            admin.notifications.delete(
+                                                notification.id,
+                                            ).url,
+                                        )
+                                    }
                                 />
                             ))}
                         </ul>

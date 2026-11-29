@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { Button } from '@/components/ui/button';
+import { useState, type ReactNode } from "react";
+import { Button } from "@/components/ui/button";
 import {
     Dialog,
     DialogContent,
@@ -7,17 +7,20 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-} from '@/components/ui/dialog';
+    DialogTrigger,
+} from "@/components/ui/dialog";
 
 type ConfirmDialogProps = {
-    open: boolean;
-    onOpenChange: (open: boolean) => void;
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
     title: string;
     description: ReactNode;
     confirmLabel?: string;
     cancelLabel?: string;
     destructive?: boolean;
-    size?: 'default' | 'wide';
+    size?: "default" | "wide";
+    trigger?: ReactNode;
+    children?: ReactNode;
     onConfirm: () => void;
 };
 
@@ -26,21 +29,37 @@ export function ConfirmDialog({
     onOpenChange,
     title,
     description,
-    confirmLabel = 'Confirm',
-    cancelLabel = 'Cancel',
+    confirmLabel = "Confirm",
+    cancelLabel = "Cancel",
     destructive = false,
-    size = 'default',
+    size = "default",
+    trigger,
+    children,
     onConfirm,
 }: ConfirmDialogProps) {
+    const [internalOpen, setInternalOpen] = useState(false);
+    const isControlled = open !== undefined;
+    const currentOpen = isControlled ? open : internalOpen;
+
+    const updateOpen = (nextOpen: boolean) => {
+        if (!isControlled) {
+            setInternalOpen(nextOpen);
+        }
+        onOpenChange?.(nextOpen);
+    };
+
     const handleConfirm = () => {
-        onOpenChange(false);
+        updateOpen(false);
         onConfirm();
     };
 
     return (
-        <Dialog open={open} onOpenChange={onOpenChange}>
+        <Dialog open={currentOpen} onOpenChange={updateOpen}>
+            {(trigger || children) && (
+                <DialogTrigger asChild>{trigger ?? children}</DialogTrigger>
+            )}
             <DialogContent
-                className={size === 'wide' ? 'sm:max-w-4xl' : 'sm:max-w-sm'}
+                className={size === "wide" ? "sm:max-w-4xl" : "sm:max-w-sm"}
                 showCloseButton={false}
             >
                 <DialogHeader>
@@ -53,13 +72,13 @@ export function ConfirmDialog({
                     <Button
                         type="button"
                         variant="outline"
-                        onClick={() => onOpenChange(false)}
+                        onClick={() => updateOpen(false)}
                     >
                         {cancelLabel}
                     </Button>
                     <Button
                         type="button"
-                        variant={destructive ? 'destructive' : 'default'}
+                        variant={destructive ? "destructive" : "default"}
                         onClick={handleConfirm}
                     >
                         {confirmLabel}
