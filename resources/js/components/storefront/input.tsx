@@ -30,7 +30,7 @@ export function storefrontInputClass({
     variant?: StorefrontInputVariant;
 } = {}) {
     return cn(
-        'border-line bg-surface text-ink selection:bg-brand selection:text-surface placeholder:text-ink-muted hover:border-brand focus-visible:border-brand focus-visible:ring-brand/20 focus-visible:outline-none! dark:bg-surface dark:placeholder:text-ink-muted file:text-ink',
+        'h-12 rounded-xl border-line bg-surface px-4 text-ink selection:bg-brand selection:text-surface file:text-ink placeholder:text-ink-muted hover:border-brand focus-visible:border-brand focus-visible:ring-brand/20 focus-visible:outline-none! dark:bg-surface dark:placeholder:text-ink-muted',
         variant === 'soft' && 'bg-surface-alt',
         variant === 'bare' &&
             'rounded-none border-0 bg-transparent px-0 text-center font-bold tabular-nums shadow-none hover:border-transparent focus-visible:border-transparent focus-visible:ring-0',

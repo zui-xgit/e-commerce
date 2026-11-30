@@ -6,6 +6,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -51,6 +52,18 @@ class User extends Authenticatable implements MustVerifyEmail
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Accounts with the customer role only. Privileged users are excluded.
+     *
+     * @param  Builder<User>  $query
+     */
+    public function scopeCustomers(Builder $query): Builder
+    {
+        return $query
+            ->whereHas('roles', fn ($roles) => $roles->where('name', 'customer'))
+            ->whereDoesntHave('roles', fn ($roles) => $roles->whereIn('name', ['admin', 'staff']));
     }
 
     

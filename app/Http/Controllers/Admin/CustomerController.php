@@ -26,7 +26,7 @@ class CustomerController extends Controller
                 : 'newest',
         ];
 
-        $query = $this->customerQuery()
+        $query = User::customers()
             ->with('deliveryInformation:id,user_id,phone')
             ->withCount('orders');
 
@@ -64,8 +64,8 @@ class CustomerController extends Controller
             'customers' => $customers,
             'filters' => $filters,
             'counts' => [
-                'all' => $this->customerQuery()->count(),
-                'withOrders' => $this->customerQuery()->has('orders')->count(),
+                'all' => User::customers()->count(),
+                'withOrders' => User::customers()->has('orders')->count(),
             ],
         ]);
     }
@@ -144,14 +144,6 @@ class CustomerController extends Controller
         ]);
 
         return redirect()->route('admin.customers.index');
-    }
-
-    /** Only genuine customers are in scope; privileged users are never deletable here. */
-    private function customerQuery()
-    {
-        return User::query()
-            ->whereHas('roles', fn ($roles) => $roles->where('name', 'customer'))
-            ->whereDoesntHave('roles', fn ($roles) => $roles->whereIn('name', ['admin', 'staff']));
     }
 
     private function ensureCustomer(User $user): void
