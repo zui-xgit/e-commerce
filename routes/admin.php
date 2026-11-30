@@ -45,8 +45,13 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('admin/people/customers/index', [CustomerController::class, 'index'])->name('admin.customers.index');
     Route::get('admin/people/customers/show/{user:uuid}', [CustomerController::class, 'show'])->name('admin.customers.show');
     Route::delete('admin/people/customers/{user:uuid}', [CustomerController::class, 'destroy'])->name('admin.customers.destroy');
+
+    
     Route::get('admin/people/staff/index', [StaffController::class, 'index'])->name('admin.staff.index');
     Route::get('admin/people/staff/show/{user:uuid}', [StaffController::class, 'show'])->name('admin.staff.show');
+    Route::post('admin/people/staff', [StaffController::class, 'store'])->name('admin.staff.store');
+    Route::put('admin/people/staff/{user:uuid}', [StaffController::class, 'update'])->name('admin.staff.update');
+    Route::delete('admin/people/staff/{user:uuid}', [StaffController::class, 'destroy'])->name('admin.staff.destroy');
 
     // CONTENT
     Route::get('admin/content/banners/index', [BannerController::class, 'index'])->name('admin.banners.index');

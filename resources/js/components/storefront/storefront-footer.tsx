@@ -193,7 +193,7 @@ export default function StorefrontFooter() {
                                 className="size-5"
                             />
                         </span>
-                        <span className="font-display text-xl leading-tight font-extrabold tracking-tight text-ink">
+                        <span className="font-display text-xl leading-tight font-extrabold text-brand tracking-tight  uppercase">
                             {settings.site_name}
                         </span>
                     </Link>

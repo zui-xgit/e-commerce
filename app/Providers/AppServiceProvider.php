@@ -47,6 +47,22 @@ class AppServiceProvider extends ServiceProvider
                             ? Response::allow()
                             : Response::denyAsNotFound();
         }); 
+
+
+        Gate::define('update-staff', function(User $user, User $target){
+             if($user->id === $target->id){ 
+                  return Response::deny('Please visit your settings'); 
+              }
+              return Response::allow(); 
+        }); 
+
+
+        Gate::define('delete-staff', function (User $user, User $target){
+              if($user->id === $target->id){ 
+                  return Response::deny('You cannot delete your own account'); 
+              }
+              return Response::allow(); 
+        }); 
     }
 
     /**

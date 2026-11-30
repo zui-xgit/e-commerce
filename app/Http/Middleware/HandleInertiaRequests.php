@@ -46,8 +46,8 @@ class HandleInertiaRequests extends Middleware
                     'uuid' => $request->user()->uuid, 
                     'name' => $request->user()->name, 
                     'email' => $request->user()->email, 
-                    'roles' => $request->user()->getRoleNames()->values() ,
-                    'permissions' => $request->user()->getAllPermissions()->pluck('name')->values() ,
+                    'roles' => $request->user()->getRoleNames()->values(),
+                    'permissions' => $request->user()->getAllPermissions()->pluck('name')->values(),
                 ] : null,
                 'unreadNotificationsCount' => fn () => $request->user()?->hasRole('admin')
                     ? $request->user()->unreadNotifications()->count()

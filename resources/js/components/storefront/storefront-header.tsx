@@ -172,6 +172,8 @@ export default function StorefrontHeader() {
         storefrontToast("No cart items yet");
     };
 
+    const { site_name } = useSiteSettings();
+
     const cartButton = (
         <button
             type="button"
@@ -194,7 +196,7 @@ export default function StorefrontHeader() {
             <div className="bg-brand-deep text-surface">
                 <Container>
                     <div className="flex h-11 items-center justify-between gap-3 text-[11px] font-semibold tracking-wide uppercase sm:h-8 sm:gap-4">
-                        <span>Shophub · Market preview</span>
+                        <span>{site_name} · Market preview</span>
                         <div className="flex items-center gap-3 sm:gap-4">
                             <span className="hidden lg:inline">
                                 Catalogue from your store · Prices in {currency}
@@ -225,7 +227,7 @@ export default function StorefrontHeader() {
                         <Link
                             href="/"
                             className="flex items-center gap-1.5 rounded-xl focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none sm:gap-2"
-                            aria-label="Shophub home"
+                            aria-label={`${site_name} home`}
                         >
                             <span className="flex size-8 items-center justify-center rounded-lg bg-brand text-surface sm:size-9 sm:rounded-xl">
                                 <ShoppingBag
@@ -234,7 +236,10 @@ export default function StorefrontHeader() {
                                 />
                             </span>
                             <span className="font-display text-sm font-extrabold tracking-tight sm:text-xl">
-                                SHOP<span className="text-brand">HUB</span>
+                                {/* SHOP<span className="text-brand">HUB</span> */}
+                                <span className="text-brand uppercase">
+                                    {site_name}
+                                </span>
                             </span>
                         </Link>
 

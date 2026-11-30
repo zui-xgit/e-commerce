@@ -66,6 +66,17 @@ class User extends Authenticatable implements MustVerifyEmail
             ->whereDoesntHave('roles', fn ($roles) => $roles->whereIn('name', ['admin', 'staff']));
     }
 
+    /**
+     * All accounts except those with the customer role.
+     *
+     * @param  Builder<User>  $query
+     */
+    public function scopeStaffMembers(Builder $query): Builder
+    {
+        return $query
+            ->whereDoesntHave('roles', fn ($roles) => $roles->where('name', 'customer'));
+    }
+
     
 
     /**
