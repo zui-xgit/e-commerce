@@ -5,7 +5,7 @@ namespace App\Observers;
 use App\Enums\StockStatus;
 use App\Models\Product;
 use App\Models\User;
-use App\Notifications\LowStockNotification;
+use App\Notifications\StockNotification;
 use App\Support\SiteSettings;
 use Illuminate\Support\Facades\Notification;
 
@@ -16,7 +16,7 @@ class ProductObserver
      */
     public function created(Product $product): void
     {
-        $this->notifyAdminsIfLowStock($product);
+        $this->notifyOperatorLowStock($product);
     }
 
     /**
@@ -37,13 +37,13 @@ class ProductObserver
             return;
         }
 
-        $this->notifyAdminsIfLowStock($product);
+        $this->notifyOperatorLowStock($product);
     }
 
     /**
      * Send one database notification to every admin, if the product is low.
      */
-    private function notifyAdminsIfLowStock(Product $product): void
+    private function notifyOperatorLowStock(Product $product): void
     {
         // Compute this directly: the stock_status accessor can be cached on a
         // model instance that was used before the save.
@@ -51,15 +51,15 @@ class ProductObserver
 
         if ($status !== StockStatus::LowStock) {
             return;
-        }
+        }   
 
-        $admins = User::role(['admin'])->get();
+        $admins = User::role(['admin', 'staff'])->get();
 
         if ($admins->isEmpty()) {
             return;
         }
 
-        Notification::send($admins, new LowStockNotification($product));
+        Notification::send($admins, new StockNotification($product));
     }
 
     /**

@@ -71,7 +71,7 @@ function OrderActionsMenu({
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
-                    className="text-destructive focus:text-destructive"
+                    className="text-red-600 dark:text-red-400 focus:text-destructive"
                     onClick={onDelete}
                 >
                     <Trash2 />

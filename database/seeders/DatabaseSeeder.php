@@ -26,6 +26,10 @@ class DatabaseSeeder extends Seeder
         app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
 
        
+
+        Permission::create(['name' => 'delete-order']);
+        Permission::create(['name' => 'delete-category']);
+        Permission::create(['name' => 'delete-product']);
         Permission::create(['name' => 'delete-customer']);
         Permission::create(['name' => 'manage-content']);
         Permission::create(['name' => 'manage-site-settings']);

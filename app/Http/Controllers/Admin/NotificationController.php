@@ -17,12 +17,12 @@ class NotificationController extends Controller
     {
         $tab = in_array($request->input('tab'), ['all', 'unread', 'read'], true)
             ? $request->input('tab')
-            : 'all';
+            : 'unread';
 
         $query = $request->user()->notifications();
 
         if ($tab === 'unread') {
-            $query->whereNull('read_at');
+            $query->whereNull('read_at');   
         } elseif ($tab === 'read') {
             $query->whereNotNull('read_at');
         }

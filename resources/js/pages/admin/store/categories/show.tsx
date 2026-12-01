@@ -1,7 +1,8 @@
 import { Head, Link } from "@inertiajs/react";
-import { ImageIcon, Pencil, Plus, Tags } from "lucide-react";
+import { ImageIcon, Pencil, Plus, Tags, Trash2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { BackButton } from "@/components/admin/back-button";
+import { CategoryDeleteDialog } from "@/components/admin/categories/category-delete-dialog";
 import { CategoryFormDialog } from "@/components/admin/categories/category-form-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -98,6 +99,7 @@ export default function CategoryShow({
     category: AdminCategoryDetail;
 }) {
     const [editing, setEditing] = useState(false);
+    const [deleting, setDeleting] = useState(false);
     const currency = useSiteSettings().currency;
 
     return (
@@ -113,13 +115,24 @@ export default function CategoryShow({
                             description={`${category.products_count} ${category.products_count === 1 ? "product" : "products"} in this category`}
                         />
                     </div>
-                    <Button
-                        onClick={() => setEditing(true)}
-                        className="w-full shrink-0 sm:w-auto"
-                    >
-                        <Pencil />
-                        Edit category
-                    </Button>
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                        <Button
+                            onClick={() => setEditing(true)}
+                            className="w-full shrink-0 sm:w-auto"
+                        >
+                            <Pencil />
+                            Edit category
+                        </Button>
+                        <Button
+                            id="delete-category"
+                            variant="outline"
+                            onClick={() => setDeleting(true)}
+                            className="w-full shrink-0 text-red-600 dark:text-red-400 hover:bg-destructive/10 hover:text-destructive sm:w-auto"
+                        >
+                            <Trash2 />
+                            Delete category
+                        </Button>
+                    </div>
                 </header>
 
                 <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -334,6 +347,11 @@ export default function CategoryShow({
             <CategoryFormDialog
                 open={editing}
                 onOpenChange={setEditing}
+                category={category}
+            />
+            <CategoryDeleteDialog
+                open={deleting}
+                onOpenChange={setDeleting}
                 category={category}
             />
         </>

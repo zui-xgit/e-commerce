@@ -150,9 +150,12 @@ class CheckoutController extends Controller
             return back(); 
         }
 
-        if($request->user()->hasRole('customer')){
+
+
+        $user = $request->user(); 
+        if($user && $user->hasRole('customer')){
              return redirect()->route('account.orders.show', ['order' => $order->uuid]);
-        }
+        }   
         
         return redirect()->route('order-completed');
     }

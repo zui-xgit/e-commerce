@@ -49,12 +49,12 @@ class HandleInertiaRequests extends Middleware
                     'roles' => $request->user()->getRoleNames()->values(),
                     'permissions' => $request->user()->getAllPermissions()->pluck('name')->values(),
                 ] : null,
-                'unreadNotificationsCount' => fn () => $request->user()?->hasRole('admin')
+                'unreadNotificationsCount' => fn () => $request->user()?->hasAnyRole(['admin', 'staff'])
                     ? $request->user()->unreadNotifications()->count()
                     : 0,
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
-            'settings' => fn () => SiteSettings::getAllSettings()
+            'siteSettings' => fn () => SiteSettings::getAllSettings(),
         ];
     }
 }

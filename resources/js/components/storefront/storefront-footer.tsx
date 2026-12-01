@@ -21,6 +21,8 @@ import { Container } from "./container";
 import { LanguagePopover } from "./language-popover";
 import { MonthlyDealsDialog } from "./dialogs/monthly-deals-dialog";
 import { useIsMobile } from "@/hooks/use-mobile";
+import StorefrontAppLogo from "./storefront-app-logo";
+import icons from "@/assets/icons";
 
 const linkClassName =
     "flex min-h-11 w-fit items-center rounded-sm text-sm font-semibold text-ink-muted transition-colors hover:text-brand-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt";
@@ -68,7 +70,7 @@ export default function StorefrontFooter() {
     const settings = useSiteSettings();
     const isCustomer = Boolean(auth.user) && hasRole("customer");
 
-    const socialLinks: { label: string; href: string; icon: ReactNode }[] = [];
+    const socialLinks: { label: string; href: string; icon: string }[] = [];
 
     const isMobile = useIsMobile();
 
@@ -76,42 +78,42 @@ export default function StorefrontFooter() {
         socialLinks.push({
             label: "Chat on WhatsApp",
             href: `https://wa.me/${settings.whatsapp_number.replace(/\D/g, "")}`,
-            icon: <MessageCircle aria-hidden="true" className="size-5" />,
+            icon: icons.whatsapp,
         });
     }
     if (settings.facebook_url) {
         socialLinks.push({
             label: "ShopHub on Facebook",
             href: settings.facebook_url,
-            icon: <Facebook aria-hidden="true" className="size-5" />,
+            icon: icons.facebook,
         });
     }
     if (settings.instagram_url) {
         socialLinks.push({
             label: "ShopHub on Instagram",
             href: settings.instagram_url,
-            icon: <Instagram aria-hidden="true" className="size-5" />,
+            icon: icons.instagram,
         });
     }
     if (settings.twitter_url) {
         socialLinks.push({
             label: "ShopHub on X",
             href: settings.twitter_url,
-            icon: <Music2 aria-hidden="true" className="size-5" />,
+            icon: icons.twitter,
         });
     }
     if (settings.youtube_url) {
         socialLinks.push({
             label: "ShopHub on YouTube",
             href: settings.youtube_url,
-            icon: <Youtube aria-hidden="true" className="size-5" />,
+            icon: icons.youtube,
         });
     }
     if (settings.tiktok_url) {
         socialLinks.push({
             label: "ShopHub on TikTok",
             href: settings.tiktok_url,
-            icon: <Music2 aria-hidden="true" className="size-5" />,
+            icon: icons.tiktok,
         });
     }
 
@@ -183,21 +185,7 @@ export default function StorefrontFooter() {
 
             <Container className="grid gap-y-9 pt-9 pb-8 sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-5 lg:gap-x-8 lg:pt-12">
                 <div className="sm:col-span-2 lg:col-span-1">
-                    <Link
-                        href="/"
-                        className="flex min-h-11 w-fit items-center gap-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt"
-                    >
-                        <span className="flex size-9 items-center justify-center rounded-xl bg-brand text-surface">
-                            <ShoppingBag
-                                aria-hidden="true"
-                                className="size-5"
-                            />
-                        </span>
-                        <span className="font-display text-xl leading-tight font-extrabold text-brand tracking-tight  uppercase">
-                            {settings.site_name}
-                        </span>
-                    </Link>
-
+                    <StorefrontAppLogo />
                     {settings.site_tagline ? (
                         <p className="mt-3 max-w-sm text-pretty text-sm leading-relaxed text-ink-muted">
                             {settings.site_tagline}
@@ -205,7 +193,7 @@ export default function StorefrontFooter() {
                     ) : null}
 
                     {contactRows.length > 0 ? (
-                        <address className="mt-4 space-y-1.5 not-italic">
+                        <address className="mt-4 space-y-1.5 not-italic ">
                             {contactRows.map(({ label, href, icon }) => (
                                 <div
                                     key={label}
@@ -244,9 +232,14 @@ export default function StorefrontFooter() {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label={label}
-                                        className="flex size-11 items-center justify-center rounded-xl border border-line bg-surface text-brand-deep transition-[border-color,box-shadow] hover:border-brand hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt"
                                     >
-                                        {icon}
+                                        <img
+                                            src={icon}
+                                            alt={label}
+                                            className="size-6 object-contain"
+                                            loading="lazy"
+                                            draggable={false}
+                                        />
                                     </a>
                                 ))}
                             </div>

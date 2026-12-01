@@ -188,10 +188,10 @@ export default function OrderShow({ order }: { order: AdminOrderDetail }) {
                                 setDeleteTarget({ kind: "single", order })
                             }
                             disabled={busy}
-                            className="w-full text-destructive hover:bg-destructive/10 hover:text-destructive sm:w-auto"
+                            className="w-full text-red-600 dark:text-red-400 hover:bg-destructive/10 hover:text-destructive sm:w-auto"
                         >
                             <Trash2 />
-                            {isClear ? "Clear order" : "Delete order"}
+                            {isClear ? "Clear order" : "Delete order "}
                         </Button>
                     </div>
                 </header>
@@ -645,7 +645,9 @@ export default function OrderShow({ order }: { order: AdminOrderDetail }) {
                 }
                 confirmLabel="Cancel order"
                 destructive
-                onConfirm={() => post(operator.orders.cancel(order.uuid).url, {})}
+                onConfirm={() =>
+                    post(operator.orders.cancel(order.uuid).url, {})
+                }
             />
         </>
     );

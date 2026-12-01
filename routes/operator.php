@@ -22,24 +22,27 @@ Route::middleware(['auth', 'role:admin|staff'])->group(function () {
     Route::get('/overview', [OverviewController::class, 'overview'])->name('operator.overview');
 
     // STORE
+    //orders
     Route::get('/orders/index', [OrderController::class, 'index'])->name('operator.orders.index');
     Route::get('/orders/show/{order:uuid}', [OrderController::class, 'show'])->name('operator.orders.show');
     Route::post('/orders/{order:uuid}/confirm', [OrderController::class, 'confirm'])->name('operator.orders.confirm');
     Route::post('/orders/{order:uuid}/cancel', [OrderController::class, 'cancel'])->name('operator.orders.cancel');
-    Route::delete('/orders/{order:uuid}', [OrderController::class, 'destroy'])->name('operator.orders.destroy');
-    Route::post('/orders/bulk-delete', [OrderController::class, 'bulkDestroy'])->name('operator.orders.bulk-destroy');
+    Route::delete('/orders/{order:uuid}', [OrderController::class, 'destroy'])->name('operator.orders.destroy')->middleware('permission:delete-order');
+    Route::post('/orders/bulk-delete', [OrderController::class, 'bulkDestroy'])->name('operator.orders.bulk-destroy')->middleware('permission:delete-order');
 
+    // products
     Route::get('/products/index', [ProductController::class, 'index'])->name('operator.products.index');
     Route::get('/products/show/{product:uuid}', [ProductController::class, 'show'])->name('operator.products.show');
     Route::post('/products', [ProductController::class, 'store'])->name('operator.products.store');
     Route::put('/products/{product:uuid}', [ProductController::class, 'update'])->name('operator.products.update');
-    Route::delete('/products/{product:uuid}', [ProductController::class, 'destroy'])->name('operator.products.destroy');
-
+    Route::delete('/products/{product:uuid}', [ProductController::class, 'destroy'])->name('operator.products.destroy')->middleware('permission:delete-product');
+    
+    // categories
     Route::get('/categories/index', [CategoryController::class, 'index'])->name('operator.categories.index');
     Route::get('/categories/show/{category:uuid}', [CategoryController::class, 'show'])->name('operator.categories.show');
     Route::post('/categories', [CategoryController::class, 'store'])->name('operator.categories.store');
     Route::put('/categories/{category:uuid}', [CategoryController::class, 'update'])->name('operator.categories.update');
-    Route::delete('/categories/{category:uuid}', [CategoryController::class, 'destroy'])->name('operator.categories.destroy');
+    Route::delete('/categories/{category:uuid}', [CategoryController::class, 'destroy'])->name('operator.categories.destroy')->middleware('permission:delete-category');;
 
     // PEOPLE
     Route::get('/people/customers/index', [CustomerController::class, 'index'])

@@ -232,7 +232,10 @@ export default function Notifications({
                             size="sm"
                             disabled={counts.unread === 0 || disabled}
                             onClick={() =>
-                                send("post", operator.notifications.readAll().url)
+                                send(
+                                    "post",
+                                    operator.notifications.readAll().url,
+                                )
                             }
                         >
                             <CheckCheck />

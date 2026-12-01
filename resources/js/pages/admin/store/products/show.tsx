@@ -98,7 +98,7 @@ export default function ProductShow({
                             id="delete-product"
                             variant="outline"
                             onClick={() => setDeleting(true)}
-                            className="w-full text-destructive hover:bg-destructive/10 hover:text-destructive sm:w-auto"
+                            className="w-full text-red-600 dark:text-red-400  hover:bg-destructive/10 hover:text-destructive sm:w-auto"
                         >
                             <Trash2 />
                             Delete product

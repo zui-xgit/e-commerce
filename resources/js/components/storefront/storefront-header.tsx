@@ -6,7 +6,6 @@ import {
     MapPin,
     Package,
     Search,
-    ShoppingBag,
     ShoppingCart,
     UserRound,
 } from "lucide-react";
@@ -35,6 +34,7 @@ import { cn } from "@/lib/utils";
 import icons from "@/assets/icons";
 import account from "@/routes/account";
 import { StorefrontHeaderSearchDialog } from "./dialogs/storefront-header-search-dialog";
+import StorefrontAppLogo from "./storefront-app-logo";
 
 const menuItemClassName =
     "flex cursor-pointer items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold text-ink transition-colors hover:bg-brand-soft hover:text-brand-deep focus:bg-brand-soft focus:text-brand-deep";
@@ -172,7 +172,7 @@ export default function StorefrontHeader() {
         storefrontToast("No cart items yet");
     };
 
-    const { site_name } = useSiteSettings();
+    const { site_name, site_logo } = useSiteSettings();
 
     const cartButton = (
         <button
@@ -223,26 +223,7 @@ export default function StorefrontHeader() {
                 <Container>
                     <div className="flex h-16 items-center gap-2 sm:h-[72px] sm:gap-4">
                         <MobileDrawerSheet />
-
-                        <Link
-                            href="/"
-                            className="flex items-center gap-1.5 rounded-xl focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none sm:gap-2"
-                            aria-label={`${site_name} home`}
-                        >
-                            <span className="flex size-8 items-center justify-center rounded-lg bg-brand text-surface sm:size-9 sm:rounded-xl">
-                                <ShoppingBag
-                                    aria-hidden="true"
-                                    className="size-4 sm:size-5"
-                                />
-                            </span>
-                            <span className="font-display text-sm font-extrabold tracking-tight sm:text-xl">
-                                {/* SHOP<span className="text-brand">HUB</span> */}
-                                <span className="text-brand uppercase">
-                                    {site_name}
-                                </span>
-                            </span>
-                        </Link>
-
+                        <StorefrontAppLogo />
                         <nav
                             aria-label="Main navigation"
                             className="ml-4 hidden items-center gap-5 text-sm font-semibold text-ink-muted lg:flex"

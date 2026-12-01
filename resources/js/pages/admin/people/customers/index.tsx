@@ -63,11 +63,11 @@ function CustomerActions({
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
-                    className="text-destructive focus:text-destructive"
+                    className="text-red-600 dark:text-red-400 focus:text-destructive"
                     onClick={onDelete}
                 >
                     <Trash2 />
-                    Delete customer
+                    Delete
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>
@@ -203,7 +203,9 @@ export default function CustomersIndex({
                                     <TableRow
                                         key={customer.uuid}
                                         className="cursor-pointer"
-                                        onClick={() => openCustomer(customer.uuid)}
+                                        onClick={() =>
+                                            openCustomer(customer.uuid)
+                                        }
                                     >
                                         <TableCell className="pl-4 font-medium">
                                             {customer.name}
@@ -284,8 +286,7 @@ export default function CustomersIndex({
                                     size="sm"
                                     disabled={
                                         customers.current_page >=
-                                            customers.last_page ||
-                                        filtering
+                                            customers.last_page || filtering
                                     }
                                     onClick={() =>
                                         goToPage(

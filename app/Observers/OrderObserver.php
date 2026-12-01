@@ -3,6 +3,9 @@
 namespace App\Observers;
 
 use App\Models\Order;
+use App\Models\User;
+use App\Notifications\OrderNotification;
+use Illuminate\Support\Facades\Notification;
 
 class OrderObserver
 {
@@ -11,7 +14,12 @@ class OrderObserver
      */
     public function created(Order $order): void
     {
-        //
+        
+        $operators = User::role(['admin', 'staff'])->get();
+        if ($operators->isEmpty()) {
+            return;
+        }
+        Notification::send($operators, new OrderNotification($order)); 
     }
 
     /**

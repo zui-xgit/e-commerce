@@ -51,11 +51,11 @@ class OrderNotification extends Notification
     public function toArray(object $notifiable): array
     {
         return [
-            'title' => $this->order->title,
-            'message' => "The order has been made",
+            'title' => __('New order'),
+            'message' => __('Order :number has been placed.', ['number' => $this->order->order_number]),
             'href' => route('operator.orders.show', $this->order->uuid, false),
             'type' => NotificationType::Order->value,  
             'tone' => NotificationTone::Info->value,
         ];
     }
-}
+}       

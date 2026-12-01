@@ -80,7 +80,7 @@ export default function CustomerShow({ customer, orders }: CustomerShowProps) {
                     <Button
                         id="delete-customer"
                         variant="outline"
-                        className="w-full text-destructive hover:bg-destructive/10 hover:text-destructive sm:w-auto"
+                        className="w-full text-red-600 dark:text-red-400 hover:bg-destructive/10 hover:text-destructive sm:w-auto"
                         onClick={() => setDeleting(true)}
                     >
                         <Trash2 />

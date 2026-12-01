@@ -247,7 +247,9 @@ export default function CategoriesIndex({
                                         </TableCell>
                                         <TableCell className="hidden text-xs text-muted-foreground xl:table-cell">
                                             {category.created_at
-                                                ? formatDate(category.created_at)
+                                                ? formatDate(
+                                                      category.created_at,
+                                                  )
                                                 : "—"}
                                         </TableCell>
                                         <TableCell
@@ -288,7 +290,7 @@ export default function CategoriesIndex({
                                                     </DropdownMenuItem>
                                                     <DropdownMenuSeparator />
                                                     <DropdownMenuItem
-                                                        className="text-destructive focus:text-destructive"
+                                                        className="text-red-600 dark:text-red-400 focus:text-destructive"
                                                         onClick={() =>
                                                             setDeleting(
                                                                 category,

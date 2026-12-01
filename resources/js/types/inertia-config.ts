@@ -5,6 +5,6 @@ export type SharedPageProps = {
     name: string;
     auth: Auth;
     sidebarOpen: boolean;
-    settings: SiteSettings;
+    siteSettings: SiteSettings;
     [key: string]: unknown;
 };

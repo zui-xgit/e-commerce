@@ -1,6 +1,9 @@
 export type Role = "admin" | "customer";
 
 export type Permission =
+    | "delete-order"
+    | "delete-category"
+    | "delete-product"
     | "delete-customer"
     | "manage-content"
     | "manage-site-settings"

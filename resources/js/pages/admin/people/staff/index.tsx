@@ -142,6 +142,7 @@ export default function StaffMemberPage({
         staffMembers.total,
     );
 
+    const { auth } = usePage<SharedPageProps>().props;
     return (
         <>
             <Head title="Staff members" />
@@ -221,7 +222,15 @@ export default function StaffMemberPage({
                                         >
                                             <TableCell className="pl-4 font-medium">
                                                 <div className="space-y-0.5">
-                                                    <p>{member.name}</p>
+                                                    <div className=" flex items-center gap-3">
+                                                        <p>{member.name}</p>
+                                                        {auth.user?.uuid ===
+                                                            member.uuid && (
+                                                            <Badge className="py-0 text-xs font-extrabold">
+                                                                you
+                                                            </Badge>
+                                                        )}
+                                                    </div>
                                                     <p className="text-xs font-normal text-muted-foreground">
                                                         {member.email}
                                                     </p>

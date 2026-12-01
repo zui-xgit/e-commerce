@@ -33,7 +33,7 @@ class OrderController extends Controller
 
         $filters = [
             'search' => trim((string) $request->input('search', '')),
-            'status' => in_array($status, OrderStatus::values(), true) ? $status : 'all',
+            'status' => in_array($status, OrderStatus::values(), true) ? $status : 'pending',
             'customer' => (string) $request->input('customer', ''),
             'sort' => in_array($sort, ['newest', 'oldest', 'total_desc', 'total_asc'], true)
                 ? $sort
