@@ -28,7 +28,7 @@ import {
 } from "@/components/ui/table";
 import { useSiteSettings } from "@/hooks/use-site-settings";
 import { formatProductPrice } from "@/lib/admin-products";
-import admin from "@/routes/admin";
+import operator from "@/routes/operator";
 import type {
     AdminOrderFilters,
     AdminOrderListItem,
@@ -99,7 +99,7 @@ export default function OrdersIndex({
 
     const visitFilters = useCallback((next: AdminOrderFilters) => {
         setFiltering(true);
-        router.get(admin.orders.index().url, next, {
+        router.get(operator.orders.index().url, next, {
             preserveState: true,
             preserveScroll: true,
             replace: true,
@@ -132,7 +132,7 @@ export default function OrdersIndex({
     };
 
     const openOrder = (uuid: string) =>
-        router.visit(admin.orders.show(uuid).url);
+        router.visit(operator.orders.show(uuid).url);
 
     const hasFilters = Boolean(
         filters.search ||
@@ -405,5 +405,5 @@ export default function OrdersIndex({
 }
 
 OrdersIndex.layout = {
-    breadcrumbs: [{ title: "Orders", href: admin.orders.index().url }],
+    breadcrumbs: [{ title: "Orders", href: operator.orders.index().url }],
 };

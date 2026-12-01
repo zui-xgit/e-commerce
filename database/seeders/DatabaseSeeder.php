@@ -25,24 +25,10 @@ class DatabaseSeeder extends Seeder
         // Reset cached roles and permissions
         app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
 
-        // create permissions
-        // Create permissions
-        Permission::create(['name' => 'view-orders']);
-        Permission::create(['name' => 'manage-orders']);
-
-        Permission::create(['name' => 'view-products']);
-        Permission::create(['name' => 'create-products']);
-        Permission::create(['name' => 'edit-products']);
-        Permission::create(['name' => 'delete-products']);
-
-        Permission::create(['name' => 'manage-categories']);
-        Permission::create(['name' => 'manage-banners']);
-        Permission::create(['name' => 'manage-media']);
-
-        Permission::create(['name' => 'view-customers']);
-        Permission::create(['name' => 'manage-staff']);
-
-        Permission::create(['name' => 'manage-settings']);
+       
+        Permission::create(['name' => 'delete-customer']);
+        Permission::create(['name' => 'manage-content']);
+        Permission::create(['name' => 'manage-site-settings']);
         Permission::create(['name' => 'view-logs']);
 
         // update cache to know about the newly created permissions (required if using WithoutModelEvents in seeders)

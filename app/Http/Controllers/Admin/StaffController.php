@@ -108,7 +108,7 @@ class StaffController extends Controller
     /** Update a staff member's account details. */
     public function update(Request $request, User $user): RedirectResponse
     {
-        Gate::authorize('update-staff', $user); 
+        Gate::authorize('self-update-staff', $user); 
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -167,7 +167,7 @@ class StaffController extends Controller
     public function destroy(User $user): RedirectResponse
     {
 
-        Gate::authorize('delete-staff', $user);
+        Gate::authorize('self-delete-staff', $user);
 
         try {
             $user->delete();
@@ -187,7 +187,7 @@ class StaffController extends Controller
             'message' => __('Staff member deleted successfully.'),
         ]);
 
-        return redirect()->route('admin.staff.index');
+        return redirect()->route('operator.staff.index');
     }
 
     /** Shape of a staff member sent to the frontend. */

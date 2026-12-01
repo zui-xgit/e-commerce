@@ -41,7 +41,7 @@ import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
-import admin from "@/routes/admin";
+import operator from "@/routes/operator";
 import type {
     SettingDefinition,
     SiteSettingsProps,
@@ -134,7 +134,7 @@ export default function SiteSettings({
     const submit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
 
-        form.put(admin.siteSettings.update().url, {
+        form.put(operator.siteSettings.update().url, {
             forceFormData: true,
             preserveScroll: true,
             onSuccess: () => {
@@ -544,7 +544,7 @@ SiteSettings.layout = {
     breadcrumbs: [
         {
             title: "Site settings",
-            href: admin.siteSettings.edit(),
+            href: operator.siteSettings.edit(),
         },
     ],
 };

@@ -37,7 +37,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
-import admin from "@/routes/admin";
+import operator from "@/routes/operator";
 import type {
     AdminProduct,
     AdminProductImage,
@@ -328,9 +328,9 @@ export function ProductFormDialog({
         };
 
         if (product) {
-            put(admin.products.update(product.uuid).url, options);
+            put(operator.products.update(product.uuid).url, options);
         } else {
-            post(admin.products.store().url, options);
+            post(operator.products.store().url, options);
         }
     };
 

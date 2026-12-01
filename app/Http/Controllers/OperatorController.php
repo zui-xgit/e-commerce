@@ -7,7 +7,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 use Laravel\Fortify\Features;
 
-class AdminController extends Controller
+class OperatorController extends Controller
 {
     /**
      * Show the admin login form.

@@ -10,7 +10,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import admin from '@/routes/admin';
+import operator from '@/routes/operator';
 import type {
     AdminOrderListItem,
     AdminOrderStatus,
@@ -59,13 +59,13 @@ export function OrderDeleteDialog({
         };
 
         if (target.kind === 'single') {
-            router.delete(admin.orders.destroy(target.order.uuid).url, options);
+            router.delete(operator.orders.destroy(target.order.uuid).url, options);
 
             return;
         }
 
         router.post(
-            admin.orders.bulkDestroy().url,
+            operator.orders.bulkDestroy().url,
             { status: target.status },
             options,
         );

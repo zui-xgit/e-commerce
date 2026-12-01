@@ -34,7 +34,7 @@ class AppServiceProvider extends ServiceProvider
 
     protected function gates(): void 
     {
-        Gate::define('checkout', function (?User $user): Response {
+        Gate::define('storefront-checkout', function (?User $user): Response {
              if($user?->hasRole('admin')){
                 return Response::deny('Administrators cannot use storefront checkout.');
              }
@@ -42,14 +42,14 @@ class AppServiceProvider extends ServiceProvider
         }); 
 
 
-        Gate::define('view-order', function (User $user, Order $order){
+        Gate::define('storefront-view-order', function (User $user, Order $order){
               return (int) $order->user_id === (int) $user->id
                             ? Response::allow()
                             : Response::denyAsNotFound();
         }); 
 
 
-        Gate::define('update-staff', function(User $user, User $target){
+        Gate::define('self-update-staff', function(User $user, User $target){
              if($user->id === $target->id){ 
                   return Response::deny('Please visit your settings'); 
               }
@@ -57,7 +57,7 @@ class AppServiceProvider extends ServiceProvider
         }); 
 
 
-        Gate::define('delete-staff', function (User $user, User $target){
+        Gate::define('self-delete-staff', function (User $user, User $target){
               if($user->id === $target->id){ 
                   return Response::deny('You cannot delete your own account'); 
               }

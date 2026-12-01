@@ -37,8 +37,8 @@ class CustomerDeletionTest extends TestCase
         ]);
 
         $this->actingAs($admin)
-            ->delete(route('admin.customers.destroy', $customer->uuid))
-            ->assertRedirect(route('admin.customers.index'));
+            ->delete(route('operator.customers.destroy', $customer->uuid))
+            ->assertRedirect(route('operator.customers.index'));
 
         $this->assertDatabaseMissing('users', ['id' => $customer->id]);
         $this->assertDatabaseMissing('model_has_roles', [
@@ -61,15 +61,15 @@ class CustomerDeletionTest extends TestCase
         $customer = $this->userWithRole('customer');
 
         $this->actingAs($admin)
-            ->delete(route('admin.customers.destroy', $staff->uuid))
+            ->delete(route('operator.customers.destroy', $staff->uuid))
             ->assertNotFound();
 
         $this->actingAs($admin)
-            ->delete(route('admin.customers.destroy', $admin->uuid))
+            ->delete(route('operator.customers.destroy', $admin->uuid))
             ->assertNotFound();
 
         $this->actingAs($customer)
-            ->delete(route('admin.customers.destroy', $customer->uuid))
+            ->delete(route('operator.customers.destroy', $customer->uuid))
             ->assertForbidden();
 
         $this->assertDatabaseHas('users', ['id' => $admin->id]);
@@ -83,7 +83,7 @@ class CustomerDeletionTest extends TestCase
         $customer = $this->userWithRole('customer');
 
         $response = $this->actingAs($admin)
-            ->get(route('admin.customers.index', ['search' => $customer->name]));
+            ->get(route('operator.customers.index', ['search' => $customer->name]));
 
         $response->assertInertia(fn ($page) => $page
             ->component('admin/people/customers/index')

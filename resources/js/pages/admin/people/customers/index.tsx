@@ -23,7 +23,7 @@ import {
     TableRow,
 } from "@/components/ui/table";
 import { formatDate } from "@/lib/format-date";
-import admin from "@/routes/admin";
+import operator from "@/routes/operator";
 import type {
     AdminCustomer,
     CustomerFilters,
@@ -86,7 +86,7 @@ export default function CustomersIndex({
 
     const visitFilters = useCallback((next: CustomerFilters) => {
         setFiltering(true);
-        router.get(admin.customers.index().url, next, {
+        router.get(operator.customers.index().url, next, {
             preserveState: true,
             preserveScroll: true,
             replace: true,
@@ -119,7 +119,7 @@ export default function CustomersIndex({
     };
 
     const openCustomer = (uuid: string) =>
-        router.visit(admin.customers.show(uuid).url);
+        router.visit(operator.customers.show(uuid).url);
 
     const hasFilters = Boolean(filters.search || filters.sort !== "newest");
     const from =
@@ -317,5 +317,5 @@ export default function CustomersIndex({
 }
 
 CustomersIndex.layout = {
-    breadcrumbs: [{ title: "Customers", href: admin.customers.index().url }],
+    breadcrumbs: [{ title: "Customers", href: operator.customers.index().url }],
 };

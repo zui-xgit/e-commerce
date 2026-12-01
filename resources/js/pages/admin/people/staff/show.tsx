@@ -15,7 +15,7 @@ import {
     DialogTitle,
 } from "@/components/ui/dialog";
 import { formatDate } from "@/lib/format-date";
-import admin from "@/routes/admin";
+import operator from "@/routes/operator";
 import { StaffMemberShowProps } from "@/types/admin-staff";
 import CreateStaffDialog from "@/components/admin/staff/create-staff-dialog";
 
@@ -55,7 +55,7 @@ export default function StaffMemberShow({
 
     const remove = () => {
         setLoading(true);
-        router.delete(admin.staff.destroy(staffMember.uuid).url, {
+        router.delete(operator.staff.destroy(staffMember.uuid).url, {
             preserveScroll: true,
             onFinish: () => setLoading(false),
             onSuccess: () => setConfirmingDelete(false),
@@ -262,7 +262,7 @@ export default function StaffMemberShow({
 
 StaffMemberShow.layout = {
     breadcrumbs: [
-        { title: "Staff members", href: admin.staff.index().url },
+        { title: "Staff members", href: operator.staff.index().url },
         { title: "Profile", href: "#" },
     ],
 };

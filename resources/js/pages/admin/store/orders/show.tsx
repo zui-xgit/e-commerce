@@ -24,7 +24,7 @@ import {
 import { useSiteSettings } from "@/hooks/use-site-settings";
 import { unitsLabel } from "@/lib/admin-orders";
 import { formatProductPrice } from "@/lib/admin-products";
-import admin from "@/routes/admin";
+import operator from "@/routes/operator";
 import type { AdminOrderDetail, AdminOrderItem } from "@/types/admin-orders";
 import { formatDate } from "@/lib/format-date";
 
@@ -628,7 +628,7 @@ export default function OrderShow({ order }: { order: AdminOrderDetail }) {
                     hasStockIssue ? "Confirm anyway" : "Confirm order"
                 }
                 onConfirm={() =>
-                    post(admin.orders.confirm(order.uuid).url, {
+                    post(operator.orders.confirm(order.uuid).url, {
                         allowPartial: hasStockIssue,
                     })
                 }
@@ -645,7 +645,7 @@ export default function OrderShow({ order }: { order: AdminOrderDetail }) {
                 }
                 confirmLabel="Cancel order"
                 destructive
-                onConfirm={() => post(admin.orders.cancel(order.uuid).url, {})}
+                onConfirm={() => post(operator.orders.cancel(order.uuid).url, {})}
             />
         </>
     );
@@ -653,7 +653,7 @@ export default function OrderShow({ order }: { order: AdminOrderDetail }) {
 
 OrderShow.layout = {
     breadcrumbs: [
-        { title: "Orders", href: admin.orders.index().url },
+        { title: "Orders", href: operator.orders.index().url },
         { title: "Order", href: "#" },
     ],
 };

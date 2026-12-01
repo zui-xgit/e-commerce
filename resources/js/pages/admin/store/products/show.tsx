@@ -1,15 +1,16 @@
 import { Head, Link } from "@inertiajs/react";
-import { ImageIcon, Pencil, Plus } from "lucide-react";
+import { ImageIcon, Pencil, Plus, Trash2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { BackButton } from "@/components/admin/back-button";
 import { AdminProductPrice } from "@/components/admin/products/admin-product-price";
+import { ProductDeleteDialog } from "@/components/admin/products/product-delete-dialog";
 import { ProductFormDialog } from "@/components/admin/products/product-form-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { stockStatusLabel } from "@/lib/stock-status";
-import admin from "@/routes/admin";
+import operator from "@/routes/operator";
 import type {
     AdminProductDetail,
     ProductCategory,
@@ -54,6 +55,7 @@ export default function ProductShow({
     categories?: ProductCategory[];
 }) {
     const [editing, setEditing] = useState(false);
+    const [deleting, setDeleting] = useState(false);
     const images = product.images ?? [];
 
     const policies = [
@@ -83,14 +85,25 @@ export default function ProductShow({
                             <ProductBadges product={product} />
                         </div>
                     </div>
-                    <Button
-                        id="edit-product"
-                        onClick={() => setEditing(true)}
-                        className="w-full sm:w-auto"
-                    >
-                        <Pencil />
-                        Edit product
-                    </Button>
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                        <Button
+                            id="edit-product"
+                            onClick={() => setEditing(true)}
+                            className="w-full sm:w-auto"
+                        >
+                            <Pencil />
+                            Edit product
+                        </Button>
+                        <Button
+                            id="delete-product"
+                            variant="outline"
+                            onClick={() => setDeleting(true)}
+                            className="w-full text-destructive hover:bg-destructive/10 hover:text-destructive sm:w-auto"
+                        >
+                            <Trash2 />
+                            Delete product
+                        </Button>
+                    </div>
                 </header>
 
                 <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -317,6 +330,11 @@ export default function ProductShow({
                 product={product}
                 categories={categories}
             />
+            <ProductDeleteDialog
+                open={deleting}
+                onOpenChange={setDeleting}
+                product={product}
+            />
         </>
     );
 }
@@ -325,7 +343,7 @@ ProductShow.layout = {
     breadcrumbs: [
         {
             title: "Product",
-            href: admin.products.index().url,
+            href: operator.products.index().url,
         },
         {
             title: "Show",

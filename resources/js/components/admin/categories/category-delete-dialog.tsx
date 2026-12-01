@@ -1,7 +1,7 @@
-import { useForm } from '@inertiajs/react';
-import { LoaderCircle } from 'lucide-react';
-import type { FormEvent } from 'react';
-import { Button } from '@/components/ui/button';
+import { useForm } from "@inertiajs/react";
+import { LoaderCircle } from "lucide-react";
+import type { FormEvent } from "react";
+import { Button } from "@/components/ui/button";
 import {
     Dialog,
     DialogContent,
@@ -9,9 +9,9 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-} from '@/components/ui/dialog';
-import admin from '@/routes/admin';
-import type { AdminCategory } from '@/types/admin-categories';
+} from "@/components/ui/dialog";
+import operator from "@/routes/operator";
+import type { AdminCategory } from "@/types/admin-categories";
 
 export function CategoryDeleteDialog({
     open,
@@ -27,7 +27,7 @@ export function CategoryDeleteDialog({
         processing,
         errors,
     } = useForm<{ error: string }>({
-        error: '',
+        error: "",
     });
 
     const submit = (event: FormEvent<HTMLFormElement>) => {
@@ -37,7 +37,7 @@ export function CategoryDeleteDialog({
             return;
         }
 
-        destroy(admin.categories.destroy(category.uuid).url, {
+        destroy(operator.categories.destroy(category.uuid).url, {
             preserveScroll: true,
             onSuccess: () => onOpenChange(false),
         });
@@ -51,13 +51,13 @@ export function CategoryDeleteDialog({
                     <DialogDescription>
                         {category
                             ? `"${category.name}" will be permanently removed. Categories with products cannot be removed.`
-                            : 'This category will be removed.'}
+                            : "This category will be removed."}
                     </DialogDescription>
                 </DialogHeader>
 
                 <form onSubmit={submit} noValidate>
                     {errors.error && (
-                        <p className="mb-4 text-sm text-destructive">
+                        <p className="mb-4 text-sm text-red-600 dark:text-red-400">
                             {errors.error}
                         </p>
                     )}

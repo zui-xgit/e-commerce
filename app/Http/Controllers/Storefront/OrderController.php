@@ -77,7 +77,7 @@ class OrderController extends Controller
      */
     public function show(Request $request, Order $order): Response
     {
-        Gate::authorize('view-order', $order); 
+        Gate::authorize('storefront-view-order', $order); 
 
         $order->load([
             'items:id,order_id,uuid,title,price,quantity,discount_percentage,thumbnail',

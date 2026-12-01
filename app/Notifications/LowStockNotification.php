@@ -50,7 +50,7 @@ class LowStockNotification extends Notification
          return [
             'title'   => $this->product->stock_status->label(),
             'message' => "{$this->product->title} has {$this->product->stock} left.",
-            'href'    => route('admin.products.show', $this->product->uuid, false),
+            'href'    => route('operator.products.show', $this->product->uuid, false),
             'type'    => NotificationType::Stock->value,
             'tone'    => $this->product->stock === 0
                                                     ? NotificationTone::Danger

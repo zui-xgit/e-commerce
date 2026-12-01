@@ -143,7 +143,7 @@ class CustomerController extends Controller
             'message' => __('Customer ":name" deleted. Their orders were kept.', ['name' => $name]),
         ]);
 
-        return redirect()->route('admin.customers.index');
+        return redirect()->route('operator.customers.index');
     }
 
     private function ensureCustomer(User $user): void

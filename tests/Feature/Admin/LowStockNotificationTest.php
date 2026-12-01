@@ -64,7 +64,7 @@ class LowStockNotificationTest extends TestCase
         $this->assertSame(3, $data['stock']);
         $this->assertSame('low_stock', $data['stock_status']);
         $this->assertSame(
-            parse_url(route('admin.products.show', $product->uuid), PHP_URL_PATH),
+            parse_url(route('operator.products.show', $product->uuid), PHP_URL_PATH),
             $data['href'],
         );
     }

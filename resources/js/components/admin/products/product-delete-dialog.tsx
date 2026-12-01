@@ -10,7 +10,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from "@/components/ui/dialog";
-import admin from "@/routes/admin";
+import operator from "@/routes/operator";
 import type { AdminProduct } from "@/types/admin-products";
 
 export function ProductDeleteDialog({
@@ -35,7 +35,7 @@ export function ProductDeleteDialog({
             return;
         }
 
-        destroy(admin.products.destroy(product.uuid).url, {
+        destroy(operator.products.destroy(product.uuid).url, {
             preserveScroll: true,
             onSuccess: () => onOpenChange(false),
         });

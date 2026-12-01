@@ -26,7 +26,7 @@ import {
 import { useSiteSettings } from "@/hooks/use-site-settings";
 import { formatProductPrice } from "@/lib/admin-products";
 import { formatDate } from "@/lib/format-date";
-import admin from "@/routes/admin";
+import operator from "@/routes/operator";
 import type { Currency } from "@/types/site-settings";
 
 type DailyPoint = {
@@ -543,7 +543,7 @@ Overview.layout = {
     breadcrumbs: [
         {
             title: "Overview",
-            href: admin.overview(),
+            href: operator.overview(),
         },
     ],
 };

@@ -10,7 +10,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from "@/components/ui/dialog";
-import admin from "@/routes/admin";
+import operator from "@/routes/operator";
 import type { AdminCustomer } from "@/types/admin-customers";
 
 type DeletableCustomer = Pick<
@@ -43,7 +43,7 @@ export function CustomerDeleteDialog({
             return;
         }
 
-        destroy(admin.customers.destroy(customer.uuid).url, {
+        destroy(operator.customers.destroy(customer.uuid).url, {
             preserveScroll: true,
             onSuccess: () => onOpenChange(false),
         });

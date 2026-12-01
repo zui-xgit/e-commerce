@@ -17,7 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { StaffMember } from "@/types/admin-staff";
 import PasswordInput from "@/components/password-input";
-import admin from "@/routes/admin";
+import operator from "@/routes/operator";
 
 type UseFormProps = {
     name: string;
@@ -86,12 +86,12 @@ export default function CreateStaffDialog({
         e.preventDefault();
 
         if (staffMember) {
-            put(admin.staff.update({ user: staffMember.uuid }).url, {
+            put(operator.staff.update({ user: staffMember.uuid }).url, {
                 preserveScroll: true,
                 onSuccess: () => setOpen(false),
             });
         } else {
-            post(admin.staff.store().url, {
+            post(operator.staff.store().url, {
                 preserveScroll: true,
                 onSuccess: () => {
                     reset();

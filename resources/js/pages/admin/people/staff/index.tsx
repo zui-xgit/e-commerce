@@ -38,7 +38,7 @@ import {
     TableRow,
 } from "@/components/ui/table";
 import { formatDate } from "@/lib/format-date";
-import admin from "@/routes/admin";
+import operator from "@/routes/operator";
 import { SharedPageProps } from "@/types/inertia-config";
 import CreateStaffDialog from "@/components/admin/staff/create-staff-dialog";
 import { StaffMember, StaffMemberPageProps } from "@/types/admin-staff";
@@ -109,7 +109,7 @@ export default function StaffMemberPage({
     const [removing, setRemoving] = useState(false);
 
     const openMember = (uuid: string) =>
-        router.visit(admin.staff.show(uuid).url);
+        router.visit(operator.staff.show(uuid).url);
 
     const remove = () => {
         if (!deleting) {
@@ -117,7 +117,7 @@ export default function StaffMemberPage({
         }
 
         setRemoving(true);
-        router.delete(admin.staff.destroy(deleting.uuid).url, {
+        router.delete(operator.staff.destroy(deleting.uuid).url, {
             preserveScroll: true,
             onFinish: () => setRemoving(false),
             onSuccess: () => setDeleting(null),
@@ -425,5 +425,5 @@ export default function StaffMemberPage({
 }
 
 StaffMemberPage.layout = {
-    breadcrumbs: [{ title: "Staff members", href: admin.staff.index().url }],
+    breadcrumbs: [{ title: "Staff members", href: operator.staff.index().url }],
 };

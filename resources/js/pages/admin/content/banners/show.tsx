@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatDate } from "@/lib/format-date";
-import admin from "@/routes/admin";
+import operator from "@/routes/operator";
 import type { AdminBannerDetail } from "@/types/admin-banners";
 
 function Detail({ label, value }: { label: string; value: ReactNode }) {
@@ -159,7 +159,7 @@ BannerShow.layout = {
     breadcrumbs: [
         {
             title: "Banners",
-            href: admin.banners.index().url,
+            href: operator.banners.index().url,
         },
         {
             title: "Details",

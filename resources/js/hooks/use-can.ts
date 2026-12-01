@@ -1,4 +1,4 @@
-import { Role } from "@/types";
+import { Permission, Role } from "@/types";
 import { SharedPageProps } from "@/types/inertia-config";
 import { usePage } from "@inertiajs/react";
 
@@ -15,5 +15,7 @@ export function useCan() {
         hasRole: (role: Role): boolean => !!user?.roles.includes(role),
         hasAnyRole: (roles: Role[]): boolean =>
             !!user && roles.some((role) => user.roles.includes(role)),
+        can: (permission: Permission): boolean =>
+            !!user?.permissions.includes(permission),
     };
 }

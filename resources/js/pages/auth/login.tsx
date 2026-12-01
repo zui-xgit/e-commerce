@@ -28,7 +28,7 @@ export default function Login({ status, canResetPassword }: Props) {
         email: "",
         password: "",
         remember: false,
-        portal: "admin",
+        portal: "operator",
     });
 
     const submit = (e: FormEvent) => {

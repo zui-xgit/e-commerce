@@ -34,7 +34,7 @@ import { useInitials } from "@/hooks/use-initials";
 import { cn, toUrl } from "@/lib/utils";
 import type { BreadcrumbItem, NavItem } from "@/types";
 import { SharedPageProps } from "@/types/inertia-config";
-import admin from "@/routes/admin";
+import operator from "@/routes/operator";
 
 type Props = {
     breadcrumbs?: BreadcrumbItem[];
@@ -43,7 +43,7 @@ type Props = {
 const mainNavItems: NavItem[] = [
     {
         title: "Dashboard",
-        href: admin.overview(),
+        href: operator.overview(),
         icon: LayoutGrid,
     },
 ];
@@ -135,7 +135,7 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                     </div>
 
                     <Link
-                        href={admin.overview()}
+                        href={operator.overview()}
                         prefetch
                         className="flex items-center space-x-2"
                     >

@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/table";
 import { formatProductPrice } from "@/lib/admin-products";
 import { formatDate } from "@/lib/format-date";
-import admin from "@/routes/admin";
+import operator from "@/routes/operator";
 import type { AdminCategoryDetail } from "@/types/admin-categories";
 import { useSiteSettings } from "@/hooks/use-site-settings";
 import Heading from "@/components/heading";
@@ -62,7 +62,7 @@ function ProductRow({
 }) {
     return (
         <Link
-            href={admin.products.show(product.uuid).url}
+            href={operator.products.show(product.uuid).url}
             className="flex min-w-0 items-start gap-3 px-4 py-4 transition-colors hover:bg-muted/40 focus-visible:bg-muted/40"
         >
             <ProductThumbnail product={product} />
@@ -229,7 +229,7 @@ export default function CategoryShow({
                                     asChild
                                     className="w-full sm:w-auto"
                                 >
-                                    <Link href={admin.products.index().url}>
+                                    <Link href={operator.products.index().url}>
                                         <Plus />
                                         Go to products
                                     </Link>
@@ -276,7 +276,7 @@ export default function CategoryShow({
                                                         <TableCell className="pl-4 sm:pl-6">
                                                             <Link
                                                                 href={
-                                                                    admin.products.show(
+                                                                    operator.products.show(
                                                                         product.uuid,
                                                                     ).url
                                                                 }
@@ -344,7 +344,7 @@ CategoryShow.layout = {
     breadcrumbs: [
         {
             title: "Categories",
-            href: admin.categories.index().url,
+            href: operator.categories.index().url,
         },
         {
             title: "Category",

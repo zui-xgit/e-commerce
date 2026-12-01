@@ -34,7 +34,7 @@ import {
 } from "@/components/ui/table";
 import { formatDate } from "@/lib/format-date";
 import { stockStatusLabel } from "@/lib/stock-status";
-import admin from "@/routes/admin";
+import operator from "@/routes/operator";
 import type {
     AdminProduct,
     ProductFilters,
@@ -85,7 +85,7 @@ export default function ProductsIndex({
 
     const visitFilters = useCallback((next: ProductFilters) => {
         setFiltering(true);
-        router.get(admin.products.index().url, next, {
+        router.get(operator.products.index().url, next, {
             preserveState: true,
             preserveScroll: true,
             replace: true,
@@ -233,7 +233,7 @@ export default function ProductsIndex({
                                         key={index}
                                         onClick={() => {
                                             router.visit(
-                                                admin.products.show(
+                                                operator.products.show(
                                                     product.uuid,
                                                 ).url,
                                             );
@@ -318,7 +318,7 @@ export default function ProductsIndex({
                                                     <DropdownMenuItem
                                                         onClick={() =>
                                                             router.visit(
-                                                                admin.products.show(
+                                                                operator.products.show(
                                                                     product.uuid,
                                                                 ).url,
                                                             )
@@ -420,7 +420,7 @@ ProductsIndex.layout = {
     breadcrumbs: [
         {
             title: "Products",
-            href: admin.products.index().url,
+            href: operator.products.index().url,
         },
     ],
 };

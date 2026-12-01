@@ -10,7 +10,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from "@/components/ui/dialog";
-import admin from "@/routes/admin";
+import operator from "@/routes/operator";
 import type { AdminBanner } from "@/types/admin-banners";
 
 export function BannerDeleteDialog({
@@ -33,7 +33,7 @@ export function BannerDeleteDialog({
             return;
         }
 
-        destroy(admin.banners.destroy(banner.uuid).url, {
+        destroy(operator.banners.destroy(banner.uuid).url, {
             preserveScroll: true,
             onSuccess: () => onOpenChange(false),
         });

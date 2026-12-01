@@ -28,7 +28,7 @@ class OrderDeletionTest extends TestCase
         $this->assertSame(7, $product->fresh()->stock);
 
         $this->actingAs($admin)
-            ->delete(route('admin.orders.destroy', $processed->uuid))
+            ->delete(route('operator.orders.destroy', $processed->uuid))
             ->assertRedirect();
 
         $this->assertDatabaseMissing('orders', ['id' => $processed->id]);
@@ -39,7 +39,7 @@ class OrderDeletionTest extends TestCase
             $order = $this->order($product, 1, $status);
 
             $this->actingAs($admin)
-                ->delete(route('admin.orders.destroy', $order->uuid))
+                ->delete(route('operator.orders.destroy', $order->uuid))
                 ->assertRedirect();
 
             $this->assertDatabaseMissing('orders', ['id' => $order->id]);
@@ -62,7 +62,7 @@ class OrderDeletionTest extends TestCase
         $pending = $this->order($product, 4);
 
         $this->actingAs($admin)
-            ->post(route('admin.orders.bulk-destroy'), ['status' => 'processed'])
+            ->post(route('operator.orders.bulk-destroy'), ['status' => 'processed'])
             ->assertRedirect();
 
         $this->assertDatabaseMissing('orders', ['id' => $first->id]);
@@ -72,7 +72,7 @@ class OrderDeletionTest extends TestCase
         $this->assertSame(15, $product->fresh()->stock);
 
         $this->actingAs($admin)
-            ->post(route('admin.orders.bulk-destroy'), ['status' => 'cancelled'])
+            ->post(route('operator.orders.bulk-destroy'), ['status' => 'cancelled'])
             ->assertRedirect();
 
         $this->assertDatabaseMissing('orders', ['id' => $cancelled->id]);
@@ -86,7 +86,7 @@ class OrderDeletionTest extends TestCase
         $pending = $this->order($product, 1);
 
         $this->actingAs($admin)
-            ->post(route('admin.orders.bulk-destroy'), ['status' => 'pending'])
+            ->post(route('operator.orders.bulk-destroy'), ['status' => 'pending'])
             ->assertSessionHasErrors('error');
 
         $this->assertDatabaseHas('orders', ['id' => $pending->id]);
@@ -95,11 +95,11 @@ class OrderDeletionTest extends TestCase
         $customer->assignRole(Role::findOrCreate('customer', 'web'));
 
         $this->actingAs($customer)
-            ->delete(route('admin.orders.destroy', $pending->uuid))
+            ->delete(route('operator.orders.destroy', $pending->uuid))
             ->assertForbidden();
 
         $this->actingAs($customer)
-            ->post(route('admin.orders.bulk-destroy'), ['status' => 'cancelled'])
+            ->post(route('operator.orders.bulk-destroy'), ['status' => 'cancelled'])
             ->assertForbidden();
 
         $this->assertDatabaseHas('orders', ['id' => $pending->id]);

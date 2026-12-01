@@ -25,7 +25,7 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table";
-import admin from "@/routes/admin";
+import operator from "@/routes/operator";
 import type {
     AdminCategory,
     CategoriesIndexProps,
@@ -52,7 +52,7 @@ export default function CategoriesIndex({
 
     const visitFilters = useCallback((next: CategoryFilters) => {
         setFiltering(true);
-        router.get(admin.categories.index().url, next, {
+        router.get(operator.categories.index().url, next, {
             preserveState: true,
             preserveScroll: true,
             replace: true,
@@ -198,7 +198,7 @@ export default function CategoriesIndex({
                                         className="cursor-pointer"
                                         onClick={() => {
                                             router.visit(
-                                                admin.categories.show(
+                                                operator.categories.show(
                                                     category.uuid,
                                                 ).url,
                                             );
@@ -269,7 +269,7 @@ export default function CategoriesIndex({
                                                     <DropdownMenuItem
                                                         onClick={() =>
                                                             router.visit(
-                                                                admin.categories.show(
+                                                                operator.categories.show(
                                                                     category.uuid,
                                                                 ).url,
                                                             )
@@ -375,7 +375,7 @@ CategoriesIndex.layout = {
     breadcrumbs: [
         {
             title: "Categories",
-            href: admin.categories.index().url,
+            href: operator.categories.index().url,
         },
     ],
 };

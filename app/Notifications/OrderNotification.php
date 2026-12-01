@@ -53,7 +53,7 @@ class OrderNotification extends Notification
         return [
             'title' => $this->order->title,
             'message' => "The order has been made",
-            'href' => route('admin.orders.show', $this->order->uuid, false),
+            'href' => route('operator.orders.show', $this->order->uuid, false),
             'type' => NotificationType::Order->value,  
             'tone' => NotificationTone::Info->value,
         ];

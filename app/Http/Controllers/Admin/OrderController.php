@@ -302,7 +302,7 @@ class OrderController extends Controller
                 : __('Order :number deleted.', ['number' => $orderNumber]),
         ]);
 
-        return redirect()->route('admin.orders.index');
+        return redirect()->route('operator.orders.index');
     }
 
     /** Clear every processed or cancelled order in one confirmed sweep, without changing stock. */

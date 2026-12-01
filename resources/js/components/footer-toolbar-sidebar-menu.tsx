@@ -1,5 +1,13 @@
 import { Link, router } from "@inertiajs/react";
-import { Check, LogOut, Monitor, Moon, Settings, Sun, type LucideIcon } from "lucide-react";
+import {
+    Check,
+    LogOut,
+    Monitor,
+    Moon,
+    Settings,
+    Sun,
+    type LucideIcon,
+} from "lucide-react";
 import { useState } from "react";
 import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { Button } from "@/components/ui/button";
@@ -29,13 +37,14 @@ export function FooterToolbarSidebarMenu() {
     const { appearance, updateAppearance } = useAppearance();
     const [logoutOpen, setLogoutOpen] = useState(false);
     const cleanup = useMobileNavigation();
-    const current = themes.find((theme) => theme.value === appearance) ?? themes[0];
+    const current =
+        themes.find((theme) => theme.value === appearance) ?? themes[0];
     const TriggerIcon = current.icon;
 
     const handleLogout = () => {
         cleanup();
         router.flushAll();
-        router.post(logout(), { from: "admin" });
+        router.post(logout(), { from: "operator" });
     };
 
     return (
@@ -81,7 +90,12 @@ export function FooterToolbarSidebarMenu() {
                     </DropdownMenuContent>
                 </DropdownMenu>
 
-                <Button asChild variant="ghost" size="icon" className={toolbarButtonClass}>
+                <Button
+                    asChild
+                    variant="ghost"
+                    size="icon"
+                    className={toolbarButtonClass}
+                >
                     <Link
                         href={editProfile()}
                         prefetch

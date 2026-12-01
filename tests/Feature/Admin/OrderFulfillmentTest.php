@@ -137,7 +137,7 @@ class OrderFulfillmentTest extends TestCase
         $order->deliveryInformation()->save($delivery);
 
         $this->actingAs($admin)
-            ->get(route('admin.orders.index'))
+            ->get(route('operator.orders.index'))
             ->assertOk()
             ->assertInertia(fn ($page) => $page
                 ->component('admin/store/orders/index')
@@ -145,7 +145,7 @@ class OrderFulfillmentTest extends TestCase
                 ->where('orders.data.0.orderNumber', $order->order_number));
 
         $this->actingAs($admin)
-            ->get(route('admin.orders.show', $order))
+            ->get(route('operator.orders.show', $order))
             ->assertOk()
             ->assertInertia(fn ($page) => $page
                 ->component('admin/store/orders/show')
@@ -158,7 +158,7 @@ class OrderFulfillmentTest extends TestCase
         $customer->assignRole(Role::findOrCreate('customer', 'web'));
 
         $this->actingAs($customer)
-            ->post(route('admin.orders.confirm', $order), ['allowPartial' => false])
+            ->post(route('operator.orders.confirm', $order), ['allowPartial' => false])
             ->assertForbidden();
 
         $this->assertSame(8, $product->fresh()->stock);
@@ -172,7 +172,7 @@ class OrderFulfillmentTest extends TestCase
         $order = $this->order($product, 5);
 
         $this->actingAs($admin)
-            ->get(route('admin.orders.show', $order))
+            ->get(route('operator.orders.show', $order))
             ->assertOk()
             ->assertInertia(fn ($page) => $page
                 ->component('admin/store/orders/show')
@@ -185,7 +185,7 @@ class OrderFulfillmentTest extends TestCase
             ->confirm($order, true, $admin->id);
 
         $this->actingAs($admin)
-            ->get(route('admin.orders.show', $order))
+            ->get(route('operator.orders.show', $order))
             ->assertOk()
             ->assertInertia(fn ($page) => $page
                 ->where('order.shortfallUnits', 3)

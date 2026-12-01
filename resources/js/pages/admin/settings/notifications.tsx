@@ -18,7 +18,7 @@ import { Card } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { formatDate } from "@/lib/format-date";
 import { cn } from "@/lib/utils";
-import admin from "@/routes/admin";
+import operator from "@/routes/operator";
 import {
     AdminNotification,
     NotificationTone,
@@ -180,7 +180,7 @@ export default function Notifications({
 
         setLoading(true);
         router.get(
-            admin.notifications().url,
+            operator.notifications().url,
             { tab: next },
             {
                 preserveState: true,
@@ -232,7 +232,7 @@ export default function Notifications({
                             size="sm"
                             disabled={counts.unread === 0 || disabled}
                             onClick={() =>
-                                send("post", admin.notifications.readAll().url)
+                                send("post", operator.notifications.readAll().url)
                             }
                         >
                             <CheckCheck />
@@ -263,7 +263,7 @@ export default function Notifications({
                             onConfirm={() =>
                                 send(
                                     "delete",
-                                    admin.notifications.deleteAll().url,
+                                    operator.notifications.deleteAll().url,
                                 )
                             }
                         />
@@ -351,7 +351,7 @@ export default function Notifications({
                                     onRead={() =>
                                         send(
                                             "post",
-                                            admin.notifications.read(
+                                            operator.notifications.read(
                                                 notification.id,
                                             ).url,
                                         )
@@ -359,7 +359,7 @@ export default function Notifications({
                                     onDelete={() =>
                                         send(
                                             "delete",
-                                            admin.notifications.delete(
+                                            operator.notifications.delete(
                                                 notification.id,
                                             ).url,
                                         )
@@ -424,7 +424,7 @@ Notifications.layout = {
     breadcrumbs: [
         {
             title: "Notifications",
-            href: admin.notifications().url,
+            href: operator.notifications().url,
         },
     ],
 };

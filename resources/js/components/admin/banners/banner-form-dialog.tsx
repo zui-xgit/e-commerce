@@ -24,7 +24,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import admin from "@/routes/admin";
+import operator from "@/routes/operator";
 import type { AdminBanner } from "@/types/admin-banners";
 
 type BannerFormValues = {
@@ -217,11 +217,11 @@ export function BannerFormDialog({
         };
 
         if (banner) {
-            post(admin.banners.update(banner.uuid).url, options);
+            post(operator.banners.update(banner.uuid).url, options);
             return;
         }
 
-        post(admin.banners.store().url, options);
+        post(operator.banners.store().url, options);
     };
 
     const imageSource = imagePreview ?? banner?.image_url ?? null;

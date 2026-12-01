@@ -31,7 +31,7 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table";
-import admin from "@/routes/admin";
+import operator from "@/routes/operator";
 import type {
     AdminBanner,
     BannerFilters,
@@ -58,7 +58,7 @@ export default function BannersIndex({
 
     const visitFilters = useCallback((next: BannerFilters) => {
         setFiltering(true);
-        router.get(admin.banners.index().url, next, {
+        router.get(operator.banners.index().url, next, {
             preserveState: true,
             preserveScroll: true,
             replace: true,
@@ -195,7 +195,7 @@ export default function BannersIndex({
                                         className="cursor-pointer"
                                         onClick={() => {
                                             router.visit(
-                                                admin.banners.show(banner.uuid)
+                                                operator.banners.show(banner.uuid)
                                                     .url,
                                             );
                                         }}
@@ -267,7 +267,7 @@ export default function BannersIndex({
                                                     <DropdownMenuItem
                                                         onClick={() =>
                                                             router.visit(
-                                                                admin.banners.show(
+                                                                operator.banners.show(
                                                                     banner.uuid,
                                                                 ).url,
                                                             )
@@ -367,7 +367,7 @@ BannersIndex.layout = {
     breadcrumbs: [
         {
             title: "Banners",
-            href: admin.banners.index().url,
+            href: operator.banners.index().url,
         },
     ],
 };

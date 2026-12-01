@@ -21,7 +21,7 @@ class NotificationControllerTest extends TestCase
         $unread = $this->notification($admin, 'New tote');
 
         $this->actingAs($admin)
-            ->get(route('admin.notifications'))
+            ->get(route('operator.notifications'))
             ->assertInertia(fn (Assert $page) => $page
                 ->component('admin/settings/notifications')
                 ->where('counts.unread', 1)
@@ -39,7 +39,7 @@ class NotificationControllerTest extends TestCase
         $other = $this->notification($admin, 'Another tote');
 
         $this->actingAs($admin)
-            ->post(route('admin.notifications.read', $unread->id))
+            ->post(route('operator.notifications.read', $unread->id))
             ->assertRedirect();
 
         $this->assertNotNull($unread->fresh()->read_at);
@@ -53,7 +53,7 @@ class NotificationControllerTest extends TestCase
         $second = $this->notification($admin, 'Another tote');
 
         $this->actingAs($admin)
-            ->post(route('admin.notifications.read-all'))
+            ->post(route('operator.notifications.read-all'))
             ->assertRedirect();
 
         $this->assertNotNull($first->fresh()->read_at);

@@ -49,8 +49,8 @@ class FortifyServiceProvider extends ServiceProvider
                }
                Inertia::flash('toast', ['type' => 'success', 'message' => __('Logged in successfully.')]);
                
-               return $user->hasRole('admin')
-                        ? redirect()->route('admin.overview')
+               return $user->hasAnyRole(['admin', 'staff'])
+                        ? redirect()->route('operator.overview')
                         : redirect()->back();
             }
         });
@@ -79,8 +79,8 @@ class FortifyServiceProvider extends ServiceProvider
                 Inertia::flash('toast', ['type' => 'success', 'message' => __('Log out successfully.')]);
 
 
-                return $request->input('from') === 'admin' 
-                        ? redirect()->route('admin.show')   
+                return $request->input('from') === 'operator' 
+                        ? redirect()->route('operator.show')   
                         : redirect()->back();
             }
         });
@@ -109,17 +109,13 @@ class FortifyServiceProvider extends ServiceProvider
                 return null;
             }
 
-            $portal = $request->input('portal');
+            $allowed = match ($request->input('portal')) {
+                'customer' => $user->hasRole('customer'),
+                'operator' => $user->hasAnyRole(['admin', 'staff']),
+                default => false,
+            };
 
-            if ($portal === 'customer' && $user->hasRole('customer')) {
-                return $user;
-            }
-
-            if ($portal === 'admin' && $user->hasRole('admin')) {
-                return $user;
-            }
-
-            return null;
+            return $allowed  ? $user : null ;
         });
     }
 

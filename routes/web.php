@@ -25,7 +25,7 @@ Route::get('/products/{product:uuid}', [ProductController::class, 'show'])
 Route::get('/cart/products', CartProductController::class)->name('cart.products');
 Route::inertia('/cart', 'storefront/cart')->name('cart');
 
-Route::middleware('can:checkout')->group(function () {
+Route::middleware('can:storefront-checkout')->group(function () {
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
 });
@@ -66,5 +66,5 @@ Route::middleware(['auth', 'verified',  'role:customer'])->group(function () {
 
 
 require __DIR__.'/settings.php';
-require __DIR__.'/admin.php';
+require __DIR__.'/operator.php';
 require __DIR__.'/oauth.php';   

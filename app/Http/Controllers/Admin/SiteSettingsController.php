@@ -28,7 +28,7 @@ class SiteSettingsController extends Controller
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Site settings saved.')]);
 
-        return to_route('admin.site-settings.edit');
+        return to_route('operator.site-settings.edit');
     }
 
    

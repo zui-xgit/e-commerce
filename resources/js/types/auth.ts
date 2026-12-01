@@ -1,18 +1,9 @@
 export type Role = "admin" | "customer";
 
 export type Permission =
-    | "view-orders"
-    | "manage-orders"
-    | "view-products"
-    | "create-products"
-    | "edit-products"
-    | "delete-products"
-    | "manage-categories"
-    | "manage-banners"
-    | "manage-media"
-    | "view-customers"
-    | "manage-staff"
-    | "manage-settings"
+    | "delete-customer"
+    | "manage-content"
+    | "manage-site-settings"
     | "view-logs";
 
 export type User = {

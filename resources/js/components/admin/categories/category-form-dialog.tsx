@@ -22,7 +22,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import admin from "@/routes/admin";
+import operator from "@/routes/operator";
 import type { AdminCategory } from "@/types/admin-categories";
 
 type CategoryFormValues = {
@@ -166,11 +166,11 @@ export function CategoryFormDialog({
 
         if (category) {
             form.transform((current) => ({ ...current, _method: "put" }));
-            post(admin.categories.update(category.uuid).url, options);
+            post(operator.categories.update(category.uuid).url, options);
             return;
         }
 
-        post(admin.categories.store().url, options);
+        post(operator.categories.store().url, options);
     };
 
     const thumbnailSource =

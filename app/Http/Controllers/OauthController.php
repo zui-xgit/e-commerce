@@ -40,7 +40,7 @@ class OauthController extends Controller
 
         if ($user && $user->hasRole('admin')) {
             Inertia::flash('toast', ['type' => 'error', 'message' => __('Admins must sign in via the admin portal')]);
-            return redirect()->route('admin.show');
+            return redirect()->route('operator.show');
         }
 
 

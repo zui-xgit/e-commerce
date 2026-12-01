@@ -19,7 +19,7 @@ import {
 import { useSiteSettings } from "@/hooks/use-site-settings";
 import { formatDate } from "@/lib/format-date";
 import { formatProductPrice } from "@/lib/admin-products";
-import admin from "@/routes/admin";
+import operator from "@/routes/operator";
 import type {
     AdminCustomerDetail,
     CustomerShowProps,
@@ -187,7 +187,7 @@ export default function CustomerShow({ customer, orders }: CustomerShowProps) {
                                                                 className="cursor-pointer "
                                                                 onClick={() =>
                                                                     router.visit(
-                                                                        admin.orders.show(
+                                                                        operator.orders.show(
                                                                             order.uuid,
                                                                         ).url,
                                                                     )
@@ -393,7 +393,7 @@ export default function CustomerShow({ customer, orders }: CustomerShowProps) {
 
 CustomerShow.layout = {
     breadcrumbs: [
-        { title: "Customers", href: admin.customers.index().url },
+        { title: "Customers", href: operator.customers.index().url },
         { title: "Profile", href: "#" },
     ],
 };

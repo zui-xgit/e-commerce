@@ -27,48 +27,49 @@ import {
     SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import type { NavItem } from "@/types";
-import admin from "@/routes/admin";
 import SingleNavMain from "./single-nav-main";
 import { SharedPageProps } from "@/types/inertia-config";
+import operator from "@/routes/operator";
+import { useCan } from "@/hooks/use-can";
 
 const topItems: NavItem[] = [
     {
         title: "Overview",
-        href: admin.overview(),
+        href: operator.overview(),
         icon: LayoutGrid,
     },
 ];
 
 const storeItems: NavItem[] = [
-    { title: "Orders", href: admin.orders.index().url, icon: ShoppingBag },
-    { title: "Categories", href: admin.categories.index().url, icon: Tags },
-    { title: "Products", href: admin.products.index().url, icon: Package },
+    { title: "Orders", href: operator.orders.index().url, icon: ShoppingBag },
+    { title: "Categories", href: operator.categories.index().url, icon: Tags },
+    { title: "Products", href: operator.products.index().url, icon: Package },
 ];
 
-const peopleItems: NavItem[] = [
-    { title: "Customers", href: admin.customers.index().url, icon: Users },
-    { title: "Staff", href: admin.staff.index().url, icon: UserCog },
-];
+// const peopleItems: NavItem[] = [
+//     { title: "Customers", href: operator.customers.index().url, icon: Users },
+//     { title: "Staff", href: operator.staff.index().url, icon: UserCog },
+// ];
 
 const contentItems: NavItem[] = [
-    { title: "Banners", href: admin.banners.index().url, icon: ImageIcon },
+    { title: "Banners", href: operator.banners.index().url, icon: ImageIcon },
     { title: "Media", href: "#", icon: Images },
 ];
 
 const settingsItems: NavItem[] = [
     {
         title: "Site",
-        href: admin.siteSettings.edit().url,
+        href: operator.siteSettings.edit().url,
         icon: Store,
     },
     {
         title: "Notifications",
-        href: admin.notifications().url,
+        href: operator.notifications().url,
         icon: Bell,
     },
     {
         title: "Logs",
-        href: admin.logs().url,
+        href: operator.logs().url,
         icon: ScrollText,
     },
 ];
@@ -76,13 +77,14 @@ const settingsItems: NavItem[] = [
 export function AppSidebar() {
     const { auth } = usePage<SharedPageProps>().props;
     const unreadNotificationsCount = auth.unreadNotificationsCount;
+    const { can, hasRole } = useCan();
     return (
         <Sidebar collapsible="icon" variant="inset">
             <SidebarHeader>
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton size="lg" asChild>
-                            <Link href={admin.overview()} prefetch>
+                            <Link href={operator.overview()} prefetch>
                                 <AppLogo />
                             </Link>
                         </SidebarMenuButton>
@@ -93,28 +95,53 @@ export function AppSidebar() {
             <SidebarContent>
                 <NavMain items={topItems} />
                 <NavMain groupLable="Store" items={storeItems} />
-                <NavMain groupLable="People" items={peopleItems} />
-                <NavMain groupLable="Content" items={contentItems} />
+
+                <SidebarGroup className="px-2 py-0">
+                    <SidebarGroupLabel>People</SidebarGroupLabel>
+                    <SidebarMenu>
+                        <SingleNavMain
+                            title="Customers"
+                            href={operator.customers.index()}
+                            icon={Users}
+                        />
+                        {hasRole("admin") && (
+                            <SingleNavMain
+                                title="Staff"
+                                href={operator.staff.index()}
+                                icon={UserCog}
+                            />
+                        )}
+                    </SidebarMenu>
+                </SidebarGroup>
+
+                {can("manage-content") && (
+                    <NavMain groupLable="Content" items={contentItems} />
+                )}
 
                 <SidebarGroup className="px-2 py-0">
                     <SidebarGroupLabel>Settings</SidebarGroupLabel>
                     <SidebarMenu>
-                        <SingleNavMain
-                            title="Site"
-                            href={admin.siteSettings.edit()}
-                            icon={Store}
-                        />
+                        {can("manage-site-settings") && (
+                            <SingleNavMain
+                                title="Site"
+                                href={operator.siteSettings.edit()}
+                                icon={Store}
+                            />
+                        )}
                         <SingleNavMain
                             title="Notifications"
-                            href={admin.notifications()}
+                            href={operator.notifications()}
                             icon={Bell}
                             badge={unreadNotificationsCount}
                         />
-                        <SingleNavMain
-                            title="Logs"
-                            href={admin.logs()}
-                            icon={ScrollText}
-                        />
+
+                        {can("view-logs") && (
+                            <SingleNavMain
+                                title="Logs"
+                                href={operator.logs()}
+                                icon={ScrollText}
+                            />
+                        )}
                     </SidebarMenu>
                 </SidebarGroup>
             </SidebarContent>
