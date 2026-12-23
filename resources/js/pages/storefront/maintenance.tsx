@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import { Container } from "@/components/storefront/container";
 import { Heading } from "@/components/storefront/heading";
 import { cn } from "@/lib/utils";
+import StorefrontAppLogo from "@/components/storefront/storefront-app-logo";
+import { useSiteSettings } from "@/hooks/use-site-settings";
+import { home } from "@/routes";
 
 const slats = Array.from({ length: 9 }, (_, index) => index);
 
@@ -175,7 +178,7 @@ function ClosedStall({ settled }: { settled: boolean }) {
     );
 }
 
-export default function MaintenanceModePage() {
+export default function MaintenancePage() {
     const [settled, setSettled] = useState(false);
     const [isRetrying, setIsRetrying] = useState(false);
 
@@ -187,46 +190,27 @@ export default function MaintenanceModePage() {
         if (isRetrying) return;
 
         setIsRetrying(true);
-        router.reload({
-            onFinish: () => setIsRetrying(false),
-        });
+        router.get(home(), {}, { onFinish: () => setIsRetrying(false) });
     };
+
+    const { maintenance_message } = useSiteSettings();
 
     return (
         <div className="storefront flex min-h-dvh flex-col bg-surface text-ink">
             <Head title="Briefly closed" />
 
-            <div className="bg-brand-deep text-surface">
+            <div className="bg-surface text-surface">
                 <Container className="flex min-h-14 items-center justify-between gap-3 sm:min-h-16">
-                    <div className="flex items-center gap-2">
-                        <span className="flex size-8 items-center justify-center rounded-lg bg-mint text-brand-deep">
-                            <ShoppingBag
-                                aria-hidden="true"
-                                className="size-4"
-                            />
-                        </span>
-                        <span className="font-display text-sm font-extrabold tracking-tight sm:text-base">
-                            SHOP<span className="text-mint">HUB</span>
-                        </span>
-                    </div>
-                    <p
-                        role="status"
-                        className="flex items-center gap-2 text-[11px] font-bold tracking-wide uppercase sm:text-xs"
-                    >
-                        <span
-                            aria-hidden="true"
-                            className="size-2 rounded-full bg-mint"
-                        />
-                        Temporarily closed
-                    </p>
+                    <StorefrontAppLogo />
                 </Container>
             </div>
 
             <main className="flex flex-1 items-center">
-                <Container className="grid gap-10 py-10 sm:py-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-16 lg:py-16">
+                <Container className=" grid gap-10 py-10 sm:py-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-16 lg:py-16">
                     <div className="order-2 lg:order-1">
                         <Heading level={1} size="display">
-                            We're restocking the shelves.
+                            {/* We're restocking the shelves. */}
+                            {maintenance_message}
                         </Heading>
                         <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-muted sm:mt-6 sm:text-lg">
                             Shophub is briefly closed while we make a few
@@ -282,7 +266,7 @@ export default function MaintenanceModePage() {
                         </p>
                     </div>
 
-                    <div className="order-1 lg:order-2">
+                    <div className="order-1 lg:order-2 ">
                         <ClosedStall settled={settled} />
                     </div>
                 </Container>

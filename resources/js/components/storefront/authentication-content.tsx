@@ -18,26 +18,13 @@ import { Button } from "../ui/button";
 type AuthMode = "login" | "register";
 type LoginStep = "email" | "password";
 
-function SocialButton({
-    loading,
-    onClick,
-}: {
-    loading: boolean;
-    onClick: () => void;
-}) {
+function SocialButton({ loading }: { loading: boolean }) {
     return (
         <a
             href={oauth.google().url}
             aria-disabled={loading}
             aria-busy={loading}
             tabIndex={loading ? -1 : 0}
-            onClick={(e) => {
-                if (loading) {
-                    e.preventDefault();
-                    return;
-                }
-                onClick();
-            }}
             className={cn(
                 "flex min-h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-line bg-surface px-5 text-sm font-extrabold text-ink transition-colors",
                 "hover:border-brand hover:bg-brand-soft hover:text-brand-deep",
@@ -47,11 +34,12 @@ function SocialButton({
         >
             <img
                 src={icons.google}
-                alt=""
+                loading="lazy"
                 aria-hidden="true"
                 className="size-[18px] shrink-0 object-contain"
             />
-            <span>{loading ? "Redirecting…" : "Continue with Google"}</span>
+
+            <span>Continue with Google</span>
         </a>
     );
 }
@@ -114,7 +102,6 @@ export function AuthenticationContent({
 }) {
     const [mode, setMode] = useState<AuthMode>("login");
     const [step, setStep] = useState<LoginStep>("email");
-    const [socialLoading, setSocialLoading] = useState(false);
     const passwordRef = useRef<HTMLInputElement>(null);
 
     const loginForm = useForm({
@@ -181,8 +168,7 @@ export function AuthenticationContent({
         });
     };
 
-    const processing =
-        loginForm.processing || registerForm.processing || socialLoading;
+    const processing = loginForm.processing || registerForm.processing;
 
     const isRegister = mode === "register";
     const isPasswordStep = !isRegister && step === "password";
@@ -192,26 +178,13 @@ export function AuthenticationContent({
             <PortalLoader loading={processing} />
 
             <div className={cn("w-full text-ink", className)}>
-                <div className="flex items-center gap-2.5">
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-[13px] bg-ink text-surface shadow-sm">
-                        <ShoppingBag
-                            aria-hidden="true"
-                            className="size-[18px]"
-                            strokeWidth={2.1}
-                        />
-                    </span>
-                    <span className="font-display text-sm font-extrabold tracking-[0.16em] text-ink uppercase">
-                        Shop<span className="text-brand">Hub</span>
-                    </span>
-                </div>
-
                 <div className="mt-6">
                     <h2 className="font-display text-2xl leading-[1.05] font-extrabold tracking-[-0.035em] text-balance text-ink sm:text-3xl">
                         {isRegister
                             ? "Create your account"
                             : isPasswordStep
                               ? "Enter your password"
-                              : "Sign in to ShopHub"}
+                              : "Sign In"}
                     </h2>
                     <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                         {isRegister
@@ -340,10 +313,7 @@ export function AuthenticationContent({
                                         />
                                     </div>
 
-                                    <SocialButton
-                                        loading={socialLoading}
-                                        onClick={() => setSocialLoading(true)}
-                                    />
+                                    <SocialButton loading={processing} />
                                 </>
                             )}
                         </form>

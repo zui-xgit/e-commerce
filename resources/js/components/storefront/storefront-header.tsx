@@ -61,6 +61,7 @@ function StorefrontAccountMenu() {
                             src={icons.user}
                             alt=""
                             aria-hidden="true"
+                            loading="lazy"
                             className="size-4 object-contain sm:size-5"
                         />
                     </span>

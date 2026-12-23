@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Storage;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
 
@@ -17,9 +18,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {   
-            $this->call(SiteSettingsSeeder::class);
-            $this->call(SampleCatalogSeeder::class);
-            $this->call(BannerSeeder::class);
+        // remember to not run this in production
+        $this->callSeederTestingData(); 
 
 
         // Reset cached roles and permissions
@@ -67,5 +67,26 @@ class DatabaseSeeder extends Seeder
             'email_verified_at' => now(),
         ]);
         $customer->assignRole($customerRole);
+    }
+
+
+    
+    private function clearStoredImages(): void
+    {
+        $disk = Storage::disk('public');
+
+        foreach (['categories', 'products', 'site', 'banners'] as $directory) {
+            $disk->deleteDirectory($directory);
+        }
+    }
+
+
+    private function callSeederTestingData() 
+    {
+        $this->clearStoredImages(); 
+
+        $this->call(SiteSettingsSeeder::class);
+        $this->call(SampleCatalogSeeder::class);
+        $this->call(BannerSeeder::class); 
     }
 }

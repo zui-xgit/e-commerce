@@ -19,15 +19,17 @@ void createInertiaApp({
                 return [AppLayout, DashboardInnerLayout];
             case name === "auth/verify-email":
                 return null;
-            case name === "storefront/checkout":
-                return null;
             case name.startsWith("auth/"):
                 return AuthLayout;
             case name.startsWith("settings/"):
                 return [AppLayout, SettingsLayout];
+            case name === "storefront/checkout":
+                return null;
             case name.startsWith("storefront/account"):
                 return [StorefrontLayout, AccountLayout];
             case name.startsWith("storefront/order-completed"):
+                return null;
+            case name.startsWith("storefront/maintenance"):
                 return null;
             case name.startsWith("storefront/"):
                 return StorefrontLayout;

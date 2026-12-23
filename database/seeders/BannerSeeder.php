@@ -18,7 +18,7 @@ class BannerSeeder extends Seeder
 
         foreach ($this->bannerFiles() as $index => $path) {
             $fileName = pathinfo($path, PATHINFO_FILENAME);
-            $title = Str::title(str_replace('-', ' ', $fileName));
+            $title = Str::title(str_replace('-', ' ', $fileName)    );
 
             // Re-runs should not replace an image an admin has already chosen.
             $banner = Banner::query()->firstOrNew(['title' => $title]);

@@ -57,4 +57,5 @@ export interface SiteSettings {
     youtube_url: string | null;
     tiktok_url: string | null;
     whatsapp_number: string | null;
+    maintenance_message: string | null;
 }

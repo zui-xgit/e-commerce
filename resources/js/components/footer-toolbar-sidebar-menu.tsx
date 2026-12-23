@@ -23,6 +23,7 @@ import { useAppearance } from "@/hooks/use-appearance";
 import { useMobileNavigation } from "@/hooks/use-mobile-navigation";
 import { logout } from "@/routes";
 import { edit as editProfile } from "@/routes/profile";
+import { Separator } from "./ui/separator";
 
 const toolbarButtonClass =
     "size-9 rounded-md bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground";
@@ -49,6 +50,7 @@ export function FooterToolbarSidebarMenu() {
 
     return (
         <SidebarMenu>
+            <Separator className="mb-2" />
             <SidebarMenuItem className="flex items-center gap-1 group-data-[collapsible=icon]:flex-col">
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>

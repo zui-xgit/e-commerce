@@ -14,6 +14,7 @@ const StorefrontAppLogo = () => {
                         <img
                             src={site_logo}
                             alt={`${site_name} logo`}
+                            loading="lazy"
                             className="size-full object-contain"
                         />
                     </div>

@@ -249,6 +249,8 @@ final class SiteSettings
             'tiktok_url'      => SiteSetting::get('tiktok_url'),
             'whatsapp_number' => SiteSetting::get('whatsapp_number'),
 
+            'maintenance_message' => SiteSetting::get('maintenance_message'),
+
          ];
     }
 

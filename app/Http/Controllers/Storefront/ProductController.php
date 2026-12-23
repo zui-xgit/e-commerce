@@ -150,6 +150,7 @@ class ProductController extends Controller
         ]);
 
         $term = trim((string) ($validated['query'] ?? ''));
+        
         $products = Product::query()
             ->where('is_active', true)
             ->with(['category:id,uuid,name', 'images']);
@@ -164,7 +165,7 @@ class ProductController extends Controller
             });
         }
 
-        $products->orderByDesc('rating')->orderBy('uuid')->limit(8);
+        $products->orderByDesc('rating')->orderBy('uuid')->limit(20);
 
         return ProductResource::collection($products->get())->response();
     }

@@ -17,7 +17,6 @@ class SampleCatalogSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->clearStoredImages(); 
 
         $categories = $this->readJson('categories/categories.json');
         $products = $this->readJson('products/products.json');
@@ -282,16 +281,4 @@ class SampleCatalogSeeder extends Seeder
     {
         return database_path('seeders/data/'.ltrim(str_replace('\\', '/', $relativePath), '/'));
     }
-
-
-
-    private function clearStoredImages(): void
-    {
-        $disk = Storage::disk('public');
-
-        foreach (['categories', 'products', 'site'] as $directory) {
-            $disk->deleteDirectory($directory);
-        }
-    }
-
 }

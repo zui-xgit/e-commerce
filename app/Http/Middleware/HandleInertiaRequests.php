@@ -4,9 +4,7 @@ namespace App\Http\Middleware;
 
 use Illuminate\Http\Request;
 use Inertia\Middleware;
-use App\Models\SiteSetting;
 use App\Support\SiteSettings;
-use Illuminate\Support\Facades\Storage;
 
 class HandleInertiaRequests extends Middleware
 {

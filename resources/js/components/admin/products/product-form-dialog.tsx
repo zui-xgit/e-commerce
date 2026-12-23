@@ -239,7 +239,8 @@ export function ProductFormDialog({
 
     const handleGallery = (event: ChangeEvent<HTMLInputElement>) => {
         const files = Array.from(event.target.files ?? []);
-        const available = 8 - data.existing_images.length - data.images.length;
+        const available =
+            maxImages - data.existing_images.length - data.images.length;
 
         if (available <= 0) {
             event.target.value = "";
@@ -337,7 +338,10 @@ export function ProductFormDialog({
     const thumbnailSource =
         thumbnailPreview ??
         (data.clear_thumbnail ? null : (product?.thumbnail_url ?? null));
-    const galleryFull = data.existing_images.length + data.images.length >= 8;
+
+    const maxImages: number = 8;
+    const galleryFull =
+        data.existing_images.length + data.images.length >= maxImages;
 
     const errorEntries = Object.entries(errors).filter(([, message]) =>
         Boolean(message),
@@ -724,7 +728,7 @@ export function ProductFormDialog({
                                                 ? errors.images[0]
                                                 : undefined)
                                         }
-                                        hint="Up to 8 images. Existing images keep their position unless you reorder them."
+                                        hint={`Up to ${maxImages} images. Existing images keep their position unless you reorder them.`}
                                     >
                                         <Input
                                             id="product-gallery"
@@ -735,6 +739,13 @@ export function ProductFormDialog({
                                             disabled={galleryFull}
                                             className="h-auto cursor-pointer py-2"
                                         />
+
+                                        {galleryFull && (
+                                            <span className="text-green-600 text-sm">
+                                                Maximum {maxImages} images
+                                                reached
+                                            </span>
+                                        )}
                                     </Field>
                                 </div>
 
