@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Image;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -16,10 +17,13 @@ use Throwable;
 
 class BannerController extends Controller
 {
+    private const IMAGE_QUALITY = 80;
+
+    private const MAX_IMAGE_WIDTH = 1920;
+
     /**
      * Public identifiers are always UUIDs. Numeric IDs stay server-side.
      */
-
     public function index(Request $request): Response
     {
         $filters = [
@@ -108,7 +112,6 @@ class BannerController extends Controller
 
             DB::commit();
 
-
             Inertia::flash('toast', [
                 'type' => 'success',
                 'message' => __('Banner ":title" created.', ['title' => $banner->title]),
@@ -125,12 +128,8 @@ class BannerController extends Controller
             return back()->with('error', 'Failed to create banner. Please try again.');
         }
 
-      
-
         return to_route('operator.banners.index');
     }
-
-  
 
     public function update(BannerSaveRequest $request, Banner $banner): RedirectResponse
     {
@@ -160,8 +159,6 @@ class BannerController extends Controller
 
             DB::commit();
 
-
-
             Inertia::flash('toast', [
                 'type' => 'success',
                 'message' => __('Banner ":title" updated.', ['title' => $banner->title]),
@@ -169,12 +166,10 @@ class BannerController extends Controller
         } catch (Throwable $e) {
             DB::rollBack();
             report($e);
-            
-            
+
             if ($newImagePath) {
                 $this->deleteFile($newImagePath);
             }
-            
 
             return back()->with('error', 'Failed to update banner. Please try again.');
         }
@@ -182,8 +177,6 @@ class BannerController extends Controller
         if ($newImagePath !== null) {
             $this->deleteFile($oldImagePath);
         }
-
-      
 
         return redirect()->back();
     }
@@ -203,7 +196,16 @@ class BannerController extends Controller
 
     private function storeFile(UploadedFile $file, string $directory): ?string
     {
-        $path = $file->store($directory, 'public');
+        $image = Image::fromPath($file->getRealPath());
+
+        if ($image->width() > self::MAX_IMAGE_WIDTH) {
+            $image = $image->scale(width: self::MAX_IMAGE_WIDTH);
+        }
+
+        $path = $image
+            ->toWebp()
+            ->quality(self::IMAGE_QUALITY)
+            ->store($directory, 'public');
 
         return is_string($path) ? $path : null;
     }

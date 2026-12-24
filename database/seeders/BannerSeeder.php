@@ -4,11 +4,18 @@ namespace Database\Seeders;
 
 use App\Models\Banner;
 use Illuminate\Database\Seeder;
-use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Image;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class BannerSeeder extends Seeder
 {
+    private const WEBP_QUALITY = 80;
+
+    private const MAX_WIDTH = 1920;
+
+    private const DECODE_MEMORY_LIMIT = '512M';
+
     /**
      * Seed the bundled storefront banners into the public disk and banners table.
      */
@@ -18,7 +25,7 @@ class BannerSeeder extends Seeder
 
         foreach ($this->bannerFiles() as $index => $path) {
             $fileName = pathinfo($path, PATHINFO_FILENAME);
-            $title = Str::title(str_replace('-', ' ', $fileName)    );
+            $title = Str::title(str_replace('-', ' ', $fileName));
 
             // Re-runs should not replace an image an admin has already chosen.
             $banner = Banner::query()->firstOrNew(['title' => $title]);
@@ -83,8 +90,9 @@ class BannerSeeder extends Seeder
     }
 
     /**
-     * Store a bundled image on the public disk using the same layout as
-     * BannerController::storeFile() (hashed names under banners/).
+     * Compress and convert a bundled image to WebP, then store it on the
+     * public disk using the same layout as BannerController::storeFile()
+     * (hashed names under banners/).
      */
     private function storeFile(string $path, string $directory): ?string
     {
@@ -92,9 +100,26 @@ class BannerSeeder extends Seeder
             return null;
         }
 
-        $file = new UploadedFile($path, basename($path), null, null, true);
-        $stored = $file->store($directory, 'public');
+        // The bundled photos are very large camera originals; GD needs extra
+        // headroom to decode them before they can be scaled down.
+        $memoryLimit = ini_get('memory_limit');
+        ini_set('memory_limit', self::DECODE_MEMORY_LIMIT);
 
-        return is_string($stored) ? $stored : null;
+        try {
+            $image = Image::fromPath($path)
+                ->scale(width: self::MAX_WIDTH)
+                ->toWebp()
+                ->quality(self::WEBP_QUALITY);
+
+            $bytes = $image->toBytes();
+        } finally {
+            if (is_string($memoryLimit) && $memoryLimit !== '') {
+                ini_set('memory_limit', $memoryLimit);
+            }
+        }
+
+        $stored = $directory.'/'.Str::random(40).'.webp';
+
+        return Storage::disk('public')->put($stored, $bytes) ? $stored : null;
     }
 }

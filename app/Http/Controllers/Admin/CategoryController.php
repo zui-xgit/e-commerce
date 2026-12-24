@@ -9,12 +9,17 @@ use App\Models\Product;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Image;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class CategoryController extends Controller
 {
+    private const IMAGE_QUALITY = 80;
+
+    private const MAX_IMAGE_WIDTH = 1920;
+
     /**
      * Public identifiers are always UUIDs. Every numeric ID is resolved from
      * those UUIDs here and stays on the server for database operations.
@@ -196,7 +201,16 @@ class CategoryController extends Controller
 
     private function storeFile(UploadedFile $file, string $directory): ?string
     {
-        $path = $file->store($directory, 'public');
+        $image = Image::fromPath($file->getRealPath());
+
+        if ($image->width() > self::MAX_IMAGE_WIDTH) {
+            $image = $image->scale(width: self::MAX_IMAGE_WIDTH);
+        }
+
+        $path = $image
+            ->toWebp()
+            ->quality(self::IMAGE_QUALITY)
+            ->store($directory, 'public');
 
         return is_string($path) ? $path : null;
     }
