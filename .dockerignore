@@ -1,0 +1,72 @@
+# Include any files or directories that you don't want to be copied to your
+
+# container here (e.g., local build artifacts, temporary files, etc.).
+
+#
+
+# For more help, visit the .dockerignore file reference guide at
+
+# https://docs.docker.com/go/build-context-dockerignore/
+
+# Version control & tooling
+
+.git
+.gitignore
+.gitattributes
+.github
+.editorconfig
+.dockerignore
+.vscode
+.idea
+.impeccable
+.opencode
+
+# Environment & local config
+
+.env
+.env.backup
+.env.production
+auth.json
+
+# Dependencies & build artifacts
+
+node_modules
+vendor
+public/build
+public/hot
+public/storage
+public/fonts-manifest.dev.json
+bootstrap/ssr
+
+# Framework runtime data
+
+storage/logs
+storage/framework/cache
+storage/framework/sessions
+storage/framework/views
+storage/pail
+storage/_.key
+bootstrap/cache/*.php
+.phpunit.cache
+.phpunit.result.cache
+
+# Docs, design notes & Docker files
+
+README.md
+DESIGN.md
+PRODUCT.md
+Dockerfile
+compose.yaml
+docker-compose*
+\*\*/compose.y*ml
+
+# Tests
+
+tests
+
+# Misc
+
+.DS_Store
+npm-debug.log
+yarn-error.log
+\*\*/**pycache**

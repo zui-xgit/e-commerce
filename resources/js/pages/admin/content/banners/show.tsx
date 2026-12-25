@@ -1,11 +1,19 @@
-import { Head } from "@inertiajs/react";
-import { ImageIcon, Pencil } from "lucide-react";
+import { Head, router } from "@inertiajs/react";
+import { ImageIcon, LoaderCircle, Pencil, Trash2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { BackButton } from "@/components/admin/back-button";
 import { BannerFormDialog } from "@/components/admin/banners/banner-form-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from "@/components/ui/dialog";
 import { formatDate } from "@/lib/format-date";
 import operator from "@/routes/operator";
 import type { AdminBannerDetail } from "@/types/admin-banners";
@@ -21,6 +29,17 @@ function Detail({ label, value }: { label: string; value: ReactNode }) {
 
 export default function BannerShow({ banner }: { banner: AdminBannerDetail }) {
     const [editing, setEditing] = useState(false);
+    const [confirmingDelete, setConfirmingDelete] = useState(false);
+    const [loading, setLoading] = useState(false);
+
+    const remove = () => {
+        setLoading(true);
+        router.delete(operator.banners.destroy(banner.uuid).url, {
+            preserveScroll: true,
+            onFinish: () => setLoading(false),
+            onSuccess: () => setConfirmingDelete(false),
+        });
+    };
 
     return (
         <>
@@ -39,13 +58,24 @@ export default function BannerShow({ banner }: { banner: AdminBannerDetail }) {
                             </p>
                         </div>
                     </div>
-                    <Button
-                        onClick={() => setEditing(true)}
-                        className="w-full sm:w-auto"
-                    >
-                        <Pencil />
-                        Edit banner
-                    </Button>
+                    <div className="flex flex-col gap-2 sm:flex-row">
+                        <Button
+                            onClick={() => setEditing(true)}
+                            variant="outline"
+                            className="w-full sm:w-auto"
+                        >
+                            <Pencil />
+                            Edit banner
+                        </Button>
+                        <Button
+                            variant="outline"
+                            className="w-full text-red-600 dark:text-red-400 hover:bg-destructive/10 hover:text-destructive sm:w-auto"
+                            onClick={() => setConfirmingDelete(true)}
+                        >
+                            <Trash2 />
+                            Delete
+                        </Button>
+                    </div>
                 </div>
 
                 <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -151,6 +181,41 @@ export default function BannerShow({ banner }: { banner: AdminBannerDetail }) {
                 onOpenChange={setEditing}
                 banner={banner}
             />
+
+            <Dialog open={confirmingDelete} onOpenChange={setConfirmingDelete}>
+                <DialogContent className="sm:max-w-md">
+                    <DialogHeader>
+                        <DialogTitle>Delete this banner?</DialogTitle>
+                        <DialogDescription>
+                            “{banner.title}” and its image will be permanently
+                            removed from the storefront. This cannot be undone.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <DialogFooter className="gap-2 sm:justify-end">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            className="w-full sm:w-auto"
+                            disabled={loading}
+                            onClick={() => setConfirmingDelete(false)}
+                        >
+                            Cancel
+                        </Button>
+                        <Button
+                            type="button"
+                            variant="destructive"
+                            className="w-full sm:w-auto"
+                            disabled={loading}
+                            onClick={remove}
+                        >
+                            {loading && (
+                                <LoaderCircle className="animate-spin" />
+                            )}
+                            Delete banner
+                        </Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
         </>
     );
 }

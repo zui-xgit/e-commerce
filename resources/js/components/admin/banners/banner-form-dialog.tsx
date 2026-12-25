@@ -95,8 +95,11 @@ export function BannerFormDialog({
         form;
     const fileInput = useRef<HTMLInputElement>(null);
     const previewUrl = useRef<string | null>(null);
+    const submitLock = useRef(false);
     const [imagePreview, setImagePreview] = useState<string | null>(null);
     const [dragging, setDragging] = useState(false);
+    const [submitting, setSubmitting] = useState(false);
+    const busy = processing || submitting;
 
     const releasePreview = useCallback(() => {
         if (previewUrl.current) {
@@ -189,9 +192,14 @@ export function BannerFormDialog({
     const submit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
 
-        if (processing) {
+        // React state updates are async, so a fast second click can still see
+        // processing === false. The ref locks synchronously before the request.
+        if (submitLock.current || processing) {
             return;
         }
+
+        submitLock.current = true;
+        setSubmitting(true);
 
         // POST keeps the multipart body parseable; Laravel spoofs the PUT route.
         // On edits, omit the image entirely when no new file was chosen so the
@@ -214,14 +222,25 @@ export function BannerFormDialog({
             forceFormData: true,
             preserveScroll: true,
             onSuccess: () => close(false),
+            onFinish: () => {
+                submitLock.current = false;
+                setSubmitting(false);
+            },
         };
 
-        if (banner) {
-            post(operator.banners.update(banner.uuid).url, options);
-            return;
-        }
+        try {
+            if (banner) {
+                post(operator.banners.update(banner.uuid).url, options);
+                return;
+            }
 
-        post(operator.banners.store().url, options);
+            post(operator.banners.store().url, options);
+        } catch (error) {
+            submitLock.current = false;
+            setSubmitting(false);
+
+            throw error;
+        }
     };
 
     const imageSource = imagePreview ?? banner?.image_url ?? null;
@@ -398,13 +417,13 @@ export function BannerFormDialog({
                         <Button
                             type="button"
                             variant="outline"
-                            disabled={processing}
+                            disabled={busy}
                             onClick={() => close(false)}
                         >
                             Cancel
                         </Button>
-                        <Button type="submit" disabled={processing}>
-                            {processing && (
+                        <Button type="submit" disabled={busy} aria-busy={busy}>
+                            {busy && (
                                 <LoaderCircle className="animate-spin" />
                             )}
                             {banner ? "Save changes" : "Create banner"}

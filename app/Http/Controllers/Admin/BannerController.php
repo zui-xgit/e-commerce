@@ -209,8 +209,20 @@ class BannerController extends Controller
 
     public function destroy(Banner $banner): RedirectResponse
     {
+        try {
+            DB::transaction(fn () => $banner->delete());
+        } catch (Throwable $e) {
+            report($e);
+
+            Inertia::flash('toast', [
+                'type' => 'error',
+                'message' => __('Could not delete the banner. Please try again.'),
+            ]);
+
+            return back();
+        }
+
         $this->deleteFile($banner->image_path);
-        $banner->delete();
 
         Inertia::flash('toast', [
             'type' => 'success',
