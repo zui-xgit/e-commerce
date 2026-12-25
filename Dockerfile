@@ -15,8 +15,7 @@ RUN install-php-extensions \
         mbstring \
         opcache \
         pcntl \
-        pdo_mysql \
-        pdo_pgsql \
+        pdo_sqlite \
         zip
 
 WORKDIR /var/www/html
@@ -138,6 +137,11 @@ COPY --from=vendor /var/www/html /var/www/html
 # Compiled frontend assets
 COPY --from=assets /app/public/build /var/www/html/public/build
 
+# SQLite database file + writable directory for journal files
+RUN mkdir -p database \
+    && touch database/database.sqlite \
+    && chown -R www-data:www-data database
+
 # Nginx site configuration
 RUN rm -f /etc/nginx/http.d/default.conf && cat <<'EOF' > /etc/nginx/http.d/default.conf
 server {
@@ -221,13 +225,15 @@ set -e
 cd /var/www/html
 
 mkdir -p \
+    database \
     storage/logs \
     storage/framework/cache/data \
     storage/framework/sessions \
     storage/framework/views \
     bootstrap/cache
 
-chown -R www-data:www-data storage bootstrap/cache
+touch database/database.sqlite
+chown -R www-data:www-data database storage bootstrap/cache
 
 php artisan storage:link --force 2>/dev/null || true
 php artisan package:discover --ansi
@@ -235,7 +241,7 @@ php artisan config:cache
 php artisan view:cache
 # Note: route:cache is skipped because routes/oauth.php registers a Closure route.
 
-chown -R www-data:www-data storage bootstrap/cache
+chown -R www-data:www-data database storage bootstrap/cache
 
 exec "$@"
 EOF

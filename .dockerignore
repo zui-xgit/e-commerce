@@ -37,6 +37,8 @@ public/hot
 public/storage
 public/fonts-manifest.dev.json
 bootstrap/ssr
+database/*.sqlite*
+database/*.sqlite-*
 
 # Framework runtime data
 
