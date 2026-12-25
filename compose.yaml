@@ -46,20 +46,6 @@ services:
             timeout: 5s
             retries: 5
             start_period: 15s
-        depends_on:
-            migrate:
-                condition: service_completed_successfully
-
-    migrate:
-        build:
-            context: .
-            target: final
-        image: e-commerce-app:latest
-        restart: "no"
-        environment: *app-env
-        command: ["php", "artisan", "migrate", "--force"]
-        volumes:
-            - app-database:/var/www/html/database/database.sqlite
 
     queue:
         build:
@@ -85,9 +71,6 @@ services:
               volume:
                   nocopy: true
             - app-database:/var/www/html/database/database.sqlite
-        depends_on:
-            migrate:
-                condition: service_completed_successfully
 
 volumes:
     app-database:
