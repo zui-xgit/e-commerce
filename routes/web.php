@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Route;
 
 // Keep-alive endpoint for cron-job.org — pings the app every 10 minutes
 Route::get('/keep-alive', function () {
-    return response()->json(['status' => 'alive']);
+    return response()->json(['status' => 'the app is alive buddy ']);
 });
 
 Route::inertia('/maintenance', 'storefront/maintenance')->name('maintenance'); 
