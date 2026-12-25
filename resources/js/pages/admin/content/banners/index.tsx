@@ -195,8 +195,9 @@ export default function BannersIndex({
                                         className="cursor-pointer"
                                         onClick={() => {
                                             router.visit(
-                                                operator.banners.show(banner.uuid)
-                                                    .url,
+                                                operator.banners.show(
+                                                    banner.uuid,
+                                                ).url,
                                             );
                                         }}
                                     >
