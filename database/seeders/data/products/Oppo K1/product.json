@@ -1,0 +1,71 @@
+{
+  "id": 127,
+  "title": "Oppo K1",
+  "description": "The Oppo K1 series offers a range of smartphones with various features and specifications. Known for their stylish design and reliable performance, the Oppo K1 series caters to diverse user preferences.",
+  "category": "smartphones",
+  "price": 299.99,
+  "discountPercentage": 18.29,
+  "rating": 4.25,
+  "stock": 55,
+  "tags": [
+    "smartphones",
+    "oppo"
+  ],
+  "brand": "Oppo",
+  "sku": "SMA-OPP-OPP-127",
+  "weight": 5,
+  "dimensions": {
+    "width": 13.89,
+    "height": 10.63,
+    "depth": 16.6
+  },
+  "warrantyInformation": "1 month warranty",
+  "shippingInformation": "Ships in 1-2 business days",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 4,
+      "comment": "Very pleased!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Christopher West",
+      "reviewerEmail": "christopher.west@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Highly recommended!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Mia Miller",
+      "reviewerEmail": "mia.miller@x.dummyjson.com"
+    },
+    {
+      "rating": 2,
+      "comment": "Very dissatisfied!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Ella Adams",
+      "reviewerEmail": "ella.adams@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "30 days return policy",
+  "minimumOrderQuantity": 5,
+  "meta": {
+    "createdAt": "2026-04-02T10:39:21.224Z",
+    "updatedAt": "2026-07-11T05:44:23.416Z",
+    "barcode": "3106827888743",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/smartphones/oppo-k1/1.webp",
+    "https://cdn.dummyjson.com/product-images/smartphones/oppo-k1/2.webp",
+    "https://cdn.dummyjson.com/product-images/smartphones/oppo-k1/3.webp",
+    "https://cdn.dummyjson.com/product-images/smartphones/oppo-k1/4.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/oppo-k1/thumbnail.webp",
+  "folder": "Oppo K1",
+  "localThumbnail": "Oppo K1/thumbnail.webp",
+  "localImages": [
+    "Oppo K1/1.webp",
+    "Oppo K1/2.webp",
+    "Oppo K1/3.webp",
+    "Oppo K1/4.webp"
+  ]
+}

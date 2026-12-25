@@ -1,0 +1,71 @@
+{
+  "id": 179,
+  "title": "Corset With Black Skirt",
+  "description": "The Corset With Black Skirt is a chic and versatile outfit that pairs a fashionable corset with a classic black skirt. It offers a trendy and coordinated look for various occasions.",
+  "category": "womens-dresses",
+  "price": 79.99,
+  "discountPercentage": 15.06,
+  "rating": 4.52,
+  "stock": 33,
+  "tags": [
+    "clothing",
+    "corsets",
+    "skirts"
+  ],
+  "sku": "WOM-BRD-COR-179",
+  "weight": 7,
+  "dimensions": {
+    "width": 17.56,
+    "height": 28.42,
+    "depth": 23.95
+  },
+  "warrantyInformation": "1 month warranty",
+  "shippingInformation": "Ships in 1 week",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 5,
+      "comment": "Very satisfied!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Lucas Allen",
+      "reviewerEmail": "lucas.allen@x.dummyjson.com"
+    },
+    {
+      "rating": 2,
+      "comment": "Disappointing product!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Benjamin Wilson",
+      "reviewerEmail": "benjamin.wilson@x.dummyjson.com"
+    },
+    {
+      "rating": 5,
+      "comment": "Very happy with my purchase!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Elena Long",
+      "reviewerEmail": "elena.long@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "No return policy",
+  "minimumOrderQuantity": 5,
+  "meta": {
+    "createdAt": "2025-07-07T04:14:12.969Z",
+    "updatedAt": "2026-05-06T04:00:27.500Z",
+    "barcode": "9336695899390",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/womens-dresses/corset-with-black-skirt/1.webp",
+    "https://cdn.dummyjson.com/product-images/womens-dresses/corset-with-black-skirt/2.webp",
+    "https://cdn.dummyjson.com/product-images/womens-dresses/corset-with-black-skirt/3.webp",
+    "https://cdn.dummyjson.com/product-images/womens-dresses/corset-with-black-skirt/4.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/womens-dresses/corset-with-black-skirt/thumbnail.webp",
+  "folder": "Corset With Black Skirt",
+  "localThumbnail": "Corset With Black Skirt/thumbnail.webp",
+  "localImages": [
+    "Corset With Black Skirt/1.webp",
+    "Corset With Black Skirt/2.webp",
+    "Corset With Black Skirt/3.webp",
+    "Corset With Black Skirt/4.webp"
+  ]
+}

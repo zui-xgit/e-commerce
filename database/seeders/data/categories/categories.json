@@ -1,0 +1,170 @@
+[
+  {
+    "slug": "beauty",
+    "name": "Beauty",
+    "folder": "Beauty",
+    "productCount": 5,
+    "localImage": "Beauty/image.webp"
+  },
+  {
+    "slug": "fragrances",
+    "name": "Fragrances",
+    "folder": "Fragrances",
+    "productCount": 5,
+    "localImage": "Fragrances/image.webp"
+  },
+  {
+    "slug": "furniture",
+    "name": "Furniture",
+    "folder": "Furniture",
+    "productCount": 5,
+    "localImage": "Furniture/image.webp"
+  },
+  {
+    "slug": "groceries",
+    "name": "Groceries",
+    "folder": "Groceries",
+    "productCount": 27,
+    "localImage": "Groceries/image.webp"
+  },
+  {
+    "slug": "home-decoration",
+    "name": "Home Decoration",
+    "folder": "Home Decoration",
+    "productCount": 5,
+    "localImage": "Home Decoration/image.webp"
+  },
+  {
+    "slug": "kitchen-accessories",
+    "name": "Kitchen Accessories",
+    "folder": "Kitchen Accessories",
+    "productCount": 30,
+    "localImage": "Kitchen Accessories/image.webp"
+  },
+  {
+    "slug": "laptops",
+    "name": "Laptops",
+    "folder": "Laptops",
+    "productCount": 5,
+    "localImage": "Laptops/image.webp"
+  },
+  {
+    "slug": "mens-shirts",
+    "name": "Mens Shirts",
+    "folder": "Mens Shirts",
+    "productCount": 5,
+    "localImage": "Mens Shirts/image.webp"
+  },
+  {
+    "slug": "mens-shoes",
+    "name": "Mens Shoes",
+    "folder": "Mens Shoes",
+    "productCount": 5,
+    "localImage": "Mens Shoes/image.webp"
+  },
+  {
+    "slug": "mens-watches",
+    "name": "Mens Watches",
+    "folder": "Mens Watches",
+    "productCount": 6,
+    "localImage": "Mens Watches/image.webp"
+  },
+  {
+    "slug": "mobile-accessories",
+    "name": "Mobile Accessories",
+    "folder": "Mobile Accessories",
+    "productCount": 14,
+    "localImage": "Mobile Accessories/image.webp"
+  },
+  {
+    "slug": "motorcycle",
+    "name": "Motorcycle",
+    "folder": "Motorcycle",
+    "productCount": 5,
+    "localImage": "Motorcycle/image.webp"
+  },
+  {
+    "slug": "skin-care",
+    "name": "Skin Care",
+    "folder": "Skin Care",
+    "productCount": 3,
+    "localImage": "Skin Care/image.webp"
+  },
+  {
+    "slug": "smartphones",
+    "name": "Smartphones",
+    "folder": "Smartphones",
+    "productCount": 16,
+    "localImage": "Smartphones/image.webp"
+  },
+  {
+    "slug": "sports-accessories",
+    "name": "Sports Accessories",
+    "folder": "Sports Accessories",
+    "productCount": 17,
+    "localImage": "Sports Accessories/image.webp"
+  },
+  {
+    "slug": "sunglasses",
+    "name": "Sunglasses",
+    "folder": "Sunglasses",
+    "productCount": 5,
+    "localImage": "Sunglasses/image.webp"
+  },
+  {
+    "slug": "tablets",
+    "name": "Tablets",
+    "folder": "Tablets",
+    "productCount": 3,
+    "localImage": "Tablets/image.webp"
+  },
+  {
+    "slug": "tops",
+    "name": "Tops",
+    "folder": "Tops",
+    "productCount": 5,
+    "localImage": "Tops/image.webp"
+  },
+  {
+    "slug": "vehicle",
+    "name": "Vehicle",
+    "folder": "Vehicle",
+    "productCount": 5,
+    "localImage": "Vehicle/image.webp"
+  },
+  {
+    "slug": "womens-bags",
+    "name": "Womens Bags",
+    "folder": "Womens Bags",
+    "productCount": 5,
+    "localImage": "Womens Bags/image.webp"
+  },
+  {
+    "slug": "womens-dresses",
+    "name": "Womens Dresses",
+    "folder": "Womens Dresses",
+    "productCount": 5,
+    "localImage": "Womens Dresses/image.webp"
+  },
+  {
+    "slug": "womens-jewellery",
+    "name": "Womens Jewellery",
+    "folder": "Womens Jewellery",
+    "productCount": 3,
+    "localImage": "Womens Jewellery/image.webp"
+  },
+  {
+    "slug": "womens-shoes",
+    "name": "Womens Shoes",
+    "folder": "Womens Shoes",
+    "productCount": 5,
+    "localImage": "Womens Shoes/image.webp"
+  },
+  {
+    "slug": "womens-watches",
+    "name": "Womens Watches",
+    "folder": "Womens Watches",
+    "productCount": 5,
+    "localImage": "Womens Watches/image.webp"
+  }
+]

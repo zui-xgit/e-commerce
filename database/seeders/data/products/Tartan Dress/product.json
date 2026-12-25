@@ -1,0 +1,70 @@
+{
+  "id": 166,
+  "title": "Tartan Dress",
+  "description": "The Tartan Dress features a classic tartan pattern, bringing a timeless and sophisticated touch to your wardrobe. Perfect for fall and winter, it adds a hint of traditional charm.",
+  "category": "tops",
+  "price": 39.99,
+  "discountPercentage": 12.95,
+  "rating": 4.05,
+  "stock": 73,
+  "tags": [
+    "clothing",
+    "dresses"
+  ],
+  "sku": "TOP-BRD-TAR-166",
+  "weight": 8,
+  "dimensions": {
+    "width": 23.14,
+    "height": 12.44,
+    "depth": 12.67
+  },
+  "warrantyInformation": "1 month warranty",
+  "shippingInformation": "Ships overnight",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 5,
+      "comment": "Highly recommended!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Mason Pearson",
+      "reviewerEmail": "mason.pearson@x.dummyjson.com"
+    },
+    {
+      "rating": 3,
+      "comment": "Not as described!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Luke Cooper",
+      "reviewerEmail": "luke.cooper@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Excellent quality!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "William Lopez",
+      "reviewerEmail": "william.lopez@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "No return policy",
+  "minimumOrderQuantity": 1,
+  "meta": {
+    "createdAt": "2024-09-08T05:01:39.851Z",
+    "updatedAt": "2025-04-22T11:26:24.192Z",
+    "barcode": "3383823083995",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/tops/tartan-dress/1.webp",
+    "https://cdn.dummyjson.com/product-images/tops/tartan-dress/2.webp",
+    "https://cdn.dummyjson.com/product-images/tops/tartan-dress/3.webp",
+    "https://cdn.dummyjson.com/product-images/tops/tartan-dress/4.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/tops/tartan-dress/thumbnail.webp",
+  "folder": "Tartan Dress",
+  "localThumbnail": "Tartan Dress/thumbnail.webp",
+  "localImages": [
+    "Tartan Dress/1.webp",
+    "Tartan Dress/2.webp",
+    "Tartan Dress/3.webp",
+    "Tartan Dress/4.webp"
+  ]
+}

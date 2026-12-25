@@ -1,0 +1,67 @@
+{
+  "id": 109,
+  "title": "Monopod",
+  "description": "The Monopod is a versatile camera accessory for stable and adjustable shooting. Perfect for capturing selfies, group photos, and videos with ease.",
+  "category": "mobile-accessories",
+  "price": 19.99,
+  "discountPercentage": 8.58,
+  "rating": 4.43,
+  "stock": 48,
+  "tags": [
+    "electronics",
+    "camera accessories"
+  ],
+  "brand": "TechGear",
+  "sku": "MOB-TEC-MON-109",
+  "weight": 10,
+  "dimensions": {
+    "width": 8.8,
+    "height": 12.93,
+    "depth": 21.1
+  },
+  "warrantyInformation": "1 year warranty",
+  "shippingInformation": "Ships in 1-2 business days",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 1,
+      "comment": "Not worth the price!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Max Parker",
+      "reviewerEmail": "max.parker@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Highly recommended!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Maya Reed",
+      "reviewerEmail": "maya.reed@x.dummyjson.com"
+    },
+    {
+      "rating": 5,
+      "comment": "Fast shipping!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Mila Hernandez",
+      "reviewerEmail": "mila.hernandez@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "60 days return policy",
+  "minimumOrderQuantity": 30,
+  "meta": {
+    "createdAt": "2026-08-29T19:10:05.237Z",
+    "updatedAt": "2026-08-30T10:37:29.457Z",
+    "barcode": "2915346477518",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/mobile-accessories/monopod/1.webp",
+    "https://cdn.dummyjson.com/product-images/mobile-accessories/monopod/2.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/monopod/thumbnail.webp",
+  "folder": "Monopod",
+  "localThumbnail": "Monopod/thumbnail.webp",
+  "localImages": [
+    "Monopod/1.webp",
+    "Monopod/2.webp"
+  ]
+}

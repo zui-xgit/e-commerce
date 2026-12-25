@@ -1,0 +1,64 @@
+{
+  "id": 63,
+  "title": "Kitchen Sieve",
+  "description": "The Kitchen Sieve is a versatile tool for sifting and straining dry and wet ingredients. Its fine mesh design ensures smooth results in your cooking and baking.",
+  "category": "kitchen-accessories",
+  "price": 7.99,
+  "discountPercentage": 18.91,
+  "rating": 3.09,
+  "stock": 68,
+  "tags": [
+    "kitchen tools",
+    "strainers"
+  ],
+  "sku": "KIT-BRD-KIT-063",
+  "weight": 5,
+  "dimensions": {
+    "width": 20.68,
+    "height": 6.5,
+    "depth": 7.86
+  },
+  "warrantyInformation": "1 month warranty",
+  "shippingInformation": "Ships overnight",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 5,
+      "comment": "Highly recommended!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Stella Morris",
+      "reviewerEmail": "stella.morris@x.dummyjson.com"
+    },
+    {
+      "rating": 5,
+      "comment": "Very happy with my purchase!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Henry Adams",
+      "reviewerEmail": "henry.adams@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Awesome product!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Lillian Simmons",
+      "reviewerEmail": "lillian.simmons@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "No return policy",
+  "minimumOrderQuantity": 5,
+  "meta": {
+    "createdAt": "2025-04-19T14:09:59.168Z",
+    "updatedAt": "2026-04-11T04:00:25.743Z",
+    "barcode": "7119606190291",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/kitchen-accessories/kitchen-sieve/1.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/kitchen-accessories/kitchen-sieve/thumbnail.webp",
+  "folder": "Kitchen Sieve",
+  "localThumbnail": "Kitchen Sieve/thumbnail.webp",
+  "localImages": [
+    "Kitchen Sieve/1.webp"
+  ]
+}

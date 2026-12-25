@@ -1,0 +1,69 @@
+{
+  "id": 155,
+  "title": "Classic Sun Glasses",
+  "description": "The Classic Sun Glasses offer a timeless design with a neutral frame and UV-protected lenses. These sunglasses are versatile and suitable for various occasions.",
+  "category": "sunglasses",
+  "price": 24.99,
+  "discountPercentage": 4.94,
+  "rating": 3.86,
+  "stock": 1,
+  "tags": [
+    "eyewear",
+    "sunglasses"
+  ],
+  "brand": "Fashion Shades",
+  "sku": "SUN-FAS-CLA-155",
+  "weight": 8,
+  "dimensions": {
+    "width": 19.87,
+    "height": 16.73,
+    "depth": 11.07
+  },
+  "warrantyInformation": "6 months warranty",
+  "shippingInformation": "Ships in 1 month",
+  "availabilityStatus": "Low Stock",
+  "reviews": [
+    {
+      "rating": 5,
+      "comment": "Very satisfied!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Logan Lee",
+      "reviewerEmail": "logan.lee@x.dummyjson.com"
+    },
+    {
+      "rating": 3,
+      "comment": "Very dissatisfied!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Jack Ward",
+      "reviewerEmail": "jack.ward@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Very happy with my purchase!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Julian James",
+      "reviewerEmail": "julian.james@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "90 days return policy",
+  "minimumOrderQuantity": 18,
+  "meta": {
+    "createdAt": "2026-04-23T10:20:09.947Z",
+    "updatedAt": "2026-06-21T10:04:38.342Z",
+    "barcode": "5771263118885",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/1.webp",
+    "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/2.webp",
+    "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/3.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/thumbnail.webp",
+  "folder": "Classic Sun Glasses",
+  "localThumbnail": "Classic Sun Glasses/thumbnail.webp",
+  "localImages": [
+    "Classic Sun Glasses/1.webp",
+    "Classic Sun Glasses/2.webp",
+    "Classic Sun Glasses/3.webp"
+  ]
+}

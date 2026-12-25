@@ -1,0 +1,65 @@
+{
+  "id": 102,
+  "title": "Apple Airpower Wireless Charger",
+  "description": "The Apple AirPower Wireless Charger provides a convenient way to charge your compatible Apple devices wirelessly. Simply place your devices on the charging mat for effortless charging.",
+  "category": "mobile-accessories",
+  "price": 79.99,
+  "discountPercentage": 4.48,
+  "rating": 3.68,
+  "stock": 1,
+  "tags": [
+    "electronics",
+    "wireless chargers"
+  ],
+  "brand": "Apple",
+  "sku": "MOB-APP-APP-102",
+  "weight": 5,
+  "dimensions": {
+    "width": 25.25,
+    "height": 25.44,
+    "depth": 10.98
+  },
+  "warrantyInformation": "2 year warranty",
+  "shippingInformation": "Ships in 1 week",
+  "availabilityStatus": "Low Stock",
+  "reviews": [
+    {
+      "rating": 5,
+      "comment": "Would buy again!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Christian Perez",
+      "reviewerEmail": "christian.perez@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Awesome product!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Ruby Andrews",
+      "reviewerEmail": "ruby.andrews@x.dummyjson.com"
+    },
+    {
+      "rating": 3,
+      "comment": "Not worth the price!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Harper Turner",
+      "reviewerEmail": "harper.turner@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "90 days return policy",
+  "minimumOrderQuantity": 7,
+  "meta": {
+    "createdAt": "2026-07-03T04:26:29.637Z",
+    "updatedAt": "2026-08-02T19:34:22.498Z",
+    "barcode": "3323662242939",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpower-wireless-charger/1.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpower-wireless-charger/thumbnail.webp",
+  "folder": "Apple Airpower Wireless Charger",
+  "localThumbnail": "Apple Airpower Wireless Charger/thumbnail.webp",
+  "localImages": [
+    "Apple Airpower Wireless Charger/1.webp"
+  ]
+}

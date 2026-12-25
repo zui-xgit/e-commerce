@@ -1,0 +1,64 @@
+{
+  "id": 75,
+  "title": "Tray",
+  "description": "The Tray is a functional and decorative item for serving snacks, appetizers, or drinks. Its stylish design makes it a versatile accessory for entertaining guests.",
+  "category": "kitchen-accessories",
+  "price": 16.99,
+  "discountPercentage": 7.48,
+  "rating": 4.62,
+  "stock": 71,
+  "tags": [
+    "serveware",
+    "trays"
+  ],
+  "sku": "KIT-BRD-TRA-075",
+  "weight": 10,
+  "dimensions": {
+    "width": 12.7,
+    "height": 7.52,
+    "depth": 9.72
+  },
+  "warrantyInformation": "5 year warranty",
+  "shippingInformation": "Ships in 2 weeks",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 5,
+      "comment": "Fast shipping!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Samantha Howard",
+      "reviewerEmail": "samantha.howard@x.dummyjson.com"
+    },
+    {
+      "rating": 3,
+      "comment": "Very disappointed!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Benjamin Wilson",
+      "reviewerEmail": "benjamin.wilson@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Excellent quality!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Caleb Nelson",
+      "reviewerEmail": "caleb.nelson@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "7 days return policy",
+  "minimumOrderQuantity": 23,
+  "meta": {
+    "createdAt": "2025-12-28T09:25:18.864Z",
+    "updatedAt": "2026-08-25T10:53:22.752Z",
+    "barcode": "5239514403214",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/kitchen-accessories/tray/1.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/kitchen-accessories/tray/thumbnail.webp",
+  "folder": "Tray",
+  "localThumbnail": "Tray/thumbnail.webp",
+  "localImages": [
+    "Tray/1.webp"
+  ]
+}

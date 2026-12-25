@@ -1,0 +1,70 @@
+{
+  "id": 181,
+  "title": "Marni Red & Black Suit",
+  "description": "The Marni Red & Black Suit is a sophisticated and fashion-forward suit ensemble. With a combination of red and black tones, it showcases a modern design for a bold and confident look.",
+  "category": "womens-dresses",
+  "price": 179.99,
+  "discountPercentage": 19.02,
+  "rating": 4.48,
+  "stock": 62,
+  "tags": [
+    "clothing",
+    "suits"
+  ],
+  "sku": "WOM-BRD-MAR-181",
+  "weight": 3,
+  "dimensions": {
+    "width": 26.02,
+    "height": 9.93,
+    "depth": 25.48
+  },
+  "warrantyInformation": "5 year warranty",
+  "shippingInformation": "Ships in 2 weeks",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 5,
+      "comment": "Fast shipping!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Avery Perez",
+      "reviewerEmail": "avery.perez@x.dummyjson.com"
+    },
+    {
+      "rating": 3,
+      "comment": "Very disappointed!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Scarlett Wright",
+      "reviewerEmail": "scarlett.wright@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Highly impressed!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Claire Foster",
+      "reviewerEmail": "claire.foster@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "90 days return policy",
+  "minimumOrderQuantity": 2,
+  "meta": {
+    "createdAt": "2025-01-17T09:47:00.524Z",
+    "updatedAt": "2026-06-03T02:45:55.691Z",
+    "barcode": "7479689140965",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/womens-dresses/marni-red-&-black-suit/1.webp",
+    "https://cdn.dummyjson.com/product-images/womens-dresses/marni-red-&-black-suit/2.webp",
+    "https://cdn.dummyjson.com/product-images/womens-dresses/marni-red-&-black-suit/3.webp",
+    "https://cdn.dummyjson.com/product-images/womens-dresses/marni-red-&-black-suit/4.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/womens-dresses/marni-red-&-black-suit/thumbnail.webp",
+  "folder": "Marni Red & Black Suit",
+  "localThumbnail": "Marni Red & Black Suit/thumbnail.webp",
+  "localImages": [
+    "Marni Red & Black Suit/1.webp",
+    "Marni Red & Black Suit/2.webp",
+    "Marni Red & Black Suit/3.webp",
+    "Marni Red & Black Suit/4.webp"
+  ]
+}

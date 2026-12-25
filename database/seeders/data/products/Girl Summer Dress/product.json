@@ -1,0 +1,70 @@
+{
+  "id": 163,
+  "title": "Girl Summer Dress",
+  "description": "The Girl Summer Dress is a cute and breezy dress designed for warm weather. With playful patterns and lightweight fabric, it's perfect for keeping cool and stylish during the summer.",
+  "category": "tops",
+  "price": 19.99,
+  "discountPercentage": 19.2,
+  "rating": 4.77,
+  "stock": 43,
+  "tags": [
+    "clothing",
+    "girls' dresses"
+  ],
+  "sku": "TOP-BRD-GIR-163",
+  "weight": 5,
+  "dimensions": {
+    "width": 26.19,
+    "height": 20.65,
+    "depth": 10.1
+  },
+  "warrantyInformation": "Lifetime warranty",
+  "shippingInformation": "Ships in 1 month",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 5,
+      "comment": "Excellent quality!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Mason Pearson",
+      "reviewerEmail": "mason.pearson@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Great product!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Aubrey Garcia",
+      "reviewerEmail": "aubrey.garcia@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Very satisfied!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Charlotte Davis",
+      "reviewerEmail": "charlotte.davis@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "60 days return policy",
+  "minimumOrderQuantity": 46,
+  "meta": {
+    "createdAt": "2026-07-10T06:59:32.258Z",
+    "updatedAt": "2026-07-23T20:37:00.557Z",
+    "barcode": "6273976484433",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/1.webp",
+    "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/2.webp",
+    "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/3.webp",
+    "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/4.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/thumbnail.webp",
+  "folder": "Girl Summer Dress",
+  "localThumbnail": "Girl Summer Dress/thumbnail.webp",
+  "localImages": [
+    "Girl Summer Dress/1.webp",
+    "Girl Summer Dress/2.webp",
+    "Girl Summer Dress/3.webp",
+    "Girl Summer Dress/4.webp"
+  ]
+}

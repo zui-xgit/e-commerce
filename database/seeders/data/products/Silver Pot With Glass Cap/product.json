@@ -1,0 +1,64 @@
+{
+  "id": 71,
+  "title": "Silver Pot With Glass Cap",
+  "description": "The Silver Pot with Glass Cap is a stylish and functional cookware item for boiling, simmering, and preparing delicious meals. Its glass cap allows you to monitor cooking progress.",
+  "category": "kitchen-accessories",
+  "price": 39.99,
+  "discountPercentage": 5.7,
+  "rating": 3.22,
+  "stock": 40,
+  "tags": [
+    "cookware",
+    "pots"
+  ],
+  "sku": "KIT-BRD-SIL-071",
+  "weight": 7,
+  "dimensions": {
+    "width": 21.03,
+    "height": 11.7,
+    "depth": 6.69
+  },
+  "warrantyInformation": "1 year warranty",
+  "shippingInformation": "Ships in 1 month",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 4,
+      "comment": "Great product!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Julian Newton",
+      "reviewerEmail": "julian.newton@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Excellent quality!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Noah Lewis",
+      "reviewerEmail": "noah.lewis@x.dummyjson.com"
+    },
+    {
+      "rating": 1,
+      "comment": "Disappointing product!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Brayden Hill",
+      "reviewerEmail": "brayden.hill@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "90 days return policy",
+  "minimumOrderQuantity": 10,
+  "meta": {
+    "createdAt": "2025-12-06T19:48:38.077Z",
+    "updatedAt": "2026-06-09T04:22:45.488Z",
+    "barcode": "9757232943842",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/kitchen-accessories/silver-pot-with-glass-cap/1.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/kitchen-accessories/silver-pot-with-glass-cap/thumbnail.webp",
+  "folder": "Silver Pot With Glass Cap",
+  "localThumbnail": "Silver Pot With Glass Cap/thumbnail.webp",
+  "localImages": [
+    "Silver Pot With Glass Cap/1.webp"
+  ]
+}

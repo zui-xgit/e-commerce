@@ -1,0 +1,68 @@
+{
+  "id": 82,
+  "title": "New DELL XPS 13 9300 Laptop",
+  "description": "The New DELL XPS 13 9300 Laptop is a compact and powerful device, featuring a virtually borderless InfinityEdge display and high-end performance for various tasks.",
+  "category": "laptops",
+  "price": 1499.99,
+  "discountPercentage": 11.89,
+  "rating": 2.67,
+  "stock": 74,
+  "tags": [
+    "laptops"
+  ],
+  "brand": "Dell",
+  "sku": "LAP-DEL-DEL-082",
+  "weight": 2,
+  "dimensions": {
+    "width": 13.76,
+    "height": 29,
+    "depth": 21.42
+  },
+  "warrantyInformation": "2 year warranty",
+  "shippingInformation": "Ships in 2 weeks",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 3,
+      "comment": "Poor quality!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Charlotte Lopez",
+      "reviewerEmail": "charlotte.lopez@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Very satisfied!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Alice Smith",
+      "reviewerEmail": "alice.smith@x.dummyjson.com"
+    },
+    {
+      "rating": 2,
+      "comment": "Disappointing product!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Ava Taylor",
+      "reviewerEmail": "ava.taylor@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "60 days return policy",
+  "minimumOrderQuantity": 1,
+  "meta": {
+    "createdAt": "2025-02-02T14:50:44.881Z",
+    "updatedAt": "2026-05-24T15:02:47.324Z",
+    "barcode": "5963805976904",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/1.webp",
+    "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/2.webp",
+    "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/3.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/thumbnail.webp",
+  "folder": "New DELL XPS 13 9300 Laptop",
+  "localThumbnail": "New DELL XPS 13 9300 Laptop/thumbnail.webp",
+  "localImages": [
+    "New DELL XPS 13 9300 Laptop/1.webp",
+    "New DELL XPS 13 9300 Laptop/2.webp",
+    "New DELL XPS 13 9300 Laptop/3.webp"
+  ]
+}

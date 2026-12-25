@@ -1,0 +1,70 @@
+{
+  "id": 164,
+  "title": "Gray Dress",
+  "description": "The Gray Dress is a versatile and chic option for various occasions. With a neutral gray color, it can be dressed up or down, making it a wardrobe staple for any fashion-forward individual.",
+  "category": "tops",
+  "price": 34.99,
+  "discountPercentage": 14.28,
+  "rating": 2.72,
+  "stock": 55,
+  "tags": [
+    "clothing",
+    "dresses"
+  ],
+  "sku": "TOP-BRD-GRA-164",
+  "weight": 1,
+  "dimensions": {
+    "width": 11.91,
+    "height": 25.72,
+    "depth": 18.55
+  },
+  "warrantyInformation": "1 month warranty",
+  "shippingInformation": "Ships in 1 month",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 5,
+      "comment": "Highly impressed!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Brayden Fleming",
+      "reviewerEmail": "brayden.fleming@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Awesome product!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Michael Johnson",
+      "reviewerEmail": "michael.johnson@x.dummyjson.com"
+    },
+    {
+      "rating": 5,
+      "comment": "Highly recommended!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Evelyn Sanchez",
+      "reviewerEmail": "evelyn.sanchez@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "90 days return policy",
+  "minimumOrderQuantity": 13,
+  "meta": {
+    "createdAt": "2026-02-19T17:46:57.073Z",
+    "updatedAt": "2026-02-28T07:15:35.255Z",
+    "barcode": "5201099489825",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/tops/gray-dress/1.webp",
+    "https://cdn.dummyjson.com/product-images/tops/gray-dress/2.webp",
+    "https://cdn.dummyjson.com/product-images/tops/gray-dress/3.webp",
+    "https://cdn.dummyjson.com/product-images/tops/gray-dress/4.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/tops/gray-dress/thumbnail.webp",
+  "folder": "Gray Dress",
+  "localThumbnail": "Gray Dress/thumbnail.webp",
+  "localImages": [
+    "Gray Dress/1.webp",
+    "Gray Dress/2.webp",
+    "Gray Dress/3.webp",
+    "Gray Dress/4.webp"
+  ]
+}

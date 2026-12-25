@@ -48,5 +48,5 @@ yarn-error.log
 /.opencode
 /.impeccable
 
-/database/seeders/data/
+# /database/seeders/data/
 z.txt

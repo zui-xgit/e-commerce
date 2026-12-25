@@ -1,0 +1,71 @@
+{
+  "id": 160,
+  "title": "Samsung Galaxy Tab S8 Plus Grey",
+  "description": "The Samsung Galaxy Tab S8 Plus in Grey is a high-performance Android tablet by Samsung. With a large AMOLED display, powerful processor, and S Pen support, it's ideal for productivity and entertainment.",
+  "category": "tablets",
+  "price": 599.99,
+  "discountPercentage": 13.31,
+  "rating": 4.68,
+  "stock": 62,
+  "tags": [
+    "electronics",
+    "tablets"
+  ],
+  "brand": "Samsung",
+  "sku": "TAB-SAM-SAM-160",
+  "weight": 1,
+  "dimensions": {
+    "width": 6.11,
+    "height": 25.85,
+    "depth": 26.85
+  },
+  "warrantyInformation": "3 months warranty",
+  "shippingInformation": "Ships in 2 weeks",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 5,
+      "comment": "Highly impressed!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Christopher West",
+      "reviewerEmail": "christopher.west@x.dummyjson.com"
+    },
+    {
+      "rating": 2,
+      "comment": "Disappointing product!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Owen Sullivan",
+      "reviewerEmail": "owen.sullivan@x.dummyjson.com"
+    },
+    {
+      "rating": 2,
+      "comment": "Very disappointed!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Aria Roberts",
+      "reviewerEmail": "aria.roberts@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "7 days return policy",
+  "minimumOrderQuantity": 1,
+  "meta": {
+    "createdAt": "2024-11-25T14:12:22.817Z",
+    "updatedAt": "2025-12-12T15:26:47.091Z",
+    "barcode": "5021907981204",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/1.webp",
+    "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/2.webp",
+    "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/3.webp",
+    "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/4.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/thumbnail.webp",
+  "folder": "Samsung Galaxy Tab S8 Plus Grey",
+  "localThumbnail": "Samsung Galaxy Tab S8 Plus Grey/thumbnail.webp",
+  "localImages": [
+    "Samsung Galaxy Tab S8 Plus Grey/1.webp",
+    "Samsung Galaxy Tab S8 Plus Grey/2.webp",
+    "Samsung Galaxy Tab S8 Plus Grey/3.webp",
+    "Samsung Galaxy Tab S8 Plus Grey/4.webp"
+  ]
+}

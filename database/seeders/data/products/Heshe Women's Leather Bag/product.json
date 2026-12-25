@@ -1,0 +1,69 @@
+{
+  "id": 173,
+  "title": "Heshe Women's Leather Bag",
+  "description": "The Heshe Women's Leather Bag is a luxurious and high-quality leather bag for the sophisticated woman. With a timeless design and durable craftsmanship, it's a versatile accessory.",
+  "category": "womens-bags",
+  "price": 129.99,
+  "discountPercentage": 3.87,
+  "rating": 4.92,
+  "stock": 99,
+  "tags": [
+    "fashion accessories",
+    "leather bags"
+  ],
+  "brand": "Heshe",
+  "sku": "WOM-HES-HES-173",
+  "weight": 3,
+  "dimensions": {
+    "width": 28.66,
+    "height": 20.56,
+    "depth": 6.62
+  },
+  "warrantyInformation": "5 year warranty",
+  "shippingInformation": "Ships overnight",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 5,
+      "comment": "Excellent quality!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Hunter Gordon",
+      "reviewerEmail": "hunter.gordon@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Awesome product!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Mason Parker",
+      "reviewerEmail": "mason.parker@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Awesome product!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "William Gonzalez",
+      "reviewerEmail": "william.gonzalez@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "90 days return policy",
+  "minimumOrderQuantity": 5,
+  "meta": {
+    "createdAt": "2026-05-10T11:36:16.743Z",
+    "updatedAt": "2026-05-14T13:38:36.163Z",
+    "barcode": "4616258239513",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/womens-bags/heshe-women's-leather-bag/1.webp",
+    "https://cdn.dummyjson.com/product-images/womens-bags/heshe-women's-leather-bag/2.webp",
+    "https://cdn.dummyjson.com/product-images/womens-bags/heshe-women's-leather-bag/3.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/womens-bags/heshe-women's-leather-bag/thumbnail.webp",
+  "folder": "Heshe Women's Leather Bag",
+  "localThumbnail": "Heshe Women's Leather Bag/thumbnail.webp",
+  "localImages": [
+    "Heshe Women's Leather Bag/1.webp",
+    "Heshe Women's Leather Bag/2.webp",
+    "Heshe Women's Leather Bag/3.webp"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": 162,
+  "title": "Blue Frock",
+  "description": "The Blue Frock is a charming and stylish dress for various occasions. With a vibrant blue color and a comfortable design, it adds a touch of elegance to your wardrobe.",
+  "category": "tops",
+  "price": 29.99,
+  "discountPercentage": 12.13,
+  "rating": 4.17,
+  "stock": 52,
+  "tags": [
+    "clothing",
+    "dresses"
+  ],
+  "sku": "TOP-BRD-BLU-162",
+  "weight": 5,
+  "dimensions": {
+    "width": 24.25,
+    "height": 5.91,
+    "depth": 8.79
+  },
+  "warrantyInformation": "Lifetime warranty",
+  "shippingInformation": "Ships in 2 weeks",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 4,
+      "comment": "Great product!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Victoria McDonald",
+      "reviewerEmail": "victoria.mcdonald@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Fast shipping!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Benjamin Foster",
+      "reviewerEmail": "benjamin.foster@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Would buy again!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Addison Ward",
+      "reviewerEmail": "addison.ward@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "60 days return policy",
+  "minimumOrderQuantity": 4,
+  "meta": {
+    "createdAt": "2024-09-17T10:20:54.331Z",
+    "updatedAt": "2026-03-28T17:32:01.176Z",
+    "barcode": "6410441827139",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/tops/blue-frock/1.webp",
+    "https://cdn.dummyjson.com/product-images/tops/blue-frock/2.webp",
+    "https://cdn.dummyjson.com/product-images/tops/blue-frock/3.webp",
+    "https://cdn.dummyjson.com/product-images/tops/blue-frock/4.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/tops/blue-frock/thumbnail.webp",
+  "folder": "Blue Frock",
+  "localThumbnail": "Blue Frock/thumbnail.webp",
+  "localImages": [
+    "Blue Frock/1.webp",
+    "Blue Frock/2.webp",
+    "Blue Frock/3.webp",
+    "Blue Frock/4.webp"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": 171,
+  "title": "Pacifica Touring",
+  "description": "The Pacifica Touring is a stylish and well-equipped minivan, offering comfort and convenience for family journeys.",
+  "category": "vehicle",
+  "price": 31999.99,
+  "discountPercentage": 14.76,
+  "rating": 3.62,
+  "stock": 53,
+  "tags": [
+    "minivans",
+    "vehicles"
+  ],
+  "brand": "Chrysler",
+  "sku": "VEH-CHR-PAC-171",
+  "weight": 9,
+  "dimensions": {
+    "width": 7.11,
+    "height": 15.51,
+    "depth": 18.1
+  },
+  "warrantyInformation": "1 month warranty",
+  "shippingInformation": "Ships overnight",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 5,
+      "comment": "Fast shipping!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Isaac Lawrence",
+      "reviewerEmail": "isaac.lawrence@x.dummyjson.com"
+    },
+    {
+      "rating": 5,
+      "comment": "Awesome product!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Tyler Davis",
+      "reviewerEmail": "tyler.davis@x.dummyjson.com"
+    },
+    {
+      "rating": 5,
+      "comment": "Fast shipping!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Daniel Cook",
+      "reviewerEmail": "daniel.cook@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "60 days return policy",
+  "minimumOrderQuantity": 1,
+  "meta": {
+    "createdAt": "2026-02-27T05:07:56.264Z",
+    "updatedAt": "2026-07-11T08:26:26.301Z",
+    "barcode": "2500742117107",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/vehicle/pacifica-touring/1.webp",
+    "https://cdn.dummyjson.com/product-images/vehicle/pacifica-touring/2.webp",
+    "https://cdn.dummyjson.com/product-images/vehicle/pacifica-touring/3.webp",
+    "https://cdn.dummyjson.com/product-images/vehicle/pacifica-touring/4.webp",
+    "https://cdn.dummyjson.com/product-images/vehicle/pacifica-touring/5.webp",
+    "https://cdn.dummyjson.com/product-images/vehicle/pacifica-touring/6.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/vehicle/pacifica-touring/thumbnail.webp",
+  "folder": "Pacifica Touring",
+  "localThumbnail": "Pacifica Touring/thumbnail.webp",
+  "localImages": [
+    "Pacifica Touring/1.webp",
+    "Pacifica Touring/2.webp",
+    "Pacifica Touring/3.webp",
+    "Pacifica Touring/4.webp",
+    "Pacifica Touring/5.webp",
+    "Pacifica Touring/6.webp"
+  ]
+}

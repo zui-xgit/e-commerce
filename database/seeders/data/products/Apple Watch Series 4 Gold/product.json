@@ -1,0 +1,69 @@
+{
+  "id": 106,
+  "title": "Apple Watch Series 4 Gold",
+  "description": "The Apple Watch Series 4 in Gold is a stylish and advanced smartwatch with features like heart rate monitoring, fitness tracking, and a beautiful Retina display.",
+  "category": "mobile-accessories",
+  "price": 349.99,
+  "discountPercentage": 12.02,
+  "rating": 2.74,
+  "stock": 33,
+  "tags": [
+    "electronics",
+    "smartwatches"
+  ],
+  "brand": "Apple",
+  "sku": "MOB-APP-APP-106",
+  "weight": 6,
+  "dimensions": {
+    "width": 27.69,
+    "height": 28.03,
+    "depth": 7.11
+  },
+  "warrantyInformation": "6 months warranty",
+  "shippingInformation": "Ships in 1 month",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 3,
+      "comment": "Very unhappy with my purchase!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Chloe Morales",
+      "reviewerEmail": "chloe.morales@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Fast shipping!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Ava Harrison",
+      "reviewerEmail": "ava.harrison@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Would buy again!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Nicholas Bailey",
+      "reviewerEmail": "nicholas.bailey@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "No return policy",
+  "minimumOrderQuantity": 3,
+  "meta": {
+    "createdAt": "2025-08-16T21:47:45.110Z",
+    "updatedAt": "2026-06-23T09:55:05.261Z",
+    "barcode": "3921248718888",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/1.webp",
+    "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/2.webp",
+    "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/3.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp",
+  "folder": "Apple Watch Series 4 Gold",
+  "localThumbnail": "Apple Watch Series 4 Gold/thumbnail.webp",
+  "localImages": [
+    "Apple Watch Series 4 Gold/1.webp",
+    "Apple Watch Series 4 Gold/2.webp",
+    "Apple Watch Series 4 Gold/3.webp"
+  ]
+}

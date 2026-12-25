@@ -1,0 +1,75 @@
+{
+  "id": 170,
+  "title": "Durango SXT RWD",
+  "description": "The Durango SXT RWD is a spacious and versatile SUV, known for its strong performance and family-friendly features.",
+  "category": "vehicle",
+  "price": 36999.99,
+  "discountPercentage": 16.44,
+  "rating": 4.07,
+  "stock": 95,
+  "tags": [
+    "suvs",
+    "vehicles"
+  ],
+  "brand": "Dodge",
+  "sku": "VEH-DOD-DUR-170",
+  "weight": 1,
+  "dimensions": {
+    "width": 19.02,
+    "height": 29.52,
+    "depth": 24.36
+  },
+  "warrantyInformation": "2 year warranty",
+  "shippingInformation": "Ships in 1 month",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 5,
+      "comment": "Very pleased!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "David Martinez",
+      "reviewerEmail": "david.martinez@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Great value for money!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Nathan Dixon",
+      "reviewerEmail": "nathan.dixon@x.dummyjson.com"
+    },
+    {
+      "rating": 1,
+      "comment": "Very disappointed!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Mila Hernandez",
+      "reviewerEmail": "mila.hernandez@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "30 days return policy",
+  "minimumOrderQuantity": 1,
+  "meta": {
+    "createdAt": "2025-07-03T14:09:10.251Z",
+    "updatedAt": "2026-04-22T16:25:39.491Z",
+    "barcode": "7539220768239",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/vehicle/durango-sxt-rwd/1.webp",
+    "https://cdn.dummyjson.com/product-images/vehicle/durango-sxt-rwd/2.webp",
+    "https://cdn.dummyjson.com/product-images/vehicle/durango-sxt-rwd/3.webp",
+    "https://cdn.dummyjson.com/product-images/vehicle/durango-sxt-rwd/4.webp",
+    "https://cdn.dummyjson.com/product-images/vehicle/durango-sxt-rwd/5.webp",
+    "https://cdn.dummyjson.com/product-images/vehicle/durango-sxt-rwd/6.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/vehicle/durango-sxt-rwd/thumbnail.webp",
+  "folder": "Durango SXT RWD",
+  "localThumbnail": "Durango SXT RWD/thumbnail.webp",
+  "localImages": [
+    "Durango SXT RWD/1.webp",
+    "Durango SXT RWD/2.webp",
+    "Durango SXT RWD/3.webp",
+    "Durango SXT RWD/4.webp",
+    "Durango SXT RWD/5.webp",
+    "Durango SXT RWD/6.webp"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": 64,
+  "title": "Knife",
+  "description": "The Knife is an essential kitchen tool for chopping, slicing, and dicing. Its sharp blade and ergonomic handle make it a reliable choice for food preparation.",
+  "category": "kitchen-accessories",
+  "price": 14.99,
+  "discountPercentage": 18.86,
+  "rating": 3.26,
+  "stock": 7,
+  "tags": [
+    "kitchen tools",
+    "cutlery"
+  ],
+  "sku": "KIT-BRD-KNI-064",
+  "weight": 3,
+  "dimensions": {
+    "width": 25.19,
+    "height": 18.52,
+    "depth": 20.5
+  },
+  "warrantyInformation": "1 month warranty",
+  "shippingInformation": "Ships in 1 week",
+  "availabilityStatus": "Low Stock",
+  "reviews": [
+    {
+      "rating": 2,
+      "comment": "Very disappointed!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Aaliyah Martinez",
+      "reviewerEmail": "aaliyah.martinez@x.dummyjson.com"
+    },
+    {
+      "rating": 5,
+      "comment": "Fast shipping!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Addison Wright",
+      "reviewerEmail": "addison.wright@x.dummyjson.com"
+    },
+    {
+      "rating": 5,
+      "comment": "Very pleased!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Mateo Nguyen",
+      "reviewerEmail": "mateo.nguyen@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "7 days return policy",
+  "minimumOrderQuantity": 50,
+  "meta": {
+    "createdAt": "2026-04-30T12:10:13.630Z",
+    "updatedAt": "2026-07-13T03:04:26.038Z",
+    "barcode": "2258278927819",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/kitchen-accessories/knife/1.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/kitchen-accessories/knife/thumbnail.webp",
+  "folder": "Knife",
+  "localThumbnail": "Knife/thumbnail.webp",
+  "localImages": [
+    "Knife/1.webp"
+  ]
+}

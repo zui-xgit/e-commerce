@@ -1,0 +1,71 @@
+{
+  "id": 84,
+  "title": "Gigabyte Aorus Men Tshirt",
+  "description": "The Gigabyte Aorus Men Tshirt is a cool and casual shirt for gaming enthusiasts. With the Aorus logo and sleek design, it's perfect for expressing your gaming style.",
+  "category": "mens-shirts",
+  "price": 24.99,
+  "discountPercentage": 0.94,
+  "rating": 3.18,
+  "stock": 90,
+  "tags": [
+    "clothing",
+    "men's t-shirts"
+  ],
+  "brand": "Gigabyte",
+  "sku": "MEN-GIG-GIG-084",
+  "weight": 4,
+  "dimensions": {
+    "width": 22.31,
+    "height": 26.47,
+    "depth": 13.27
+  },
+  "warrantyInformation": "3 year warranty",
+  "shippingInformation": "Ships overnight",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 5,
+      "comment": "Excellent quality!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Amelia Perez",
+      "reviewerEmail": "amelia.perez@x.dummyjson.com"
+    },
+    {
+      "rating": 5,
+      "comment": "Awesome product!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Tyler Davis",
+      "reviewerEmail": "tyler.davis@x.dummyjson.com"
+    },
+    {
+      "rating": 1,
+      "comment": "Disappointing product!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Harper King",
+      "reviewerEmail": "harper.king@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "30 days return policy",
+  "minimumOrderQuantity": 16,
+  "meta": {
+    "createdAt": "2025-02-03T01:53:33.526Z",
+    "updatedAt": "2026-06-12T06:38:46.762Z",
+    "barcode": "1654388837068",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/mens-shirts/gigabyte-aorus-men-tshirt/1.webp",
+    "https://cdn.dummyjson.com/product-images/mens-shirts/gigabyte-aorus-men-tshirt/2.webp",
+    "https://cdn.dummyjson.com/product-images/mens-shirts/gigabyte-aorus-men-tshirt/3.webp",
+    "https://cdn.dummyjson.com/product-images/mens-shirts/gigabyte-aorus-men-tshirt/4.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/mens-shirts/gigabyte-aorus-men-tshirt/thumbnail.webp",
+  "folder": "Gigabyte Aorus Men Tshirt",
+  "localThumbnail": "Gigabyte Aorus Men Tshirt/thumbnail.webp",
+  "localImages": [
+    "Gigabyte Aorus Men Tshirt/1.webp",
+    "Gigabyte Aorus Men Tshirt/2.webp",
+    "Gigabyte Aorus Men Tshirt/3.webp",
+    "Gigabyte Aorus Men Tshirt/4.webp"
+  ]
+}

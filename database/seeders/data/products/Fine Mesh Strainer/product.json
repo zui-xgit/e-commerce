@@ -1,0 +1,64 @@
+{
+  "id": 57,
+  "title": "Fine Mesh Strainer",
+  "description": "The Fine Mesh Strainer is a versatile tool for straining liquids and sifting dry ingredients. Its fine mesh ensures efficient filtering for smooth cooking and baking.",
+  "category": "kitchen-accessories",
+  "price": 9.99,
+  "discountPercentage": 3.5,
+  "rating": 3.04,
+  "stock": 85,
+  "tags": [
+    "kitchen tools",
+    "strainers"
+  ],
+  "sku": "KIT-BRD-FIN-057",
+  "weight": 9,
+  "dimensions": {
+    "width": 18.02,
+    "height": 13.23,
+    "depth": 15.92
+  },
+  "warrantyInformation": "1 month warranty",
+  "shippingInformation": "Ships overnight",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 5,
+      "comment": "Very pleased!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Isabella Anderson",
+      "reviewerEmail": "isabella.anderson@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Highly impressed!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Aaliyah Hanson",
+      "reviewerEmail": "aaliyah.hanson@x.dummyjson.com"
+    },
+    {
+      "rating": 2,
+      "comment": "Would not recommend!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Layla Sullivan",
+      "reviewerEmail": "layla.sullivan@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "7 days return policy",
+  "minimumOrderQuantity": 43,
+  "meta": {
+    "createdAt": "2025-11-07T21:07:52.353Z",
+    "updatedAt": "2025-12-21T20:55:26.353Z",
+    "barcode": "8181672477425",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/kitchen-accessories/fine-mesh-strainer/1.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/kitchen-accessories/fine-mesh-strainer/thumbnail.webp",
+  "folder": "Fine Mesh Strainer",
+  "localThumbnail": "Fine Mesh Strainer/thumbnail.webp",
+  "localImages": [
+    "Fine Mesh Strainer/1.webp"
+  ]
+}

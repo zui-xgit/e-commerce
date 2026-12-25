@@ -1,0 +1,70 @@
+{
+  "id": 165,
+  "title": "Short Frock",
+  "description": "The Short Frock is a playful and trendy dress with a shorter length. Ideal for casual outings or special occasions, it combines style and comfort for a fashionable look.",
+  "category": "tops",
+  "price": 24.99,
+  "discountPercentage": 13.45,
+  "rating": 3.23,
+  "stock": 22,
+  "tags": [
+    "clothing",
+    "dresses"
+  ],
+  "sku": "TOP-BRD-SHO-165",
+  "weight": 10,
+  "dimensions": {
+    "width": 24.29,
+    "height": 6.79,
+    "depth": 28.12
+  },
+  "warrantyInformation": "1 year warranty",
+  "shippingInformation": "Ships in 1-2 business days",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 3,
+      "comment": "Disappointing product!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Gabriel Hayes",
+      "reviewerEmail": "gabriel.hayes@x.dummyjson.com"
+    },
+    {
+      "rating": 5,
+      "comment": "Awesome product!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Samantha Howard",
+      "reviewerEmail": "samantha.howard@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Fast shipping!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Luke Cooper",
+      "reviewerEmail": "luke.cooper@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "30 days return policy",
+  "minimumOrderQuantity": 5,
+  "meta": {
+    "createdAt": "2025-02-24T23:14:42.628Z",
+    "updatedAt": "2026-05-03T15:51:58.027Z",
+    "barcode": "2022014761829",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/tops/short-frock/1.webp",
+    "https://cdn.dummyjson.com/product-images/tops/short-frock/2.webp",
+    "https://cdn.dummyjson.com/product-images/tops/short-frock/3.webp",
+    "https://cdn.dummyjson.com/product-images/tops/short-frock/4.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/tops/short-frock/thumbnail.webp",
+  "folder": "Short Frock",
+  "localThumbnail": "Short Frock/thumbnail.webp",
+  "localImages": [
+    "Short Frock/1.webp",
+    "Short Frock/2.webp",
+    "Short Frock/3.webp",
+    "Short Frock/4.webp"
+  ]
+}

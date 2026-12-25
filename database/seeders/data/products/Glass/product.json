@@ -1,0 +1,64 @@
+{
+  "id": 59,
+  "title": "Glass",
+  "description": "The Glass is a versatile and elegant drinking vessel suitable for a variety of beverages. Its clear design allows you to enjoy the colors and textures of your drinks.",
+  "category": "kitchen-accessories",
+  "price": 4.99,
+  "discountPercentage": 7.92,
+  "rating": 4.02,
+  "stock": 46,
+  "tags": [
+    "drinkware",
+    "glasses"
+  ],
+  "sku": "KIT-BRD-GLA-059",
+  "weight": 10,
+  "dimensions": {
+    "width": 20.23,
+    "height": 24.56,
+    "depth": 26.97
+  },
+  "warrantyInformation": "3 year warranty",
+  "shippingInformation": "Ships overnight",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 5,
+      "comment": "Very happy with my purchase!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Jackson Evans",
+      "reviewerEmail": "jackson.evans@x.dummyjson.com"
+    },
+    {
+      "rating": 3,
+      "comment": "Waste of money!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Nicholas Bailey",
+      "reviewerEmail": "nicholas.bailey@x.dummyjson.com"
+    },
+    {
+      "rating": 5,
+      "comment": "Very satisfied!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Nathan Reed",
+      "reviewerEmail": "nathan.reed@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "7 days return policy",
+  "minimumOrderQuantity": 17,
+  "meta": {
+    "createdAt": "2025-04-09T21:03:56.955Z",
+    "updatedAt": "2025-04-13T09:48:20.128Z",
+    "barcode": "4900880403720",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/kitchen-accessories/glass/1.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/kitchen-accessories/glass/thumbnail.webp",
+  "folder": "Glass",
+  "localThumbnail": "Glass/thumbnail.webp",
+  "localImages": [
+    "Glass/1.webp"
+  ]
+}

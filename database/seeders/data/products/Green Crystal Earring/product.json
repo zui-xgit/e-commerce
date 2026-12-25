@@ -1,0 +1,68 @@
+{
+  "id": 182,
+  "title": "Green Crystal Earring",
+  "description": "The Green Crystal Earring is a dazzling accessory that features a vibrant green crystal. With a classic design, it adds a touch of elegance to your ensemble, perfect for formal or special occasions.",
+  "category": "womens-jewellery",
+  "price": 29.99,
+  "discountPercentage": 15.24,
+  "rating": 3.96,
+  "stock": 54,
+  "tags": [
+    "fashion accessories",
+    "earrings"
+  ],
+  "sku": "WOM-BRD-GRE-182",
+  "weight": 2,
+  "dimensions": {
+    "width": 14.61,
+    "height": 22.92,
+    "depth": 12.52
+  },
+  "warrantyInformation": "5 year warranty",
+  "shippingInformation": "Ships in 3-5 business days",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 4,
+      "comment": "Would buy again!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Michael Williams",
+      "reviewerEmail": "michael.williams@x.dummyjson.com"
+    },
+    {
+      "rating": 5,
+      "comment": "Great value for money!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Samantha Howard",
+      "reviewerEmail": "samantha.howard@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Excellent quality!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Xavier Wright",
+      "reviewerEmail": "xavier.wright@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "60 days return policy",
+  "minimumOrderQuantity": 15,
+  "meta": {
+    "createdAt": "2025-09-02T07:34:13.688Z",
+    "updatedAt": "2026-06-05T11:57:19.993Z",
+    "barcode": "1680580323411",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/womens-jewellery/green-crystal-earring/1.webp",
+    "https://cdn.dummyjson.com/product-images/womens-jewellery/green-crystal-earring/2.webp",
+    "https://cdn.dummyjson.com/product-images/womens-jewellery/green-crystal-earring/3.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/womens-jewellery/green-crystal-earring/thumbnail.webp",
+  "folder": "Green Crystal Earring",
+  "localThumbnail": "Green Crystal Earring/thumbnail.webp",
+  "localImages": [
+    "Green Crystal Earring/1.webp",
+    "Green Crystal Earring/2.webp",
+    "Green Crystal Earring/3.webp"
+  ]
+}

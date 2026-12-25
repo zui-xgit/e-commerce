@@ -1,0 +1,71 @@
+{
+  "id": 159,
+  "title": "iPad Mini 2021 Starlight",
+  "description": "The iPad Mini 2021 in Starlight is a compact and powerful tablet from Apple. Featuring a stunning Retina display, powerful A-series chip, and a sleek design, it offers a premium tablet experience.",
+  "category": "tablets",
+  "price": 499.99,
+  "discountPercentage": 3.64,
+  "rating": 3.18,
+  "stock": 47,
+  "tags": [
+    "electronics",
+    "tablets"
+  ],
+  "brand": "Apple",
+  "sku": "TAB-APP-IPA-159",
+  "weight": 5,
+  "dimensions": {
+    "width": 17.03,
+    "height": 5.34,
+    "depth": 29.62
+  },
+  "warrantyInformation": "2 year warranty",
+  "shippingInformation": "Ships in 1-2 business days",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 4,
+      "comment": "Highly impressed!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Eleanor Collins",
+      "reviewerEmail": "eleanor.collins@x.dummyjson.com"
+    },
+    {
+      "rating": 5,
+      "comment": "Very happy with my purchase!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Leo Rivera",
+      "reviewerEmail": "leo.rivera@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Would buy again!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Carter Rivera",
+      "reviewerEmail": "carter.rivera@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "No return policy",
+  "minimumOrderQuantity": 3,
+  "meta": {
+    "createdAt": "2025-04-08T05:30:46.521Z",
+    "updatedAt": "2025-05-04T09:30:42.214Z",
+    "barcode": "6267995330420",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/1.webp",
+    "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/2.webp",
+    "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/3.webp",
+    "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/4.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/thumbnail.webp",
+  "folder": "iPad Mini 2021 Starlight",
+  "localThumbnail": "iPad Mini 2021 Starlight/thumbnail.webp",
+  "localImages": [
+    "iPad Mini 2021 Starlight/1.webp",
+    "iPad Mini 2021 Starlight/2.webp",
+    "iPad Mini 2021 Starlight/3.webp",
+    "iPad Mini 2021 Starlight/4.webp"
+  ]
+}

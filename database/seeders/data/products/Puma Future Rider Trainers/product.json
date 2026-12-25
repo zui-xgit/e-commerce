@@ -1,0 +1,71 @@
+{
+  "id": 90,
+  "title": "Puma Future Rider Trainers",
+  "description": "The Puma Future Rider Trainers offer a blend of retro style and modern comfort. Perfect for casual wear, these trainers provide a fashionable and comfortable option for everyday use.",
+  "category": "mens-shoes",
+  "price": 89.99,
+  "discountPercentage": 4.2,
+  "rating": 4.9,
+  "stock": 90,
+  "tags": [
+    "footwear",
+    "casual shoes"
+  ],
+  "brand": "Puma",
+  "sku": "MEN-PUM-PUM-090",
+  "weight": 6,
+  "dimensions": {
+    "width": 17.45,
+    "height": 15.58,
+    "depth": 23.13
+  },
+  "warrantyInformation": "5 year warranty",
+  "shippingInformation": "Ships in 1-2 business days",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 5,
+      "comment": "Highly impressed!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Jackson Morales",
+      "reviewerEmail": "jackson.morales@x.dummyjson.com"
+    },
+    {
+      "rating": 1,
+      "comment": "Very disappointed!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Sophia Jones",
+      "reviewerEmail": "sophia.jones@x.dummyjson.com"
+    },
+    {
+      "rating": 5,
+      "comment": "Very pleased!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Logan Torres",
+      "reviewerEmail": "logan.torres@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "90 days return policy",
+  "minimumOrderQuantity": 10,
+  "meta": {
+    "createdAt": "2025-09-11T08:05:01.842Z",
+    "updatedAt": "2026-06-06T09:32:06.916Z",
+    "barcode": "9715091831404",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/1.webp",
+    "https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/2.webp",
+    "https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/3.webp",
+    "https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/4.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/thumbnail.webp",
+  "folder": "Puma Future Rider Trainers",
+  "localThumbnail": "Puma Future Rider Trainers/thumbnail.webp",
+  "localImages": [
+    "Puma Future Rider Trainers/1.webp",
+    "Puma Future Rider Trainers/2.webp",
+    "Puma Future Rider Trainers/3.webp",
+    "Puma Future Rider Trainers/4.webp"
+  ]
+}

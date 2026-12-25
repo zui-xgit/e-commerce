@@ -1,0 +1,76 @@
+{
+  "id": 168,
+  "title": "Charger SXT RWD",
+  "description": "The Charger SXT RWD is a powerful and sporty rear-wheel-drive sedan, offering a blend of performance and practicality.",
+  "category": "vehicle",
+  "price": 32999.99,
+  "discountPercentage": 8.23,
+  "rating": 2.58,
+  "stock": 57,
+  "tags": [
+    "sedans",
+    "sports cars",
+    "vehicles"
+  ],
+  "brand": "Dodge",
+  "sku": "VEH-DOD-CHA-168",
+  "weight": 6,
+  "dimensions": {
+    "width": 16.77,
+    "height": 23.03,
+    "depth": 8.18
+  },
+  "warrantyInformation": "1 month warranty",
+  "shippingInformation": "Ships in 3-5 business days",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 2,
+      "comment": "Not worth the price!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Lily Torres",
+      "reviewerEmail": "lily.torres@x.dummyjson.com"
+    },
+    {
+      "rating": 5,
+      "comment": "Would buy again!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Hazel Evans",
+      "reviewerEmail": "hazel.evans@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Fast shipping!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Owen Fisher",
+      "reviewerEmail": "owen.fisher@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "No return policy",
+  "minimumOrderQuantity": 1,
+  "meta": {
+    "createdAt": "2025-06-15T17:49:02.739Z",
+    "updatedAt": "2025-10-10T18:27:43.698Z",
+    "barcode": "0376498933302",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/vehicle/charger-sxt-rwd/1.webp",
+    "https://cdn.dummyjson.com/product-images/vehicle/charger-sxt-rwd/2.webp",
+    "https://cdn.dummyjson.com/product-images/vehicle/charger-sxt-rwd/3.webp",
+    "https://cdn.dummyjson.com/product-images/vehicle/charger-sxt-rwd/4.webp",
+    "https://cdn.dummyjson.com/product-images/vehicle/charger-sxt-rwd/5.webp",
+    "https://cdn.dummyjson.com/product-images/vehicle/charger-sxt-rwd/6.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/vehicle/charger-sxt-rwd/thumbnail.webp",
+  "folder": "Charger SXT RWD",
+  "localThumbnail": "Charger SXT RWD/thumbnail.webp",
+  "localImages": [
+    "Charger SXT RWD/1.webp",
+    "Charger SXT RWD/2.webp",
+    "Charger SXT RWD/3.webp",
+    "Charger SXT RWD/4.webp",
+    "Charger SXT RWD/5.webp",
+    "Charger SXT RWD/6.webp"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": 85,
+  "title": "Man Plaid Shirt",
+  "description": "The Man Plaid Shirt is a timeless and versatile men's shirt with a classic plaid pattern. Its comfortable fit and casual style make it a wardrobe essential for various occasions.",
+  "category": "mens-shirts",
+  "price": 34.99,
+  "discountPercentage": 19.5,
+  "rating": 3.46,
+  "stock": 82,
+  "tags": [
+    "clothing",
+    "men's shirts"
+  ],
+  "brand": "Classic Wear",
+  "sku": "MEN-CLA-PLA-085",
+  "weight": 3,
+  "dimensions": {
+    "width": 9.34,
+    "height": 5.97,
+    "depth": 10.85
+  },
+  "warrantyInformation": "1 week warranty",
+  "shippingInformation": "Ships in 1-2 business days",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 3,
+      "comment": "Disappointing product!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Aubrey Wagner",
+      "reviewerEmail": "aubrey.wagner@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Awesome product!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Evan Reed",
+      "reviewerEmail": "evan.reed@x.dummyjson.com"
+    },
+    {
+      "rating": 2,
+      "comment": "Very disappointed!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Evelyn Gonzalez",
+      "reviewerEmail": "evelyn.gonzalez@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "7 days return policy",
+  "minimumOrderQuantity": 13,
+  "meta": {
+    "createdAt": "2026-04-18T19:35:12.220Z",
+    "updatedAt": "2026-06-26T03:13:03.271Z",
+    "barcode": "2821496314023",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/1.webp",
+    "https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/2.webp",
+    "https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/3.webp",
+    "https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/4.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/thumbnail.webp",
+  "folder": "Man Plaid Shirt",
+  "localThumbnail": "Man Plaid Shirt/thumbnail.webp",
+  "localImages": [
+    "Man Plaid Shirt/1.webp",
+    "Man Plaid Shirt/2.webp",
+    "Man Plaid Shirt/3.webp",
+    "Man Plaid Shirt/4.webp"
+  ]
+}

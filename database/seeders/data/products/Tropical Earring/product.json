@@ -1,0 +1,68 @@
+{
+  "id": 184,
+  "title": "Tropical Earring",
+  "description": "The Tropical Earring is a fun and playful accessory inspired by tropical elements. Featuring vibrant colors and a lively design, it's perfect for adding a touch of summer to your look.",
+  "category": "womens-jewellery",
+  "price": 19.99,
+  "discountPercentage": 0.76,
+  "rating": 4.4,
+  "stock": 1,
+  "tags": [
+    "fashion accessories",
+    "earrings"
+  ],
+  "sku": "WOM-BRD-TRO-184",
+  "weight": 3,
+  "dimensions": {
+    "width": 14.99,
+    "height": 15.76,
+    "depth": 16.09
+  },
+  "warrantyInformation": "3 year warranty",
+  "shippingInformation": "Ships in 1-2 business days",
+  "availabilityStatus": "Low Stock",
+  "reviews": [
+    {
+      "rating": 5,
+      "comment": "Great product!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Alexander Jones",
+      "reviewerEmail": "alexander.jones@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Awesome product!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Eli Ward",
+      "reviewerEmail": "eli.ward@x.dummyjson.com"
+    },
+    {
+      "rating": 1,
+      "comment": "Very unhappy with my purchase!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Carter Rivera",
+      "reviewerEmail": "carter.rivera@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "7 days return policy",
+  "minimumOrderQuantity": 31,
+  "meta": {
+    "createdAt": "2025-01-14T22:18:04.123Z",
+    "updatedAt": "2026-07-02T15:35:50.060Z",
+    "barcode": "7759380216135",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/womens-jewellery/tropical-earring/1.webp",
+    "https://cdn.dummyjson.com/product-images/womens-jewellery/tropical-earring/2.webp",
+    "https://cdn.dummyjson.com/product-images/womens-jewellery/tropical-earring/3.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/womens-jewellery/tropical-earring/thumbnail.webp",
+  "folder": "Tropical Earring",
+  "localThumbnail": "Tropical Earring/thumbnail.webp",
+  "localImages": [
+    "Tropical Earring/1.webp",
+    "Tropical Earring/2.webp",
+    "Tropical Earring/3.webp"
+  ]
+}

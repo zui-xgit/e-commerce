@@ -1,0 +1,64 @@
+{
+  "id": 146,
+  "title": "Feather Shuttlecock",
+  "description": "The Feather Shuttlecock is used in the sport of badminton. It features natural feathers and is designed for high-speed play, providing stability and accuracy during matches.",
+  "category": "sports-accessories",
+  "price": 5.99,
+  "discountPercentage": 2.95,
+  "rating": 2.85,
+  "stock": 95,
+  "tags": [
+    "sports equipment",
+    "badminton"
+  ],
+  "sku": "SPO-BRD-FEA-146",
+  "weight": 4,
+  "dimensions": {
+    "width": 19.63,
+    "height": 23.73,
+    "depth": 18.56
+  },
+  "warrantyInformation": "3 year warranty",
+  "shippingInformation": "Ships in 1-2 business days",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 4,
+      "comment": "Awesome product!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Liam Smith",
+      "reviewerEmail": "liam.smith@x.dummyjson.com"
+    },
+    {
+      "rating": 5,
+      "comment": "Very happy with my purchase!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Aubrey Wagner",
+      "reviewerEmail": "aubrey.wagner@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Very pleased!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Scarlett Bowman",
+      "reviewerEmail": "scarlett.bowman@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "60 days return policy",
+  "minimumOrderQuantity": 30,
+  "meta": {
+    "createdAt": "2026-05-24T19:36:06.521Z",
+    "updatedAt": "2026-07-21T00:59:10.065Z",
+    "barcode": "5360325610488",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/sports-accessories/feather-shuttlecock/1.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/sports-accessories/feather-shuttlecock/thumbnail.webp",
+  "folder": "Feather Shuttlecock",
+  "localThumbnail": "Feather Shuttlecock/thumbnail.webp",
+  "localImages": [
+    "Feather Shuttlecock/1.webp"
+  ]
+}

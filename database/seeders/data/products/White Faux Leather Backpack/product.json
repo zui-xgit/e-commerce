@@ -1,0 +1,69 @@
+{
+  "id": 175,
+  "title": "White Faux Leather Backpack",
+  "description": "The White Faux Leather Backpack is a trendy and practical backpack for the modern woman. With a sleek white design and ample storage space, it's perfect for both casual and on-the-go styles.",
+  "category": "womens-bags",
+  "price": 39.99,
+  "discountPercentage": 15.2,
+  "rating": 3.36,
+  "stock": 39,
+  "tags": [
+    "fashion accessories",
+    "backpacks"
+  ],
+  "brand": "Urban Chic",
+  "sku": "WOM-URB-WHI-175",
+  "weight": 7,
+  "dimensions": {
+    "width": 14.31,
+    "height": 23.29,
+    "depth": 28.91
+  },
+  "warrantyInformation": "2 year warranty",
+  "shippingInformation": "Ships in 1 week",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 4,
+      "comment": "Awesome product!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Ava Harrison",
+      "reviewerEmail": "ava.harrison@x.dummyjson.com"
+    },
+    {
+      "rating": 1,
+      "comment": "Not as described!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Liam Garcia",
+      "reviewerEmail": "liam.garcia@x.dummyjson.com"
+    },
+    {
+      "rating": 5,
+      "comment": "Great value for money!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Cameron Perez",
+      "reviewerEmail": "cameron.perez@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "90 days return policy",
+  "minimumOrderQuantity": 7,
+  "meta": {
+    "createdAt": "2026-01-28T14:43:17.297Z",
+    "updatedAt": "2026-03-03T21:55:58.379Z",
+    "barcode": "8983558170212",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/womens-bags/white-faux-leather-backpack/1.webp",
+    "https://cdn.dummyjson.com/product-images/womens-bags/white-faux-leather-backpack/2.webp",
+    "https://cdn.dummyjson.com/product-images/womens-bags/white-faux-leather-backpack/3.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/womens-bags/white-faux-leather-backpack/thumbnail.webp",
+  "folder": "White Faux Leather Backpack",
+  "localThumbnail": "White Faux Leather Backpack/thumbnail.webp",
+  "localImages": [
+    "White Faux Leather Backpack/1.webp",
+    "White Faux Leather Backpack/2.webp",
+    "White Faux Leather Backpack/3.webp"
+  ]
+}

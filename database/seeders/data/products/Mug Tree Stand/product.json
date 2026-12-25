@@ -1,0 +1,66 @@
+{
+  "id": 67,
+  "title": "Mug Tree Stand",
+  "description": "The Mug Tree Stand is a stylish and space-saving solution for organizing your mugs. Keep your favorite mugs easily accessible and neatly displayed in your kitchen.",
+  "category": "kitchen-accessories",
+  "price": 15.99,
+  "discountPercentage": 9.25,
+  "rating": 2.64,
+  "stock": 88,
+  "tags": [
+    "kitchen tools",
+    "organization"
+  ],
+  "sku": "KIT-BRD-TRE-067",
+  "weight": 3,
+  "dimensions": {
+    "width": 18.99,
+    "height": 27.14,
+    "depth": 27.29
+  },
+  "warrantyInformation": "1 year warranty",
+  "shippingInformation": "Ships in 1 month",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 1,
+      "comment": "Very unhappy with my purchase!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Bella Grant",
+      "reviewerEmail": "bella.grant@x.dummyjson.com"
+    },
+    {
+      "rating": 5,
+      "comment": "Highly recommended!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "Paisley Bell",
+      "reviewerEmail": "paisley.bell@x.dummyjson.com"
+    },
+    {
+      "rating": 4,
+      "comment": "Fast shipping!",
+      "date": "2025-04-30T09:41:02.053Z",
+      "reviewerName": "David Martinez",
+      "reviewerEmail": "david.martinez@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "30 days return policy",
+  "minimumOrderQuantity": 45,
+  "meta": {
+    "createdAt": "2026-06-02T15:40:14.737Z",
+    "updatedAt": "2026-07-10T06:40:28.885Z",
+    "barcode": "4136081478055",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/kitchen-accessories/mug-tree-stand/1.webp",
+    "https://cdn.dummyjson.com/product-images/kitchen-accessories/mug-tree-stand/2.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/kitchen-accessories/mug-tree-stand/thumbnail.webp",
+  "folder": "Mug Tree Stand",
+  "localThumbnail": "Mug Tree Stand/thumbnail.webp",
+  "localImages": [
+    "Mug Tree Stand/1.webp",
+    "Mug Tree Stand/2.webp"
+  ]
+}

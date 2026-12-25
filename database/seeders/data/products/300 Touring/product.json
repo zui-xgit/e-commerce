@@ -1,0 +1,75 @@
+{
+  "id": 167,
+  "title": "300 Touring",
+  "description": "The 300 Touring is a stylish and comfortable sedan, known for its luxurious features and smooth performance.",
+  "category": "vehicle",
+  "price": 28999.99,
+  "discountPercentage": 3.98,
+  "rating": 4.05,
+  "stock": 54,
+  "tags": [
+    "sedans",
+    "vehicles"
+  ],
+  "brand": "Chrysler",
+  "sku": "VEH-CHR-TOU-167",
+  "weight": 9,
+  "dimensions": {
+    "width": 19.2,
+    "height": 26.17,
+    "depth": 17.28
+  },
+  "warrantyInformation": "3 year warranty",
+  "shippingInformation": "Ships in 2 weeks",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 4,
+      "comment": "Very pleased!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Luna Russell",
+      "reviewerEmail": "luna.russell@x.dummyjson.com"
+    },
+    {
+      "rating": 5,
+      "comment": "Great product!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Harper Garcia",
+      "reviewerEmail": "harper.garcia@x.dummyjson.com"
+    },
+    {
+      "rating": 2,
+      "comment": "Not as described!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Harper Turner",
+      "reviewerEmail": "harper.turner@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "30 days return policy",
+  "minimumOrderQuantity": 1,
+  "meta": {
+    "createdAt": "2026-08-26T17:22:47.153Z",
+    "updatedAt": "2026-08-31T16:53:46.208Z",
+    "barcode": "6337799339397",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/vehicle/300-touring/1.webp",
+    "https://cdn.dummyjson.com/product-images/vehicle/300-touring/2.webp",
+    "https://cdn.dummyjson.com/product-images/vehicle/300-touring/3.webp",
+    "https://cdn.dummyjson.com/product-images/vehicle/300-touring/4.webp",
+    "https://cdn.dummyjson.com/product-images/vehicle/300-touring/5.webp",
+    "https://cdn.dummyjson.com/product-images/vehicle/300-touring/6.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/vehicle/300-touring/thumbnail.webp",
+  "folder": "300 Touring",
+  "localThumbnail": "300 Touring/thumbnail.webp",
+  "localImages": [
+    "300 Touring/1.webp",
+    "300 Touring/2.webp",
+    "300 Touring/3.webp",
+    "300 Touring/4.webp",
+    "300 Touring/5.webp",
+    "300 Touring/6.webp"
+  ]
+}

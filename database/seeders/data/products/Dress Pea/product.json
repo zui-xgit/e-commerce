@@ -1,0 +1,70 @@
+{
+  "id": 180,
+  "title": "Dress Pea",
+  "description": "The Dress Pea is a stylish and comfortable dress with a pea pattern. Perfect for casual outings, it adds a playful and fun element to your wardrobe, making it a great choice for day-to-day wear.",
+  "category": "womens-dresses",
+  "price": 49.99,
+  "discountPercentage": 17.68,
+  "rating": 4.88,
+  "stock": 6,
+  "tags": [
+    "clothing",
+    "dresses"
+  ],
+  "sku": "WOM-BRD-DRE-180",
+  "weight": 1,
+  "dimensions": {
+    "width": 28.51,
+    "height": 20.99,
+    "depth": 12.58
+  },
+  "warrantyInformation": "2 year warranty",
+  "shippingInformation": "Ships overnight",
+  "availabilityStatus": "Low Stock",
+  "reviews": [
+    {
+      "rating": 4,
+      "comment": "Fast shipping!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Harper Turner",
+      "reviewerEmail": "harper.turner@x.dummyjson.com"
+    },
+    {
+      "rating": 1,
+      "comment": "Not worth the price!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Luna Russell",
+      "reviewerEmail": "luna.russell@x.dummyjson.com"
+    },
+    {
+      "rating": 2,
+      "comment": "Would not buy again!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Michael Johnson",
+      "reviewerEmail": "michael.johnson@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "90 days return policy",
+  "minimumOrderQuantity": 6,
+  "meta": {
+    "createdAt": "2026-07-20T21:26:31.320Z",
+    "updatedAt": "2026-08-04T08:18:36.789Z",
+    "barcode": "8142375980193",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/1.webp",
+    "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/2.webp",
+    "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/3.webp",
+    "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/4.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/thumbnail.webp",
+  "folder": "Dress Pea",
+  "localThumbnail": "Dress Pea/thumbnail.webp",
+  "localImages": [
+    "Dress Pea/1.webp",
+    "Dress Pea/2.webp",
+    "Dress Pea/3.webp",
+    "Dress Pea/4.webp"
+  ]
+}

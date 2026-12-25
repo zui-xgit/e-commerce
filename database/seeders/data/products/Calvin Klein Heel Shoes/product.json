@@ -1,0 +1,71 @@
+{
+  "id": 186,
+  "title": "Calvin Klein Heel Shoes",
+  "description": "Calvin Klein Heel Shoes are elegant and sophisticated, designed for formal occasions. With a classic design and high-quality materials, they complement your stylish ensemble.",
+  "category": "womens-shoes",
+  "price": 79.99,
+  "discountPercentage": 3.19,
+  "rating": 4.92,
+  "stock": 93,
+  "tags": [
+    "footwear",
+    "heel shoes"
+  ],
+  "brand": "Calvin Klein",
+  "sku": "WOM-CAL-CAL-186",
+  "weight": 6,
+  "dimensions": {
+    "width": 29.12,
+    "height": 20.94,
+    "depth": 20.65
+  },
+  "warrantyInformation": "2 year warranty",
+  "shippingInformation": "Ships in 1 week",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 5,
+      "comment": "Great value for money!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Maya Reed",
+      "reviewerEmail": "maya.reed@x.dummyjson.com"
+    },
+    {
+      "rating": 5,
+      "comment": "Great value for money!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Grace Perry",
+      "reviewerEmail": "grace.perry@x.dummyjson.com"
+    },
+    {
+      "rating": 1,
+      "comment": "Not as described!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Eleanor Collins",
+      "reviewerEmail": "eleanor.collins@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "60 days return policy",
+  "minimumOrderQuantity": 6,
+  "meta": {
+    "createdAt": "2025-08-02T12:01:09.106Z",
+    "updatedAt": "2025-12-23T21:44:55.396Z",
+    "barcode": "0196443645959",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/1.webp",
+    "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/2.webp",
+    "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/3.webp",
+    "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/4.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/thumbnail.webp",
+  "folder": "Calvin Klein Heel Shoes",
+  "localThumbnail": "Calvin Klein Heel Shoes/thumbnail.webp",
+  "localImages": [
+    "Calvin Klein Heel Shoes/1.webp",
+    "Calvin Klein Heel Shoes/2.webp",
+    "Calvin Klein Heel Shoes/3.webp",
+    "Calvin Klein Heel Shoes/4.webp"
+  ]
+}

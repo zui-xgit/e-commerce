@@ -1,0 +1,69 @@
+{
+  "id": 176,
+  "title": "Women Handbag Black",
+  "description": "The Women Handbag in Black is a classic and versatile accessory that complements various outfits. With a timeless black color and functional design, it's a must-have in every woman's wardrobe.",
+  "category": "womens-bags",
+  "price": 59.99,
+  "discountPercentage": 11.63,
+  "rating": 2.89,
+  "stock": 11,
+  "tags": [
+    "fashion accessories",
+    "handbags"
+  ],
+  "brand": "Elegance Collection",
+  "sku": "WOM-ELE-WOM-176",
+  "weight": 6,
+  "dimensions": {
+    "width": 29.76,
+    "height": 12.34,
+    "depth": 15.82
+  },
+  "warrantyInformation": "Lifetime warranty",
+  "shippingInformation": "Ships in 1 month",
+  "availabilityStatus": "In Stock",
+  "reviews": [
+    {
+      "rating": 4,
+      "comment": "Very pleased!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Natalie Price",
+      "reviewerEmail": "natalie.price@x.dummyjson.com"
+    },
+    {
+      "rating": 5,
+      "comment": "Great product!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Emily Johnson",
+      "reviewerEmail": "emily.johnson@x.dummyjson.com"
+    },
+    {
+      "rating": 1,
+      "comment": "Waste of money!",
+      "date": "2025-04-30T09:41:02.054Z",
+      "reviewerName": "Henry Hill",
+      "reviewerEmail": "henry.hill@x.dummyjson.com"
+    }
+  ],
+  "returnPolicy": "60 days return policy",
+  "minimumOrderQuantity": 9,
+  "meta": {
+    "createdAt": "2026-03-28T09:18:31.387Z",
+    "updatedAt": "2026-06-28T07:52:29.821Z",
+    "barcode": "4283648448769",
+    "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+  },
+  "images": [
+    "https://cdn.dummyjson.com/product-images/womens-bags/women-handbag-black/1.webp",
+    "https://cdn.dummyjson.com/product-images/womens-bags/women-handbag-black/2.webp",
+    "https://cdn.dummyjson.com/product-images/womens-bags/women-handbag-black/3.webp"
+  ],
+  "thumbnail": "https://cdn.dummyjson.com/product-images/womens-bags/women-handbag-black/thumbnail.webp",
+  "folder": "Women Handbag Black",
+  "localThumbnail": "Women Handbag Black/thumbnail.webp",
+  "localImages": [
+    "Women Handbag Black/1.webp",
+    "Women Handbag Black/2.webp",
+    "Women Handbag Black/3.webp"
+  ]
+}
