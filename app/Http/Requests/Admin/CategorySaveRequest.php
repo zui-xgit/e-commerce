@@ -16,15 +16,12 @@ class CategorySaveRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
-        $input = $this->all();
+        $sortOrder = $this->input('sort_order');
 
-        $input['is_active'] = $this->boolean('is_active');
-
-        if (($input['sort_order'] ?? '') === '' || $input['sort_order'] === null) {
-            $input['sort_order'] = 0;
-        }
-
-        $this->merge($input);
+        $this->merge([
+            'is_active'  => $this->boolean('is_active'),
+            'sort_order' => ($sortOrder === '' || $sortOrder === null) ? 0 : $sortOrder,
+        ]);
     }
 
     /**
@@ -33,11 +30,11 @@ class CategorySaveRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:255'],
-            'thumbnail' => ['nullable', 'image', 'max:2048'],
+            'name'            => ['required', 'string', 'max:255'],
+            'thumbnail'       => ['nullable', 'image', 'mimes:jpeg,png,webp', 'max:2048'],
             'clear_thumbnail' => ['nullable', 'boolean'],
-            'sort_order' => ['required', 'integer', 'min:0'],
-            'is_active' => ['nullable', 'boolean'],
+            'sort_order'      => ['required', 'integer', 'min:0'],
+            'is_active'       => ['nullable', 'boolean'],
         ];
     }
 }

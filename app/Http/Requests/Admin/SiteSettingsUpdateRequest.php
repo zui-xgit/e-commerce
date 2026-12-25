@@ -7,17 +7,12 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class SiteSettingsUpdateRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
         return true;
     }
 
     /**
-     * Get the validation rules that apply to the request.
-     *
      * @return array<string, array<int, mixed>>
      */
     public function rules(): array
@@ -26,12 +21,21 @@ class SiteSettingsUpdateRequest extends FormRequest
     }
 
     /**
-     * Remove upload fields that were left empty so their rules do not fire.
+     * Drop file fields that were submitted empty (e.g. an empty string from
+     * FormData when no file was chosen) so the image/mimes rules don't fire.
+     * Only the input bag is touched; real uploads stay in the files bag.
      */
     protected function prepareForValidation(): void
     {
         foreach (SiteSettings::definitions() as $key => $definition) {
-            if (($definition['type'] ?? null) === 'file' && ! $this->hasFile($key)) {
+            if (($definition['type'] ?? null) !== 'file') {
+                continue;
+            }
+
+            $value = $this->input($key);
+
+            // No real upload, and the field arrived empty/null → remove it.
+            if (! $this->hasFile($key) && ($value === '' || $value === null)) {
                 $this->request->remove($key);
             }
         }

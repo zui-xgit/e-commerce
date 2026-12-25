@@ -88,8 +88,34 @@ class BannerController extends Controller
         ]);
     }
 
+   
+    // public function store(Request $request)
+    // {
+    //     try{
+
+    //        $validated = $request->validate([
+    //         'title' => ['required', 'string', 'max:255'],
+    //         'image' => [
+    //             'required',
+    //             'image',
+    //             'mimes:jpeg,png,webp',
+    //             'max:4096',
+    //         ],
+    //         'sort_order' => ['required', 'integer', 'min:0'],
+    //         'is_active' => ['nullable', 'boolean'],
+    //        ]);
+
+    //        dd('passed validation ');
+    //     }catch(\Throwable $e){
+    //       dd(get_class($e), $e->getMessage(), $e->getFile().':'.$e->getLine());
+    //     }
+    // }
+
     public function store(BannerSaveRequest $request): RedirectResponse
     {
+  
+
+
         $validated = $request->validated();
         $newImagePath = null;
 

@@ -18,10 +18,14 @@ class ProductSaveRequest extends FormRequest
 
     /**
      * Normalise FormData values before the rules run.
+     *
+     * NOTE: never merge $this->all() here — it includes uploaded files and
+     * would move them into the input bag, breaking hasFile()/file().
+     * Only merge the scalar fields we actually normalize.
      */
     protected function prepareForValidation(): void
     {
-        $input = $this->all();
+        $normalized = [];
 
         foreach ([
             'discount_percentage',
@@ -32,32 +36,32 @@ class ProductSaveRequest extends FormRequest
             'return_policy',
             'warranty_information',
         ] as $key) {
-            if (($input[$key] ?? null) === '') {
-                $input[$key] = null;
+            if ($this->input($key) === '') {
+                $normalized[$key] = null;
             }
         }
 
         foreach (['is_active', 'is_featured'] as $key) {
-            $input[$key] = $this->boolean($key);
+            $normalized[$key] = $this->boolean($key);
         }
 
-        if (($input['minimum_order_quantity'] ?? '') === '') {
-            $input['minimum_order_quantity'] = 1;
+        if ($this->input('minimum_order_quantity') === '' || $this->input('minimum_order_quantity') === null) {
+            $normalized['minimum_order_quantity'] = 1;
         }
 
-        if (($input['stock'] ?? '') === '') {
-            $input['stock'] = 0;
+        if ($this->input('stock') === '' || $this->input('stock') === null) {
+            $normalized['stock'] = 0;
         }
 
-        if (($input['discount_percentage'] ?? null) === null) {
-            $input['discount_percentage'] = 0;
+        if ($this->input('discount_percentage') === null) {
+            $normalized['discount_percentage'] = 0;
         }
 
-        if (($input['rating'] ?? null) === null) {
-            $input['rating'] = 0;
+        if ($this->input('rating') === null) {
+            $normalized['rating'] = 0;
         }
 
-        $this->merge($input);
+        $this->merge($normalized);
     }
 
     /**
@@ -96,9 +100,9 @@ class ProductSaveRequest extends FormRequest
                 Rule::unique('products', 'sku')->ignore($product),
             ],
             'thumbnail' => [
-                Rule::requiredIf($needsThumbnail),
-                'nullable',
+                $needsThumbnail ? 'required' : 'nullable',
                 'image',
+                'mimes:jpeg,png,webp',
                 'max:2048',
             ],
             'clear_thumbnail' => ['nullable', 'boolean'],
@@ -110,12 +114,11 @@ class ProductSaveRequest extends FormRequest
             'is_active' => ['nullable', 'boolean'],
             'is_featured' => ['nullable', 'boolean'],
             'images' => [
-                Rule::requiredIf($needsGalleryImages),
-                'nullable',
+                $needsGalleryImages ? 'required' : 'nullable',
                 'array',
                 'max:8',
             ],
-            'images.*' => ['required', 'image', 'max:2048'],
+            'images.*' => ['required', 'image', 'mimes:jpeg,png,webp', 'max:2048'],
             'removed_images' => ['nullable', 'array'],
             'removed_images.*' => ['string', 'uuid'],
             'image_order' => ['nullable', 'array'],

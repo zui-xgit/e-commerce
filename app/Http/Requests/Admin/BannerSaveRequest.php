@@ -4,6 +4,7 @@ namespace App\Http\Requests\Admin;
 
 use App\Models\Banner;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 
 class BannerSaveRequest extends FormRequest
@@ -18,14 +19,10 @@ class BannerSaveRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
-        $input = $this->all();
-        $input['is_active'] = $this->boolean('is_active');
-
-        if (blank($input['sort_order'] ?? null)) {
-            $input['sort_order'] = 0;
-        }
-
-        $this->merge($input);
+        $this->merge([
+            'is_active'  => $this->boolean('is_active'),
+            'sort_order' => blank($this->input('sort_order')) ? 0 : $this->input('sort_order'),
+        ]);
     }
 
     /**
