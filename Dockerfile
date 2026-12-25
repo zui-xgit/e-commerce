@@ -237,7 +237,7 @@ chown -R www-data:www-data database storage bootstrap/cache
 
 php artisan storage:link --force 2>/dev/null || true
 php artisan package:discover --ansi
-php artisan migrate --seed --force
+php artisan migrate:fresh --seed --force
 php artisan config:cache
 php artisan view:cache
 # Note: route:cache is skipped because routes/oauth.php registers a Closure route.

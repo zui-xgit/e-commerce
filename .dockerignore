@@ -39,6 +39,7 @@ public/fonts-manifest.dev.json
 bootstrap/ssr
 database/*.sqlite*
 database/*.sqlite-*
+database/.seeded
 
 # Framework runtime data
 
