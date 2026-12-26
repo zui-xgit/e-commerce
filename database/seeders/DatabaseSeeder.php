@@ -48,7 +48,7 @@ class DatabaseSeeder extends Seeder
         $admin = User::factory()->create([
             'name' => 'Admin User',
             'email_verified_at' => now(),   
-            'email' => 'benardbenny90@gmail.com',
+            'email' => 'benardbenny10@gmail.com',
         ]); 
         $admin->assignRole($adminRole); 
 
@@ -63,7 +63,7 @@ class DatabaseSeeder extends Seeder
 
         $customer = User::factory()->create([
             'name' => 'Customer User',
-            'email' => 'benardbenny10@gmail.com',
+            'email' => 'benardbenny20@gmail.com',
             'email_verified_at' => now(),
         ]);
         $customer->assignRole($customerRole);
