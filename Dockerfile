@@ -217,13 +217,14 @@ stderr_logfile=/dev/stderr
 stderr_logfile_maxbytes=0
 EOF
 
-# Entrypoint script: prepare runtime dirs and cache Laravel config at boot
+# Entrypoint script: prepare runtime dirs, migrate (app only) and cache Laravel config
 RUN cat <<'EOF' > /usr/local/bin/entrypoint.sh
 #!/bin/sh
 set -e
 
 cd /var/www/html
 
+# ---- Runs in every container (app and queue) ----
 mkdir -p \
     database \
     storage/logs \
@@ -235,9 +236,17 @@ mkdir -p \
 touch database/database.sqlite
 chown -R www-data:www-data database storage bootstrap/cache
 
-php artisan storage:link --force 2>/dev/null || true
 php artisan package:discover --ansi
-php artisan migrate --seed --force
+
+# ---- Runs only where APP_BOOTSTRAP=true (the app container) ----
+# compose.yaml sets it to "false" for the queue worker. It defaults to true,
+# so a single container (for example on Render) still migrates.
+if [ "${APP_BOOTSTRAP:-true}" = "true" ]; then
+    php artisan storage:link --force 2>/dev/null || true
+    php artisan migrate --seed --force
+fi
+
+# ---- Runs in every container ----
 php artisan config:cache
 php artisan view:cache
 # Note: route:cache is skipped because routes/oauth.php registers a Closure route.
