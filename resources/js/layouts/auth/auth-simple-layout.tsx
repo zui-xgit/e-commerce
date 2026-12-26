@@ -18,9 +18,9 @@ export default function AuthSimpleLayout({
                             <Link
                                 href={home()}
                                 aria-label="ShopHub home"
-                                className="inline-flex size-10 shrink-0 items-center justify-center rounded-2xl bg-brand-deep text-surface shadow-[0_8px_18px_-12px_var(--brand-deep)] transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:size-11"
+                                className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-md border border-neutral-200 bg-white p-0.5 shadow-sm dark:border-white/10 dark:bg-neutral-100"
                             >
-                                <AppLogoIcon className="size-5 fill-current sm:size-6" />
+                                <AppLogoIcon />
                             </Link>
 
                             <div className="min-w-0 space-y-2 pt-0.5">
