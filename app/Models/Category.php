@@ -2,18 +2,17 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsModelEvents;
 use Database\Factories\CategoryFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
 
 class Category extends Model
 {
-    /** @use HasFactory<CategoryFactory> */
-    use HasFactory;
     use HasUuids;
+    use LogsModelEvents;
 
     /** @var list<string> */
     protected $fillable = [

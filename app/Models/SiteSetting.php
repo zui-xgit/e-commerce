@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsModelEvents;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 use JsonException;
@@ -15,6 +16,8 @@ use JsonException;
  */
 class SiteSetting extends Model
 {
+    use LogsModelEvents;
+
     private const CACHE_KEY = 'site_settings';
 
     /** @var list<string> */

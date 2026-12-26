@@ -3,10 +3,10 @@
 namespace App\Models;
 
 use App\Enums\OrderStatus;
+use App\Models\Concerns\LogsModelEvents;
 use App\Observers\OrderObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -16,9 +16,8 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 #[ObservedBy([OrderObserver::class])]
 class Order extends Model
 {
-    /** @use HasFactory<\Database\Factories\OrderFactory> */
-    use HasFactory;
     use HasUuids;
+    use LogsModelEvents;
 
     /**
      * Get the columns that should receive a unique identifier.

@@ -3,13 +3,12 @@
 namespace App\Models;
 
 use App\Enums\StockStatus;
+use App\Models\Concerns\LogsModelEvents;
 use App\Observers\ProductObserver;
 use App\Support\SiteSettings;
-use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -25,10 +24,8 @@ use Illuminate\Support\Str;
 #[ObservedBy([ProductObserver::class])]
 class Product extends Model
 {
-    /** @use HasFactory<ProductFactory> */
-    use HasFactory;
-
     use HasUuids;
+    use LogsModelEvents;
 
     /** @var list<string> */
     protected $fillable = [

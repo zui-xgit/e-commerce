@@ -2,16 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsModelEvents;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 
 class Banner extends Model
 {
-    /** @use HasFactory<\Database\Factories\BannerFactory> */
-    use HasFactory;
     use HasUuids;
+    use LogsModelEvents;
 
     /** @var list<string> */
     protected $fillable = [
