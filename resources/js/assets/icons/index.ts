@@ -6,6 +6,7 @@ import twitter from "@/assets/icons/twitter.png";
 import youtube from "@/assets/icons/youtube.png";
 import tiktok from "@/assets/icons/tiktok.png";
 import whatsapp from "@/assets/icons/whatsapp.png";
+import shopbag from "@/assets/icons/shop-bag.png";
 
 export default {
     facebook,
@@ -16,4 +17,5 @@ export default {
     youtube,
     tiktok,
     whatsapp,
+    shopbag,
 };

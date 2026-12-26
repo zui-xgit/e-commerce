@@ -22,8 +22,8 @@ export default function AppLogo() {
                 </div>
             ) : (
                 <>
-                    <div className="flex aspect-square size-8 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
-                        <AppLogoIcon className="size-5 fill-current text-white dark:text-black" />
+                    <div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-md border border-neutral-200 bg-sidebar p-0.5 shadow-sm dark:border-white/10 ">
+                        <AppLogoIcon />
                     </div>
                 </>
             )}
