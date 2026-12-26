@@ -9,7 +9,7 @@ import DashboardInnerLayout from "./layouts/dashboard-inner-layout";
 import AccountLayout from "./layouts/storefront/account-layout";
 import StorefrontLayout from "./layouts/storefront/main-layout";
 
-const appName = "e-commerce";
+const appName = "E-commerce";
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
