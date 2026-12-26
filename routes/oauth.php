@@ -7,7 +7,9 @@ use Laravel\Socialite\Socialite;
 
 Route::middleware('guest')->group(function () {
     Route::get('/auth/google/redirect', function () {
-        return Socialite::driver('google')->redirect();
+        /** @var \Laravel\Socialite\Two\GoogleProvider $driver */
+        $driver = Socialite::driver('google');
+        return $driver->with(['prompt' => 'select_account'])->redirect();
     })->name('oauth.google');
     
     Route::get('/auth/google/callback', [OauthController::class, 'googleCallback']);
